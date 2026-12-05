@@ -1,0 +1,20 @@
+{
+  "packages": {
+    "g++-12": "not installed",
+    "libstdc++-12-dev": "not installed",
+    "gcc-12": "installed",
+    "libgcc-12-dev": "installed",
+    "libstdc++6": [
+      "libstdc++6:amd64 installed",
+      "libstdc++6:i386 installed"
+    ]
+  },
+  "relocated_artifact_count": 14,
+  "original_paths_remaining": [],
+  "kernel_tests": "353 passed after removing the two system packages",
+  "github_upload": "cancelled by user; no push performed",
+  "loaded_libstdcxx": [
+    "/home/shipl/data/conda/envs/llama_factory/lib/libstdc++.so.6.0.29"
+  ],
+  "runtime_contract": "Existing compatible Conda/CUDA runtime is reused; only new compiler/linker files and caches are project-local."
+}

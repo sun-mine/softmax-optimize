@@ -1,0 +1,18 @@
+2026-12-06 项目文件与环境归集记录
+
+GitHub：用户已取消上传，未执行任何实际 git push；登录流程已取消，无新增登录凭据。曾只读取指定仓库的原始 master 历史，原有 main.py、pytorch_baseline.py 和 CSV 保留在本地项目历史中。Git remote 已移除。
+
+服务器项目：/home/shipl/data/llm/softmax_op
+本机项目：/Users/mac/mounts/smb-work/softmax_op
+本机交付位置：项目内 reports/交付文件/
+本机开发临时目录、PDF/PPT预览、传输包和早期暂存已收至 .local_archive/；其中 remaining_local_artifacts.tar.gz 已逐文件校验后删除原始临时路径。原交接文档中的本次交付目录已整体移入项目。
+
+系统依赖恢复：本次新增的 g++-12、libstdc++-12-dev 已卸载，原有 gcc-12、libgcc-12-dev、libstdc++6 保留。编译器、头文件及 libstdc++ 运行库副本放在服务器项目 .toolchain/；没有改系统默认编译器或 Shell 启动文件。
+恢复后验证：使用项目内工具链重建 CUDA 扩展成功，353 项算子测试通过，日志在 .runtime/logs/after_system_removal_*.log。
+
+服务器项目外文件：本次 8 个测试依赖 pip 缓存、1 个编译探针，以及经用户额外明确授权的 pip 自检、pip 版本查询缓存和 3 个无占用空 Nsight 锁，共 14 项，均迁入 .runtime/recovered_external/。manifest.json 保存原路径、项目内路径和校验值。最终核验这些原路径均不存在。
+只处理明确归属于本次任务且经授权的条目；未触碰其他项目缓存、/tmp/xxxtmp.log、用户原有软件或模型权重。系统自动记录的 dpkg、登录、sudo 等审计日志照常保留。
+
+之后运行：先 source scripts/env.sh；该脚本将编译器、Python 字节码、pip、Matplotlib、CUDA、Torch扩展、Hugging Face缓存及TMPDIR定位到项目内部。新机器可按 README 使用 scripts/bootstrap_local.sh，只下载/解包项目内工具链，不安装系统包。原有 CUDA、Python及PyTorch运行环境仍作为既有依赖复用。
+
+数值结论未改变：353算子测试通过；扩展长上下文Logits冻结阈值未全部通过，实验负面结果保持原样。

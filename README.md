@@ -8,6 +8,26 @@ CUDA Softmax 优化、离线自适应调度与真实 Qwen3-8B BF16 推理评估�
 
 自研内核通过 353 项正确性测试及 Compute Sanitizer 的 memcheck/racecheck。短文本的模型 Logits/PPL 回归通过，但扩展长上下文与逐步 Cache 验证 **未全部通过冻结误差阈值**；已检查的贪心 Token 一致不能替代 Logits 验收。所有负面结果保留在 `results/model_long_context.json`。当前自研模型后端是显式启用的实验选项，不是已验证的生产替换；性能收益必须连同数值限制一起解读。默认 Transformers 环境和模型权重均未被修改。
 
+为确认构建不依赖本次临时加入的系统开发包，系统中的 `g++-12` 与 `libstdc++-12-dev` 已移除；随后使用项目内 GCC 12 编译器、头文件及链接库副本重新构建，353 项测试在 1.34 秒内全部通过。项目内工具链用于构建；执行时继续复用既有兼容的 Conda/CUDA 运行库，未修改这些运行库。实测 Conda 的 `DT_RPATH` 优先，`/proc/self/maps` 中加载的仍是原 Conda `libstdc++.so.6.0.29`，因此不通过 `LD_PRELOAD` 强行改变现有运行时。`scripts/env.sh` 负责选择项目内构建工具并把缓存与临时目录固定在项目内。
+
+## 首次初始化
+
+Ubuntu 主机可在不使用 `sudo`、不执行 `apt install` 的情况下初始化项目工具链和测试环境：
+
+```bash
+cd /home/shipl/data/llm/softmax_op
+bash scripts/bootstrap_local.sh
+source scripts/env.sh
+```
+
+脚本通过 `apt-get download` 获取 amd64 的 `gcc-12`、`g++-12`、`cpp-12`、`libgcc-12-dev`、`libstdc++-12-dev` 和 `libstdc++6`，逐包核对并确认 C++ 链接库目标可解析后解压到 `.toolchain/`。每次运行都使用全新的下载 staging 目录，工具链与虚拟环境全部验证成功后才清理旧版本，避免多个旧版本同名包混合解压。脚本还会以已有 `/home/shipl/data/conda/envs/llama_factory/bin/python` 创建 `.venv --system-site-packages`，在项目虚拟环境中安装固定的 `pytest==9.2.0`、`iniconfig==2.3.1`、`pluggy==1.7.0`、`tomli==2.5.0` 及 pytest 正常解析出的依赖，不会升级或修改原 Conda 环境。基础 Python 可显式覆盖：
+
+```bash
+SOFTMAX_BASE_PYTHON=/path/to/python bash scripts/bootstrap_local.sh
+```
+
+CUDA Toolkit、PyTorch、Transformers 及模型推理依赖仍从所选基础 Python 环境复用，脚本不下载 CUDA、PyTorch 或模型权重。`.toolchain/`、`.venv/`、`.cache/`、`.runtime/` 和其他大缓存均位于项目内且已排除在 Git 跟踪之外。
+
 ## 运行
 
 ```bash
@@ -33,7 +53,9 @@ python benchmarks/benchmark_qwen3.py --dispatch-table results/dispatch.json --ba
 
 `results/acceptance.json` 区分“实验执行完成”和“数值验收通过”。完整重跑可用 `WITH_NVIDIA_PROFILERS=1 bash scripts/run_all.sh`；该命令完成后仍会因冻结模型阈值未通过而返回非零，不会吞掉失败。报告入口是 `reports/实验报告.html`，PDF 和 PPT 位于同一目录。
 
-交付包中的大型 Profiler 原始文件单独压缩在 `reports/profiler_raw.tar.gz`。从项目根目录执行 `tar -xzf reports/profiler_raw.tar.gz` 可恢复 Torch trace、Nsight Compute `.ncu-rep`、Nsight Systems `.nsys-rep` 和 SQLite 原始活动记录，再执行 `python scripts/analyze_profiling.py` 重建统计与图表。源代码 Git 提交保留小型实测数据；大型原始证据随交付压缩包保存。
+交付包中的大型 Profiler 原始文件单独压缩在 `reports/profiler_raw.tar.gz`。从项目根目录执行 `tar -xzf reports/profiler_raw.tar.gz` 可恢复 Torch trace、Nsight Compute `.ncu-rep`、Nsight Systems `.nsys-rep` 和 SQLite 原始活动记录，再执行 `python scripts/analyze_profiling.py` 重建统计与图表。小型实测数据保留在本地项目目录；大型原始证据随交付压缩包保存。
+
+本次本机产生的临时文件已经归档到项目内 `.local_archive/`；从外部临时位置收回的 14 项本次条目位于 `.runtime/recovered_external/`，包括本次 pip 条目、3 个空锁文件和工具链测试项。最终交付已从公共交接目录移至本项目 `reports/交付文件/`。GitHub 上传已取消，本项目未执行远程推送；交付以本地项目目录中的报告、答辩材料、验收记录和完整实验包为准。
 
 ## 实现与契约
 
@@ -73,7 +95,7 @@ PyTorch Profiler 的 Amdahl 分析只累计 `DeviceType.CUDA` 物理事件，避
 - `tests/`：逐内核数值、非默认 stream、CUDA Graph、模型输出及长上下文测试。
 - `benchmarks/`：全网格算子实验、线程数扫描、Qwen 精确形状调优、完整 Attention 和模型实验。
 - `results/`：原始重复样本、CSV、调度表、真实环境、测试日志、Profiler/Nsight 数据与图表。
-- `reports/`：最终课程报告和答辩材料（完成实测后生成）。
+- `reports/`：最终课程报告、答辩材料和 `交付文件/` 本地交付包。
 - `requirements.txt`：核心依赖版本；`results/environment_full.json` 含实际完整环境。
 
-原机虚拟环境基于已有 `llama_factory` 环境的只读系统包创建，新安装的测试包位于本项目 `.venv`。移植时应使用 Python 3.10 新环境安装固定依赖，设置 CUDA_HOME 和匹配的编译器，再重新编译本扩展；不要复制 `.so` 到不同 PyTorch/CUDA ABI 环境。
+原机虚拟环境基于已有 `llama_factory` 环境的只读系统包创建，新安装的测试包位于本项目 `.venv`。同机重建优先运行 `scripts/bootstrap_local.sh`；迁移到其他机器时，应准备兼容的 Python 3.10、PyTorch/CUDA 基础环境，再重新运行初始化脚本并编译本扩展。不要把已编译 `.so` 复制到不同 PyTorch/CUDA ABI 环境。

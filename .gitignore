@@ -1,5 +1,12 @@
+.idea/
+*.pyc
 .venv/
 .toolchain/
+.cache/
+.runtime/
+.scratch/
+.local_archive/
+.local_credentials/
 build/
 *.so
 *.egg-info/
@@ -8,11 +15,12 @@ __pycache__/
 ._*
 .DS_Store
 reports/*.tar.gz
+reports/*.sha256
+reports/交付文件/
 results/*.jsonl
 results/*.json.gz
 results/*.nsys-rep
 results/*.ncu-rep
-
 results/**/*_trace.json
 results/**/*.sqlite
 results/**/*.sqlite-*

@@ -1,0 +1,91 @@
+[
+  {
+    "original": "/home/shipl/.cache/pip/http/0/7/5/9/3/07593bb905dded4b84aacb1d96c1e64704669d6bab658dcaeab79c36",
+    "project_path": ".runtime/recovered_external/http/0/7/5/9/3/07593bb905dded4b84aacb1d96c1e64704669d6bab658dcaeab79c36",
+    "bytes": 4624,
+    "sha256": "e7354fd9bc06520ab2fbeef9d975543e076ec87e64b022260eb9f69b3c21c85b"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/b/8/e/6/d/b8e6d5935f9ced55635d32bdf46f328b37f77b0474abe35d0a0dbc83",
+    "project_path": ".runtime/recovered_external/http/b/8/e/6/d/b8e6d5935f9ced55635d32bdf46f328b37f77b0474abe35d0a0dbc83",
+    "bytes": 8825,
+    "sha256": "57d7abdac46e7dbb13b211b93318067da08e556911d3b2cc2afe7bda865e2455"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/0/c/2/1/8/0c218d526767991766d9b365a4f3e4449ce3579fd8b0f96a707d5a52",
+    "project_path": ".runtime/recovered_external/http/0/c/2/1/8/0c218d526767991766d9b365a4f3e4449ce3579fd8b0f96a707d5a52",
+    "bytes": 48937,
+    "sha256": "61fec68f32f3020362d40c5d6b4108b5a70c55d6c4082dacdb06535cb2a2eb4d"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/2/5/6/0/3/25603daf65c6bff9032b0bd6188db919b28c8f70c749b7077d1e2521",
+    "project_path": ".runtime/recovered_external/http/2/5/6/0/3/25603daf65c6bff9032b0bd6188db919b28c8f70c749b7077d1e2521",
+    "bytes": 413010,
+    "sha256": "8c1ce22a1364f61c271be2cd194ea93ab3380284e09fcf132a6032df451d4d4f"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/3/3/9/7/4/33974f84394d9a943f68359da08431dab4af9f86c33962982ea21b5f",
+    "project_path": ".runtime/recovered_external/http/3/3/9/7/4/33974f84394d9a943f68359da08431dab4af9f86c33962982ea21b5f",
+    "bytes": 9080,
+    "sha256": "1f909409181186bb04204fe52dfe3b10a6abf469d84374f1ac6e0f13f363cfee"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/a/7/2/c/c/a72cce8e1aca1480f778f44ec8ebe2335486756b4169be34aed313c0",
+    "project_path": ".runtime/recovered_external/http/a/7/2/c/c/a72cce8e1aca1480f778f44ec8ebe2335486756b4169be34aed313c0",
+    "bytes": 28321,
+    "sha256": "41e29e062f445f510628161553a6e935730ae7e68358e1c673e0422f1a4c670d"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/c/8/4/6/0/c84608549463ae90303a0f39c4b1e01a1717f15e0529931eee51391c",
+    "project_path": ".runtime/recovered_external/http/c/8/4/6/0/c84608549463ae90303a0f39c4b1e01a1717f15e0529931eee51391c",
+    "bytes": 46694,
+    "sha256": "4e0e245026cbe4399c54c40d721b237cd848808cc0124ef27b674e5a0d48eaa3"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/6/a/3/0/2/6a3023978b67bd95fe48fba14c9d7ad98ffb88b07c1ce288aadc4e58",
+    "project_path": ".runtime/recovered_external/http/6/a/3/0/2/6a3023978b67bd95fe48fba14c9d7ad98ffb88b07c1ce288aadc4e58",
+    "bytes": 16001,
+    "sha256": "b99e54f1003a7502a09a13760db5a33015dc7d9cabae4c894274daea9a2993c4"
+  },
+  {
+    "original": "/tmp/softmax-toolchain-test",
+    "project_path": ".runtime/recovered_external/tmp/softmax-toolchain-test",
+    "bytes": 1365448,
+    "sha256": "816bd72ab48b1d3b0996d79687b0b6bbf574eca4949bbc567e46f8d080d84c44"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/selfcheck/0f1aaa07a23df1ddff0a2674f7d4461b1b14e05a75e410916f956cd7",
+    "project_path": ".runtime/recovered_external/pip_remaining/selfcheck/0f1aaa07a23df1ddff0a2674f7d4461b1b14e05a75e410916f956cd7",
+    "bytes": 105,
+    "sha256": "ae039c52f66e539e1ad15813cf23192feabd99257c9c842a836593bc0bfbf5c4",
+    "authorization": "Explicit user approval on 2026-12-06 to relocate these five shared cache/lock entries"
+  },
+  {
+    "original": "/home/shipl/.cache/pip/http/a/1/9/5/3/a19537d3cf37c122db841d6fe4cd322bc10d1a558bb00d146b85cb9a",
+    "project_path": ".runtime/recovered_external/pip_remaining/http/a/1/9/5/3/a19537d3cf37c122db841d6fe4cd322bc10d1a558bb00d146b85cb9a",
+    "bytes": 40743,
+    "sha256": "7011646be4dc59b7934c4ffdf83000f9164294836607d6c1f7d9ffcdfe46f67f",
+    "authorization": "Explicit user approval on 2026-12-06 to relocate these five shared cache/lock entries"
+  },
+  {
+    "original": "/tmp/nvidia/nsight_systems/SessionManager-32894139v0.lock",
+    "project_path": ".runtime/recovered_external/nsight_locks/nvidia/nsight_systems/SessionManager-32894139v0.lock",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authorization": "Explicit user approval on 2026-12-06 to relocate these five shared cache/lock entries"
+  },
+  {
+    "original": "/tmp/nvidia/nsight_systems/telemetry-1000/telemetry.lock",
+    "project_path": ".runtime/recovered_external/nsight_locks/nvidia/nsight_systems/telemetry-1000/telemetry.lock",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authorization": "Explicit user approval on 2026-12-06 to relocate these five shared cache/lock entries"
+  },
+  {
+    "original": "/tmp/nsight-compute-lock",
+    "project_path": ".runtime/recovered_external/nsight_locks/nsight-compute-lock",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authorization": "Explicit user approval on 2026-12-06 to relocate these five shared cache/lock entries"
+  }
+]
