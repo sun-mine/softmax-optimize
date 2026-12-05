@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 227.18it/s]
+128 adaptive layers 36
+128 fused layers 36
+2048 adaptive layers 36
+2048 fused layers 36

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CUDA Softmax 答辩演示数据",
+  "type": "object",
+  "required": [
+    "metadata",
+    "objectives",
+    "stability",
+    "implementations",
+    "raceFix",
+    "operator",
+    "profile",
+    "model",
+    "amdahl",
+    "limitations",
+    "reproduction",
+    "sources"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["title", "subtitle", "authorLine", "dateLine", "environment"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string", "minLength": 1 },
+        "authorLine": { "type": "string", "minLength": 1 },
+        "dateLine": { "type": "string", "minLength": 1 },
+        "environment": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["item", "value"],
+            "properties": {
+              "item": { "type": "string", "minLength": 1 },
+              "value": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "objectives": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "string", "minLength": 1 } },
+    "stability": {
+      "type": "object",
+      "required": ["formula", "points", "semantics"],
+      "properties": {
+        "formula": { "type": "string", "minLength": 1 },
+        "points": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string", "minLength": 1 } },
+        "semantics": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["case", "contract"],
+            "properties": {
+              "case": { "type": "string" },
+              "contract": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "implementations": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["version", "name", "mechanism", "boundary"],
+        "properties": {
+          "version": { "type": "string" },
+          "name": { "type": "string" },
+          "mechanism": { "type": "string" },
+          "boundary": { "type": "string" }
+        }
+      }
+    },
+    "raceFix": {
+      "type": "object",
+      "required": ["symptom", "rootCause", "fix", "regressionTests", "verification"],
+      "properties": {
+        "symptom": { "type": "string" },
+        "rootCause": { "type": "string" },
+        "fix": { "type": "string" },
+        "regressionTests": { "type": "integer", "minimum": 1 },
+        "verification": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["item", "value"],
+            "properties": {
+              "item": { "type": "string" },
+              "value": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "operator": {
+      "type": "object",
+      "required": ["latencyChart", "peakSummary", "heatmap", "insights"],
+      "properties": {
+        "latencyChart": { "$ref": "#/$defs/chart" },
+        "peakSummary": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/metricRow" } },
+        "heatmap": {
+          "type": "object",
+          "required": ["columns", "rows"],
+          "properties": {
+            "columns": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "type": "string" } },
+            "rows": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 7,
+              "items": {
+                "type": "object",
+                "required": ["label", "values"],
+                "properties": {
+                  "label": { "type": "string" },
+                  "values": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "insights": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["chart", "insights"],
+      "properties": {
+        "chart": { "$ref": "#/$defs/chart" },
+        "insights": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["integration", "correctness", "performanceChart", "metrics", "performanceNote"],
+      "properties": {
+        "integration": { "type": "array", "minItems": 4, "maxItems": 7, "items": { "$ref": "#/$defs/metricRow" } },
+        "correctness": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/metricRow" } },
+        "performanceChart": { "$ref": "#/$defs/chart" },
+        "metrics": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/metricRow" } },
+        "performanceNote": { "type": "string", "minLength": 1 }
+      }
+    },
+    "amdahl": {
+      "type": "object",
+      "required": ["chart", "metrics", "insights"],
+      "properties": {
+        "chart": { "$ref": "#/$defs/chart" },
+        "metrics": { "type": "array", "minItems": 3, "maxItems": 6, "items": { "$ref": "#/$defs/metricRow" } },
+        "insights": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } }
+      }
+    },
+    "limitations": { "type": "array", "minItems": 3, "maxItems": 6, "items": { "type": "string" } },
+    "reproduction": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["step", "command"],
+        "properties": {
+          "step": { "type": "string" },
+          "command": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "required": ["report", "operator", "profile", "model", "correctness"],
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "metricRow": {
+      "type": "object",
+      "required": ["item", "value"],
+      "properties": {
+        "item": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "required": ["title", "unit", "categories", "series"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "categories": { "type": "array", "minItems": 2, "maxItems": 14, "items": { "type": "string" } },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["name", "values"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "values": { "type": "array", "minItems": 2, "items": { "type": "number" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

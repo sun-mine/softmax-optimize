@@ -1,0 +1,3287 @@
+{
+  "devices": {
+    "NVIDIA GeForce RTX 4090": {
+      "bfloat16:1024:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1024:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1024:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1024:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1024:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1024:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1024:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1024:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:128:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:128:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:128:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:128:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:512": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:513": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:514": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:515": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:516": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:517": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:518": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:519": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:128:520": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:521": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:128:522": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:523": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:524": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:525": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:526": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:527": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:528": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:529": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:530": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:531": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:128:532": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:533": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:534": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:535": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:536": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:537": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:538": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:539": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:540": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:541": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:128:542": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:128:543": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:128:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:128:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:131072:4096": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:131072:512": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:16384:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:512": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:513": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:1:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:1:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:513": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:514": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:515": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:516": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:517": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:518": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:519": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:520": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:521": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:522": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:523": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:524": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:525": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:526": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:527": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:528": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:529": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:530": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:531": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:532": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:533": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:534": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:535": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:536": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:537": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:538": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:539": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:540": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:541": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:256:542": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:256:543": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32768:1024": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32768:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1026": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1027": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1028": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1029": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1030": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1031": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1032": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1033": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1034": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1035": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1036": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1037": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1038": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1039": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1040": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1041": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1042": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1043": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1044": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1045": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1046": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1047": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1049": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1050": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1051": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1052": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1053": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:1054": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:1055": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:129": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:130": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:131": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:132": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:133": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:134": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:135": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:136": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:137": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:138": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:139": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:140": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:141": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:142": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:143": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:144": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:145": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:146": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:147": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:148": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:149": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:150": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:151": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:152": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:153": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:154": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:155": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:156": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:157": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:158": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:159": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2049": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2050": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2051": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2052": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2053": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2054": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2055": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2056": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2057": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2058": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2059": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2060": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2061": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2062": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2063": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2064": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2065": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2066": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2067": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2068": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2069": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2070": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2071": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2072": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2073": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2074": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2075": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2076": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2077": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:2078": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:2079": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:257": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:258": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:259": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:260": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:261": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:262": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:263": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:264": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:265": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:266": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:267": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:268": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:269": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:270": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:271": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:272": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:273": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:274": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:275": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:276": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:277": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:278": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:279": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:280": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:281": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:282": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:283": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:32:284": {
+        "block_size": 128,
+        "variant": "block"
+      },
+      "bfloat16:32:285": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:286": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:287": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4097": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4098": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4099": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4100": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4101": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4102": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4103": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4104": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4105": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4106": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4107": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4108": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4109": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4110": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4111": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4112": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4113": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4114": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4115": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4116": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4117": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4118": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4119": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4120": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4121": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4122": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4123": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4124": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4125": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4126": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:4127": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:512": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:513": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:514": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:515": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:516": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:517": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:518": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:519": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:520": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:521": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:522": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:523": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:524": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:525": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:526": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:527": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:528": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:529": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:530": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:531": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:532": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:533": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:534": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:535": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:536": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:537": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:538": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:539": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:540": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:541": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:542": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:543": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:544": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:545": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:546": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:547": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:548": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:549": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:550": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:551": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:552": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:553": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:554": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:555": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:556": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:557": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:558": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:559": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:560": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:561": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:562": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:563": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:564": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:565": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:566": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:567": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:568": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:569": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:570": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:571": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:572": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:573": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:574": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:575": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:576": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:577": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:578": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:579": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:580": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:581": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:582": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:583": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:584": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:585": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:586": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:587": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:588": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:589": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:590": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:591": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:592": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:593": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:594": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:595": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:596": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:597": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:598": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:599": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:600": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:601": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:602": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:603": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:604": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:605": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:606": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:607": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:608": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:609": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:610": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:611": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:612": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:613": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:614": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:615": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:616": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:617": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:618": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:619": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:620": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:621": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:622": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:623": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:624": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:625": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:626": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:627": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:628": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:629": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:630": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:631": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:632": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:633": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:634": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:635": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:636": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:637": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:638": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:639": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:32:640": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:641": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:642": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:643": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:644": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:645": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:646": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:647": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:648": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:649": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:650": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:651": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:652": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:653": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:654": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:655": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:656": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:657": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:658": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:659": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:660": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:661": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:662": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:663": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:664": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:665": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:666": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:667": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:668": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:669": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:670": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:671": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:672": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:673": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:674": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:675": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:676": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:677": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:678": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:679": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:680": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:681": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:682": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:683": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:684": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:685": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:686": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:687": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:688": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:689": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:690": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:691": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:692": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:693": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:694": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:695": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:696": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:697": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:698": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:699": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:700": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:701": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:702": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:703": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:704": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:705": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:706": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:707": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:708": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:709": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:710": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:711": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:712": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:713": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:714": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:715": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:716": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:717": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:718": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:719": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:720": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:721": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:722": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:723": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:724": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:725": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:726": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:727": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:728": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:729": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:730": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:731": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:732": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:733": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:734": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:735": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:736": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:737": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:738": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:739": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:740": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:741": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:742": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:743": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:744": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:745": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:746": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:747": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:748": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:749": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:750": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:751": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:752": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:753": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:754": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:755": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:756": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:757": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:758": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:759": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:760": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:761": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:762": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:763": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:764": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:765": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:32:766": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:32:767": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:32:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:4096:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:4096:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:4096:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:4096:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:4096:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:4096": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:4096:4097": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:4096:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:4096:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:512:1024": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "bfloat16:512:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:512:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:512:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:512:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:512:2048": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "bfloat16:512:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:512:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:512:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:512:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:512:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:512:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:512:513": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "bfloat16:512:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:512:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:513": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:514": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:515": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:516": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:517": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:518": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:519": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:520": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:521": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:522": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:523": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:524": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:525": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:64:526": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:527": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:528": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:529": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:530": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:531": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:532": {
+        "block_size": 512,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:533": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:64:534": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:535": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:536": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:537": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:538": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:64:539": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:540": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:64:541": {
+        "block_size": 512,
+        "variant": "block"
+      },
+      "bfloat16:64:542": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:64:543": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:65536:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:65536:512": {
+        "block_size": 128,
+        "variant": "vectorized"
+      },
+      "bfloat16:8192:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:8192:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:8192:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:8192:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:8192:16384": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "bfloat16:8192:2048": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "bfloat16:8192:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:8192:256": {
+        "block_size": 128,
+        "variant": "warp"
+      },
+      "bfloat16:8192:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:8192:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:8192:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "bfloat16:8192:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:8192:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:8192:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "bfloat16:8192:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1024:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1024:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1024:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1024:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1024:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1024:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1024:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1024:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:128:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:128:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:128:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:128:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:512": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:513": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:128:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:128:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:512": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:513": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:1:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:1:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:32:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:32:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:32:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:32:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:512": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:513": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:32:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:32:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:4096:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:4096:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:4096:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:4096:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:4096:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:4096": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "float16:4096:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:4096:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:4096:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:512:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:512:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:512:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:512:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:512:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:512:513": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float16:512:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:512:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:8192:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:8192:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:16384": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float16:8192:2048": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "float16:8192:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:8192:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:8192:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float16:8192:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float16:8192:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1024:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1024:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1024:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1024:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1024:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1024:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1024:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1024:8192": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:128:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:128:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:128:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:128:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:128:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:128:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:128:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:128:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:128:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:128:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:128:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:128:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:128:513": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "float32:128:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:128:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1:513": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:1:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:1:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:1024": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:32:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:32:16384": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:32:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:32:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:512": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:32:513": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "float32:32:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:32:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:4096:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:4096:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:16384": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:4096:2048": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "float32:4096:2049": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:4096:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:4096:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:4096:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:4096:8192": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:512:1024": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:512:1025": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:512:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:512:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:512:16384": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:512:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:512:2049": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:512:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:512:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:512:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:512:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:512:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:512:513": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:512:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:512:8192": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:8192:1024": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:1025": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:8192:127": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:128": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:16384": {
+        "block_size": 256,
+        "variant": "online"
+      },
+      "float32:8192:2048": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:8192:2049": {
+        "block_size": 256,
+        "variant": "block"
+      },
+      "float32:8192:256": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:32": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:4096": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:8192:4097": {
+        "block_size": 256,
+        "variant": "vectorized"
+      },
+      "float32:8192:512": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:513": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:64": {
+        "block_size": 256,
+        "variant": "warp"
+      },
+      "float32:8192:8192": {
+        "block_size": 256,
+        "variant": "block"
+      }
+    }
+  },
+  "schema_version": 1
+}

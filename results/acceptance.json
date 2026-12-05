@@ -1,0 +1,28 @@
+{
+  "created_at_utc": "2026-12-05T15:34:45.547799+00:00",
+  "artifact_checks": {
+    "kernel_315_independent_cases": true,
+    "qwen_512_tuned_shapes": true,
+    "kernel_353_tests": true,
+    "memcheck_zero_errors": true,
+    "racecheck_zero_hazards": true,
+    "model_48_case_backend_groups": true,
+    "model_repeats": true,
+    "attention_48_groups": true,
+    "ncu_six_profiles": true,
+    "nsys_trace": true,
+    "profiling_analysis": true,
+    "model_paired_analysis": true
+  },
+  "all_experiments_completed": true,
+  "numerical_acceptance": {
+    "kernel_passed": true,
+    "short_custom_passed": true,
+    "short_all_backends_passed": false,
+    "long_context_custom_passed": false
+  },
+  "model_successful_groups": 47,
+  "model_oom_groups": 1,
+  "successful_measured_runs": 470,
+  "interpretation": "Experiment completion is independent of numerical acceptance. Long-context custom logits and the SDPA numerical control retain their frozen threshold failures. Performance figures are research observations, not proof of numerically validated deployment."
+}

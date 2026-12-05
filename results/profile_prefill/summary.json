@@ -1,0 +1,150 @@
+{
+  "created_at_utc": "2026-12-05T15:00:11.648438+00:00",
+  "model_path": "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B",
+  "dtype": "bfloat16",
+  "phase": "prefill",
+  "batch_size": 1,
+  "input_length": 1024,
+  "decode_tokens": null,
+  "warmup": 3,
+  "repeats": 3,
+  "block_size": 256,
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "num_key_value_groups": 4,
+  "self_cuda_sum_is_non_nested": true,
+  "cuda_physical_events_only": true,
+  "summaries": [
+    {
+      "backend": "eager",
+      "status": "ok",
+      "cast_fused": false,
+      "total_self_cuda_time_us": 432140.75900000095,
+      "softmax_self_cuda_time_us": 32337.97400000005,
+      "softmax_self_cuda_fraction": 0.07483203869690981,
+      "amdahl_max_speedup_if_softmax_free": 1.080884814246604,
+      "softmax_operator_count": 1,
+      "softmax_operators": [
+        "void (anonymous namespace)::softmax_warp_forward<float, float, float, 10, false, false>(float*, float const*, int, int, int, bool const*, int, bool)"
+      ],
+      "cuda_physical_event_count": 40,
+      "cuda_timing_verified": true,
+      "sdpa_operator_markers": [],
+      "sdpa_backend_markers": {
+        "flash": [],
+        "efficient": [],
+        "math": []
+      },
+      "detected_sdpa_backends": [],
+      "custom_kernel_markers": [],
+      "custom_kernel_verified": true,
+      "configured_attn_implementation": "eager",
+      "backend_route_verified": true,
+      "gqa_route": "Qwen3 eager-compatible function calls repeat_kv before score matmul",
+      "attribution": "denominator is CUDA-device physical events only; numerator is CUDA-device events with 'softmax' in the kernel name; CPU aten attribution rows are excluded to avoid double counting",
+      "trace_json": "results/profile_prefill/eager_prefill_trace.json",
+      "operators_csv": "results/profile_prefill/eager_prefill_operators.csv"
+    },
+    {
+      "backend": "adaptive",
+      "status": "ok",
+      "cast_fused": true,
+      "total_self_cuda_time_us": 364462.81100000156,
+      "softmax_self_cuda_time_us": 14941.744000000182,
+      "softmax_self_cuda_fraction": 0.040996621737629406,
+      "amdahl_max_speedup_if_softmax_free": 1.0427491942853337,
+      "softmax_operator_count": 1,
+      "softmax_operators": [
+        "void (anonymous namespace)::vectorized_softmax_kernel<__nv_bfloat16>(__nv_bfloat16 const*, __nv_bfloat16*, long, int)"
+      ],
+      "cuda_physical_event_count": 40,
+      "cuda_timing_verified": true,
+      "sdpa_operator_markers": [],
+      "sdpa_backend_markers": {
+        "flash": [],
+        "efficient": [],
+        "math": []
+      },
+      "detected_sdpa_backends": [],
+      "custom_kernel_markers": [
+        "void (anonymous namespace)::vectorized_softmax_kernel<__nv_bfloat16>(__nv_bfloat16 const*, __nv_bfloat16*, long, int)"
+      ],
+      "custom_kernel_verified": true,
+      "configured_attn_implementation": "eager",
+      "backend_route_verified": true,
+      "gqa_route": "Qwen3 eager-compatible function calls repeat_kv before score matmul",
+      "attribution": "denominator is CUDA-device physical events only; numerator is CUDA-device events with 'softmax' in the kernel name; CPU aten attribution rows are excluded to avoid double counting",
+      "trace_json": "results/profile_prefill/adaptive_prefill_trace.json",
+      "operators_csv": "results/profile_prefill/adaptive_prefill_operators.csv"
+    },
+    {
+      "backend": "fused",
+      "status": "ok",
+      "cast_fused": true,
+      "total_self_cuda_time_us": 343481.0309999994,
+      "softmax_self_cuda_time_us": 24080.585999999992,
+      "softmax_self_cuda_fraction": 0.07010746977756695,
+      "amdahl_max_speedup_if_softmax_free": 1.0753930884473253,
+      "softmax_operator_count": 1,
+      "softmax_operators": [
+        "void (anonymous namespace)::fused_softmax_kernel<__nv_bfloat16, __nv_bfloat16>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long, int, int, int, long, long, long, long, float)"
+      ],
+      "cuda_physical_event_count": 39,
+      "cuda_timing_verified": true,
+      "sdpa_operator_markers": [],
+      "sdpa_backend_markers": {
+        "flash": [],
+        "efficient": [],
+        "math": []
+      },
+      "detected_sdpa_backends": [],
+      "custom_kernel_markers": [
+        "void (anonymous namespace)::fused_softmax_kernel<__nv_bfloat16, __nv_bfloat16>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, long, int, int, int, long, long, long, long, float)"
+      ],
+      "custom_kernel_verified": true,
+      "configured_attn_implementation": "eager",
+      "backend_route_verified": true,
+      "gqa_route": "Qwen3 eager-compatible function calls repeat_kv before score matmul",
+      "attribution": "denominator is CUDA-device physical events only; numerator is CUDA-device events with 'softmax' in the kernel name; CPU aten attribution rows are excluded to avoid double counting",
+      "trace_json": "results/profile_prefill/fused_prefill_trace.json",
+      "operators_csv": "results/profile_prefill/fused_prefill_operators.csv"
+    },
+    {
+      "backend": "sdpa",
+      "status": "ok",
+      "cast_fused": true,
+      "total_self_cuda_time_us": 311304.992000001,
+      "softmax_self_cuda_time_us": 0,
+      "softmax_self_cuda_fraction": 0.0,
+      "amdahl_max_speedup_if_softmax_free": 1.0,
+      "softmax_operator_count": 0,
+      "softmax_operators": [],
+      "cuda_physical_event_count": 33,
+      "cuda_timing_verified": true,
+      "sdpa_operator_markers": [
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "sdpa_backend_markers": {
+        "flash": [
+          "aten::_flash_attention_forward",
+          "aten::_scaled_dot_product_flash_attention",
+          "void pytorch_flash::flash_fwd_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 64, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 64, 4, cutlass::bfloat16_t> >, false, true, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)"
+        ],
+        "efficient": [],
+        "math": []
+      },
+      "detected_sdpa_backends": [
+        "flash"
+      ],
+      "custom_kernel_markers": [],
+      "custom_kernel_verified": true,
+      "configured_attn_implementation": "sdpa",
+      "backend_route_verified": true,
+      "gqa_route": "Transformers Qwen3Attention.forward -> ALL_ATTENTION_FUNCTIONS['sdpa']; the Transformers SDPA interface owns repeat_kv",
+      "attribution": "denominator is CUDA-device physical events only; numerator is CUDA-device events with 'softmax' in the kernel name; CPU aten attribution rows are excluded to avoid double counting",
+      "trace_json": "results/profile_prefill/sdpa_prefill_trace.json",
+      "operators_csv": "results/profile_prefill/sdpa_prefill_operators.csv"
+    }
+  ]
+}

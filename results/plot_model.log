@@ -1,0 +1,10 @@
+{
+  "summary": "results/model_summary.json",
+  "plots": {
+    "ttft": "results/figures/model_ttft.png",
+    "tpot": "results/figures/model_tpot.png",
+    "throughput": "results/figures/model_throughput.png",
+    "memory": "results/figures/model_memory.png"
+  },
+  "paired_trial_count": 3300
+}

@@ -1,0 +1,9 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 209.60it/s]
+{
+  "details_jsonl": "results/model_details.jsonl",
+  "details_csv": "results/model_details.csv",
+  "aggregate_csv": "results/model_aggregate.csv",
+  "metadata_json": "results/model_metadata.json",
+  "rows": 471,
+  "aggregates": 48
+}

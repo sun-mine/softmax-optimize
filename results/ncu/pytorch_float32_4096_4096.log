@@ -1,0 +1,4 @@
+==PROF== Connected to process 3434840 (/home/shipl/data/conda/envs/llama_factory/bin/python3.10)
+==PROF== Profiling "cunn_SoftMaxForwardSmem": 0%....50%....100% - 35 passes
+==PROF== Disconnected from process 3434840
+==PROF== Report: /home/shipl/data/llm/softmax_op/results/ncu/pytorch_float32_4096_4096.ncu-rep

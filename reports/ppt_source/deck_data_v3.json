@@ -1,0 +1,508 @@
+{
+  "metadata": {
+    "title": "CUDA Softmax 优化与 Qwen3-8B 推理实验",
+    "subtitle": "从单行归约到离线调度、融合算子与模型端验证",
+    "authorLine": "课程项目答辩 · 全部性能数字来自 RTX 4090 实测",
+    "dateLine": "2026年12月5日",
+    "environment": [
+      {
+        "item": "GPU",
+        "value": "NVIDIA GeForce RTX 4090 · SM 8.9"
+      },
+      {
+        "item": "CUDA Toolkit",
+        "value": "12.2 · PyTorch Runtime 12.4"
+      },
+      {
+        "item": "PyTorch",
+        "value": "2.6.0+cu124"
+      },
+      {
+        "item": "Transformers",
+        "value": "4.52.3"
+      },
+      {
+        "item": "Python / GCC",
+        "value": "3.10.16 / GCC 12.4"
+      },
+      {
+        "item": "模型",
+        "value": "Qwen3-8B（post-trained，本地权重）"
+      },
+      {
+        "item": "推理精度",
+        "value": "BF16；Softmax 归约使用 FP32"
+      }
+    ]
+  },
+  "objectives": [
+    "实现 Naive / Block / Warp / Vectorized / Online / Adaptive / Fused 七条真实 CUDA 路径。",
+    "在 FP32 / FP16 / BF16 下对齐 PyTorch 的稳定 Softmax 与非有限值语义。",
+    "以 device + dtype:M:N 离线实测表选核；运行时不在线测量。",
+    "接入真实 Qwen3-8B，核验算子、模型输出、TTFT / TPOT 与 Profiler。"
+  ],
+  "stability": {
+    "formula": "yᵢ = exp(xᵢ − maxⱼ xⱼ) / Σₖ exp(xₖ − maxⱼ xⱼ)",
+    "points": [
+      "先减行最大值，指数与 max/sum 归约均使用 FP32；最终结果写回输入 dtype。",
+      "Fused 路径复现 Eager 的低精度舍入顺序：先 scale 舍入，再 mask 加法舍入，随后 FP32 Softmax。",
+      "未启用 fast-math；当前 CUDA stream、device guard 与布局/类型检查由 C++ 入口保证。"
+    ],
+    "semantics": [
+      {
+        "case": "全 −∞ 行",
+        "contract": "按 PyTorch 语义输出 NaN"
+      },
+      {
+        "case": "含 +∞ 行",
+        "contract": "∞−∞ 传播 NaN，与 PyTorch 一致"
+      },
+      {
+        "case": "全 finfo.min 行",
+        "contract": "减最大值后得到均匀分布"
+      },
+      {
+        "case": "CPU / 非连续 / requires_grad",
+        "contract": "Python API 回退 PyTorch；训练不走自定义核"
+      }
+    ]
+  },
+  "implementations": [
+    {
+      "version": "V0",
+      "name": "Naive",
+      "mechanism": "每线程处理一整行，串行计算 max、sum 和输出。",
+      "boundary": "基线；低并行度"
+    },
+    {
+      "version": "V1",
+      "name": "Block",
+      "mechanism": "每 block 一行，warp + shared memory 两级归约。",
+      "boundary": "通用 N≤16384"
+    },
+    {
+      "version": "V2",
+      "name": "Warp",
+      "mechanism": "每 warp 一行，短行数据驻留寄存器并 shuffle 归约。",
+      "boundary": "N≤1024；长行转 Block"
+    },
+    {
+      "version": "V3",
+      "name": "Vectorized",
+      "mechanism": "对齐向量加载/存储，非规则尾部标量处理。",
+      "boundary": "未对齐 storage offset 回退 Block"
+    },
+    {
+      "version": "V4",
+      "name": "Online",
+      "mechanism": "合并 max 与归一化和的在线更新，保持数值稳定。",
+      "boundary": "减少读遍历，形状相关"
+    },
+    {
+      "version": "V5",
+      "name": "Adaptive",
+      "mechanism": "按 GPU 与 dtype:M:N 精确键读取离线最优 variant/block。",
+      "boundary": "未命中使用确定性启发式"
+    },
+    {
+      "version": "V6",
+      "name": "Fused",
+      "mechanism": "融合 scale、广播 additive mask 与 FP32 Softmax。",
+      "boundary": "4D scores；mask 可为空"
+    }
+  ],
+  "raceFix": {
+    "symptom": "线程数扫描中，Block 归约偶发出现非确定性误差；单次调用难以稳定复现。",
+    "rootCause": "block_reduce_max 返回 shared[0] 后缺少同步，部分 warp 已开始复用 shared memory 写 sum，另一些 warp 仍在读 max。",
+    "fix": "先把 shared[0] 保存到线程局部变量，再执行 __syncthreads() 后返回；sum 归约同样保护复用边界。",
+    "regressionTests": 353,
+    "verification": [
+      {
+        "item": "GPU pytest",
+        "value": "353 passed"
+      },
+      {
+        "item": "Compute Sanitizer memcheck",
+        "value": "0 errors"
+      },
+      {
+        "item": "Compute Sanitizer racecheck",
+        "value": "0 hazards · 0 errors · 0 warnings"
+      }
+    ]
+  },
+  "operator": {
+    "latencyChart": {
+      "title": "BF16，M=4096：CUDA Graph 设备时间",
+      "unit": "μs（越低越好）",
+      "categories": [
+        "N=128",
+        "N=512",
+        "N=1024",
+        "N=2048",
+        "N=4096",
+        "N=8192",
+        "N=16384"
+      ],
+      "series": [
+        {
+          "name": "PyTorch",
+          "values": [
+            2.3398399353027344,
+            4.309119880199432,
+            7.740799784660339,
+            49.71007823944092,
+            59.048638343811035,
+            145.43359756469727,
+            290.8153533935547
+          ]
+        },
+        {
+          "name": "Adaptive",
+          "values": [
+            2.155520021915436,
+            4.500479996204376,
+            7.9206401109695435,
+            23.889920711517334,
+            46.708478927612305,
+            150.37952423095703,
+            303.5238456726074
+          ]
+        },
+        {
+          "name": "Vectorized",
+          "values": [
+            12.78831958770752,
+            14.018559455871582,
+            16.972800493240356,
+            23.49503993988037,
+            66.71872138977051,
+            150.32832145690918,
+            304.32960510253906
+          ]
+        },
+        {
+          "name": "Warp",
+          "values": [
+            2.1452799439430237,
+            4.49535995721817,
+            7.203840017318726,
+            24.499199390411377,
+            46.09424114227295,
+            165.72927474975586,
+            350.37696838378906
+          ]
+        }
+      ]
+    },
+    "peakSummary": [
+      {
+        "item": "完整验证形状",
+        "value": "315"
+      },
+      {
+        "item": "Graph GPU 时间获胜",
+        "value": "149 / 315"
+      },
+      {
+        "item": "Graph 几何平均加速",
+        "value": "1.032×"
+      },
+      {
+        "item": "最大 Graph 加速",
+        "value": "3.709×"
+      },
+      {
+        "item": "API 中位加速",
+        "value": "0.524×"
+      },
+      {
+        "item": "归一化融合最高加速",
+        "value": "5.502×（Q=2048, K=2048）"
+      }
+    ],
+    "heatmap": {
+      "columns": [
+        "N=128",
+        "N=513",
+        "N=1025",
+        "N=2049",
+        "N=4097",
+        "N=8192"
+      ],
+      "rows": [
+        {
+          "label": "M=32",
+          "values": [
+            "warp/256",
+            "block/512",
+            "vectorized/256",
+            "vectorized/512",
+            "vectorized/512",
+            "vectorized/256"
+          ]
+        },
+        {
+          "label": "M=512",
+          "values": [
+            "warp/256",
+            "online/256",
+            "vectorized/256",
+            "vectorized/256",
+            "vectorized/256",
+            "vectorized/256"
+          ]
+        },
+        {
+          "label": "M=4096",
+          "values": [
+            "warp/256",
+            "warp/256",
+            "vectorized/256",
+            "vectorized/256",
+            "block/256",
+            "vectorized/256"
+          ]
+        }
+      ]
+    },
+    "insights": [
+      "BF16 离线表包含 610 个已实测精确键；最多选择 block（307 键）。",
+      "Graph 设备时间几何平均为 1.032×，但 API 中位仅 0.524×，短任务受提交开销主导。",
+      "每个单元格均是 device + bfloat16:M:N 精确键；运行时不做在线调优。"
+    ]
+  },
+  "profile": {
+    "chart": {
+      "title": "Prefill B=1, L=1024：独立 Softmax 占比",
+      "unit": "总 self CUDA 时间占比（%）",
+      "categories": [
+        "Eager",
+        "Adaptive",
+        "Fused",
+        "SDPA"
+      ],
+      "series": [
+        {
+          "name": "Softmax 占比",
+          "values": [
+            7.483203869690981,
+            4.09966217376294,
+            7.010746977756694,
+            0
+          ]
+        }
+      ]
+    },
+    "insights": [
+      "Eager Prefill 中独立 Softmax 占 7.48%，完全消除时 Amdahl 上限为 1.081×。",
+      "Decode 中 Eager 独立 Softmax 仅占 0.7%，单算子优化的端到端空间更小。",
+      "SDPA 由 flash 内核承载，Profiler 中没有独立 Softmax 事件。",
+      "Nsight：NCU 6 profiles；Vectorized FP32 实测 896.2 GB/s（DRAM 峰值 93.1%）。NSYS 4 个后端区间仅作 trace 证据。"
+    ]
+  },
+  "model": {
+    "integration": [
+      {
+        "item": "模型身份",
+        "value": "Qwen3-8B post-trained，本地 5 分片权重；不是 Base 模型"
+      },
+      {
+        "item": "Attention 结构",
+        "value": "保留 RoPE、GQA repeat_kv、KV Cache 与原 mask 生成"
+      },
+      {
+        "item": "BF16 契约",
+        "value": "Adaptive/Fused 内部 FP32 归约并返回 BF16；B1 同时消除显式 cast 中间张量"
+      },
+      {
+        "item": "接入方式",
+        "value": "可恢复上下文切换 eager attention 函数；模块补丁是进程级实验接口"
+      },
+      {
+        "item": "评测口径",
+        "value": "固定长度、忽略 EOS、每次重建 Cache；TTFT/TPOT 同步计时"
+      }
+    ],
+    "correctness": [
+      {
+        "item": "短语料回归",
+        "value": "Adaptive：短语料逐项通过；Fused：短语料逐项通过；NLL/PPL 差为 0"
+      },
+      {
+        "item": "逐层 Shadow · L=128",
+        "value": "Adaptive 0/18,874,368（0 ppm，max 0）；Fused 21/18,874,368（1.11 ppm，max 0.0001221）"
+      },
+      {
+        "item": "逐层 Shadow · L=2048",
+        "value": "Adaptive 31,221/4,831,838,208（6.46 ppm，max 0.0039063）；Fused 32,378/4,831,838,208（6.7 ppm，max 0.0039063）"
+      },
+      {
+        "item": "长 Prefill Logits",
+        "value": "Adaptive 128/512过；2048(mean 0.0486)/4096(mean 0.068)未过；Fused 128(mean 0.0391)/512(mean 0.0327)/2048(mean 0.0883)/4096(mean 0.055)未过"
+      },
+      {
+        "item": "Cache 强制轨迹",
+        "value": "Adaptive/Fused Token 均 17/17；Logits 超阈值 14/17、17/17"
+      },
+      {
+        "item": "结论",
+        "value": "逐层局部算子 144 层均过容差，仍不保证端到端 Logits 阈值；当前未达生产验证状态"
+      }
+    ],
+    "performanceChart": {
+      "title": "110 个逐 trial 配对（11 case × 10 trial）：加速比几何平均",
+      "unit": "倍（>1 更快）",
+      "categories": [
+        "TTFT",
+        "TPOT",
+        "E2E"
+      ],
+      "series": [
+        {
+          "name": "Adaptive",
+          "values": [
+            1.088467914666369,
+            1.0060274676828356,
+            1.0218987236140198
+          ]
+        },
+        {
+          "name": "Fused",
+          "values": [
+            1.1089812179195484,
+            1.0104774151327396,
+            1.0313006506966385
+          ]
+        },
+        {
+          "name": "SDPA",
+          "values": [
+            1.1822040085589898,
+            0.9974185472273245,
+            1.0302423707780084
+          ]
+        }
+      ]
+    },
+    "metrics": [
+      {
+        "item": "Adaptive",
+        "value": "TTFT 1.088× · TPOT 1.006× · E2E 1.022×"
+      },
+      {
+        "item": "Fused",
+        "value": "TTFT 1.109× · TPOT 1.01× · E2E 1.031×"
+      },
+      {
+        "item": "SDPA",
+        "value": "TTFT 1.182× · TPOT 0.997× · E2E 1.03×"
+      },
+      {
+        "item": "配对口径",
+        "value": "11 case × 10 trial = 110 对；每对与同 case/trial 的 Eager 比较"
+      },
+      {
+        "item": "L4096 E2E vs SDPA",
+        "value": "Adaptive 慢 27.7% · Fused 慢 14.8%"
+      }
+    ],
+    "performanceNote": "边界：110 对仅覆盖 11 个固定 case，CI 不代表形状总体。47/48 配置、470 run 成功；混合进程/allocator 状态下观察到 Eager B1/L4096/O32 OOM，缺点不记 0、不配比。数值验收未全部通过。"
+  },
+  "amdahl": {
+    "chart": {
+      "title": "实测端到端与 Profiler 总 CUDA 时间加速",
+      "unit": "相对 Eager（倍）",
+      "categories": [
+        "Adaptive",
+        "Fused",
+        "SDPA"
+      ],
+      "series": [
+        {
+          "name": "TTFT 配对几何平均",
+          "values": [
+            1.088467914666369,
+            1.1089812179195484,
+            1.1822040085589898
+          ]
+        },
+        {
+          "name": "Profiler总CUDA时间(B1L1024)",
+          "values": [
+            1.1856923284279863,
+            1.2581211770032266,
+            1.3881587835250633
+          ]
+        }
+      ]
+    },
+    "metrics": [
+      {
+        "item": "Eager Prefill Softmax 占比",
+        "value": "7.48%"
+      },
+      {
+        "item": "只消除独立 Softmax 的 Amdahl 上限",
+        "value": "1.081×"
+      },
+      {
+        "item": "最佳自研 TTFT 配对几何平均",
+        "value": "1.109×"
+      },
+      {
+        "item": "SDPA TTFT 配对几何平均",
+        "value": "1.182×"
+      },
+      {
+        "item": "SDPA / 最佳自研 TTFT",
+        "value": "1.066×"
+      }
+    ],
+    "insights": [
+      "Adaptive 的收益还包含 BF16→FP32→BF16 中间张量消除，不能全部归因于归约内核。",
+      "L4096 E2E 中 Adaptive/Fused 比 SDPA 慢 27.7%/14.8%；Flash Attention 融合打分、归一化与 V 聚合。",
+      "边界：110 对仅覆盖 11 个固定 case，CI 不代表形状总体。47/48 配置、470 run 成功；混合进程/allocator 状态下观察到 Eager B1/L4096/O32 OOM，缺点不记 0、不配比。数值验收未全部通过。"
+    ]
+  },
+  "limitations": [
+    "长上下文 Prefill 与 Cache Logits 未通过预先冻结阈值；即使逐步 greedy Token 一致，也不能判定数值验证通过。",
+    "自研 Qwen 后端目前属于研究性性能实验，尚未达到 production-validated 状态。",
+    "结论来自单张 RTX 4090、固定 PyTorch / Transformers / CUDA 组合，跨 GPU 需要重新离线调优。",
+    "自定义算子面向推理、连续最后一维且 N≤16384；训练和不支持布局由 PyTorch 接管。",
+    "SDPA/Flash Attention 的融合范围更大；Softmax 微优化不能替代完整 Attention 结构优化。"
+  ],
+  "reproduction": [
+    {
+      "step": "编译",
+      "command": "python setup.py build_ext --inplace"
+    },
+    {
+      "step": "算子正确性",
+      "command": "python -m pytest tests/test_correctness.py -q"
+    },
+    {
+      "step": "完整算子网格",
+      "command": "python benchmarks/benchmark_softmax.py --suite full"
+    },
+    {
+      "step": "Qwen 形状调优",
+      "command": "python benchmarks/tune_qwen_shapes.py"
+    },
+    {
+      "step": "模型基准",
+      "command": "python benchmarks/benchmark_qwen3.py --dispatch-table results/dispatch.json ..."
+    },
+    {
+      "step": "Profiler",
+      "command": "python profiling/profile_model.py --phase prefill --input-length 1024 ..."
+    }
+  ],
+  "sources": {
+    "report": "/private/tmp/softmax_op/README.md",
+    "operator": "/private/tmp/softmax_op/results/kernel_results.csv",
+    "profile": "/private/tmp/softmax_op/results/profile_prefill/summary.json；/private/tmp/softmax_op/results/profiling_analysis.json",
+    "model": "/private/tmp/softmax_op/results/model_aggregate.csv",
+    "correctness": "/private/tmp/softmax_op/results/model_long_context.json"
+  }
+}

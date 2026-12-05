@@ -1,0 +1,8 @@
+Q=1, K=128 complete
+Q=1, K=512 complete
+Q=1, K=2048 complete
+Q=1, K=4096 complete
+Q=128, K=128 complete
+Q=512, K=512 complete
+Q=1024, K=1024 complete
+Q=2048, K=2048 complete

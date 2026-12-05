@@ -1,0 +1,15 @@
+float32 32x128 best=warp/64 1.485us
+float32 32x1025 best=vectorized/256 2.918us
+float32 32x4096 best=vectorized/512 3.533us
+Traceback (most recent call last):
+  File "/home/shipl/data/llm/softmax_op/benchmarks/benchmark_softmax.py", line 47, in <module>
+    if __name__=='__main__':main()
+  File "/home/shipl/data/llm/softmax_op/benchmarks/benchmark_softmax.py", line 29, in main
+    torch.testing.assert_close(actual,ref,atol=tol,rtol=tol*5)
+  File "/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/testing/_comparison.py", line 1530, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 256 / 65536 (0.4%)
+Greatest absolute difference: 0.09473933279514313 at index (350, 62) (up to 1e-05 allowed)
+Greatest relative difference: 2.845870018005371 at index (350, 50) (up to 5e-05 allowed)

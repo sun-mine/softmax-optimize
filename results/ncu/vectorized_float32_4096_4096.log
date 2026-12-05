@@ -1,0 +1,4 @@
+==PROF== Connected to process 3435085 (/home/shipl/data/conda/envs/llama_factory/bin/python3.10)
+==PROF== Profiling "vectorized_softmax_kernel": 0%....50%....100% - 35 passes
+==PROF== Disconnected from process 3435085
+==PROF== Report: /home/shipl/data/llm/softmax_op/results/ncu/vectorized_float32_4096_4096.ncu-rep

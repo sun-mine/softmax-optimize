@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+export CUDA_HOME=/usr/local/cuda
+export PATH="$PWD/.venv/bin:$CUDA_HOME/bin:/home/shipl/data/conda/envs/llama_factory/bin:$PATH"
+export CC=/usr/bin/gcc-12
+export CXX=/usr/bin/g++-12
+export TORCH_CUDA_ARCH_LIST=8.9
+export MAX_JOBS=4
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false

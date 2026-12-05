@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "devices": {
+    "NVIDIA GeForce RTX 4090": {
+      "float32:32:128": {
+        "variant": "warp",
+        "block_size": 128
+      },
+      "float32:32:1025": {
+        "variant": "vectorized",
+        "block_size": 256
+      },
+      "float32:32:4096": {
+        "variant": "vectorized",
+        "block_size": 512
+      },
+      "float32:512:128": {
+        "variant": "warp",
+        "block_size": 1024
+      },
+      "float32:512:1025": {
+        "variant": "vectorized",
+        "block_size": 128
+      },
+      "float32:512:4096": {
+        "variant": "vectorized",
+        "block_size": 256
+      },
+      "float16:32:128": {
+        "variant": "warp",
+        "block_size": 128
+      },
+      "float16:32:1025": {
+        "variant": "vectorized",
+        "block_size": 256
+      },
+      "float16:32:4096": {
+        "variant": "vectorized",
+        "block_size": 512
+      },
+      "float16:512:128": {
+        "variant": "warp",
+        "block_size": 512
+      },
+      "float16:512:1025": {
+        "variant": "vectorized",
+        "block_size": 128
+      },
+      "float16:512:4096": {
+        "variant": "vectorized",
+        "block_size": 256
+      },
+      "bfloat16:32:128": {
+        "variant": "warp",
+        "block_size": 128
+      },
+      "bfloat16:32:1025": {
+        "variant": "online",
+        "block_size": 512
+      },
+      "bfloat16:32:4096": {
+        "variant": "vectorized",
+        "block_size": 512
+      },
+      "bfloat16:512:128": {
+        "variant": "warp",
+        "block_size": 1024
+      },
+      "bfloat16:512:1025": {
+        "variant": "vectorized",
+        "block_size": 128
+      },
+      "bfloat16:512:4096": {
+        "variant": "vectorized",
+        "block_size": 256
+      }
+    }
+  }
+}

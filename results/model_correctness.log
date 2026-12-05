@@ -1,0 +1,7 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 95.51it/s]
+Traceback (most recent call last):
+  File "/home/shipl/data/llm/softmax_op/tests/test_model_output.py", line 316, in <module>
+    result = run_correctness(
+  File "/home/shipl/data/llm/softmax_op/tests/test_model_output.py", line 281, in run_correctness
+    raise AssertionError("; ".join(failures) + f" (full report: {report_path})")
+AssertionError: sdpa prefill mean_abs=0.0318418 exceeds 0.025; sdpa padding mean_abs=0.0289838 exceeds 0.025; sdpa cache step 0 mean_abs=0.0414164 exceeds 0.025; sdpa cache step 2 mean_abs=0.0411584 exceeds 0.025; sdpa cache step 5 mean_abs=0.0405065 exceeds 0.025; sdpa cache step 6 mean_abs=0.0431315 exceeds 0.025; sdpa cache step 7 mean_abs=0.0383596 exceeds 0.025; sdpa cache step 8 mean_abs=0.0270602 exceeds 0.025; sdpa cache step 9 mean_abs=0.0337536 exceeds 0.025; sdpa cache step 10 mean_abs=0.0358769 exceeds 0.025; sdpa cache step 11 mean_abs=0.0272916 exceeds 0.025; sdpa cache step 14 mean_abs=0.0259911 exceeds 0.025 (full report: results/model_correctness.json)

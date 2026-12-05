@@ -1,0 +1,476 @@
+{
+  "created_at_utc": "2026-12-05T14:38:47.838871+00:00",
+  "model_path": "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B",
+  "dtype": "bfloat16",
+  "thresholds_predeclared": {
+    "adaptive": {
+      "max_abs": 0.25,
+      "mean_abs": 0.015,
+      "nll_abs": 0.02,
+      "ppl_rel": 0.03
+    },
+    "fused": {
+      "max_abs": 0.25,
+      "mean_abs": 0.015,
+      "nll_abs": 0.02,
+      "ppl_rel": 0.03
+    },
+    "sdpa": {
+      "max_abs": 0.5,
+      "mean_abs": 0.025,
+      "nll_abs": 0.04,
+      "ppl_rel": 0.05
+    }
+  },
+  "corpus": [
+    "规律睡眠有助于维持白天的注意力和情绪稳定。",
+    "如果胸痛持续或伴随呼吸困难，应当及时寻求医疗帮助。",
+    "健康建议需要结合长期心率趋势、活动量和个人病史综合判断。",
+    "每天适量运动，逐步形成可以长期坚持的生活习惯。"
+  ],
+  "corpus_scope": "fixed regression smoke corpus; not a standard perplexity evaluation",
+  "decode_steps": 16,
+  "baseline": {
+    "backend": "eager",
+    "teacher_forcing_nll": 3.8182570934295654,
+    "teacher_forcing_ppl": 45.524793672786124,
+    "teacher_forcing_tokens": 51
+  },
+  "backends": {
+    "adaptive": {
+      "prefill_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "cache_decode_logits_by_step": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "padding_mask_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "teacher_forcing_nll": 3.8182570934295654,
+      "teacher_forcing_ppl": 45.524793672786124,
+      "nll_abs_delta": 0.0,
+      "ppl_relative_delta": 0.0,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      }
+    },
+    "fused": {
+      "prefill_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "cache_decode_logits_by_step": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "padding_mask_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "teacher_forcing_nll": 3.8182570934295654,
+      "teacher_forcing_ppl": 45.524793672786124,
+      "nll_abs_delta": 0.0,
+      "ppl_relative_delta": 0.0,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      }
+    },
+    "sdpa": {
+      "prefill_logits": {
+        "max_abs": 0.375,
+        "mean_abs": 0.03184180706739426,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "cache_decode_logits_by_step": [
+        {
+          "max_abs": 0.2109375,
+          "mean_abs": 0.041416414082050323,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.1875,
+          "mean_abs": 0.023052582517266273,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.25,
+          "mean_abs": 0.04115837812423706,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.125,
+          "mean_abs": 0.024178287014365196,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.1875,
+          "mean_abs": 0.024481981992721558,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.2109375,
+          "mean_abs": 0.040506511926651,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.203125,
+          "mean_abs": 0.04313148558139801,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.1875,
+          "mean_abs": 0.0383596196770668,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.1875,
+          "mean_abs": 0.027060173451900482,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.1875,
+          "mean_abs": 0.03375355899333954,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.3125,
+          "mean_abs": 0.03587689250707626,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.1796875,
+          "mean_abs": 0.027291636914014816,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.140625,
+          "mean_abs": 0.024405905976891518,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.1875,
+          "mean_abs": 0.019549431279301643,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.15625,
+          "mean_abs": 0.025991125032305717,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.15625,
+          "mean_abs": 0.024858534336090088,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "padding_mask_logits": {
+        "max_abs": 0.25,
+        "mean_abs": 0.028983833268284798,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "teacher_forcing_nll": 3.8257217407226562,
+      "teacher_forcing_ppl": 45.86589170503811,
+      "nll_abs_delta": 0.00746464729309082,
+      "ppl_relative_delta": 0.007492577225141535,
+      "threshold": {
+        "max_abs": 0.5,
+        "mean_abs": 0.025,
+        "nll_abs": 0.04,
+        "ppl_rel": 0.05
+      }
+    }
+  },
+  "failures": [
+    "sdpa prefill mean_abs=0.0318418 exceeds 0.025",
+    "sdpa padding mean_abs=0.0289838 exceeds 0.025",
+    "sdpa cache step 0 mean_abs=0.0414164 exceeds 0.025",
+    "sdpa cache step 2 mean_abs=0.0411584 exceeds 0.025",
+    "sdpa cache step 5 mean_abs=0.0405065 exceeds 0.025",
+    "sdpa cache step 6 mean_abs=0.0431315 exceeds 0.025",
+    "sdpa cache step 7 mean_abs=0.0383596 exceeds 0.025",
+    "sdpa cache step 8 mean_abs=0.0270602 exceeds 0.025",
+    "sdpa cache step 9 mean_abs=0.0337536 exceeds 0.025",
+    "sdpa cache step 10 mean_abs=0.0358769 exceeds 0.025",
+    "sdpa cache step 11 mean_abs=0.0272916 exceeds 0.025",
+    "sdpa cache step 14 mean_abs=0.0259911 exceeds 0.025"
+  ],
+  "passed": false
+}
