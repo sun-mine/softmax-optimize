@@ -56,7 +56,7 @@ torch::Tensor softmax_cuda(
     int64_t block_size) {
   check_common(input);
   TORCH_CHECK(
-      variant >= FASTSOFTMAX_NAIVE && variant <= FASTSOFTMAX_ONLINE,
+      variant >= FASTSOFTMAX_NAIVE && variant <= FASTSOFTMAX_COMPATIBLE,
       "invalid softmax variant id: ",
       variant);
   check_block_size(static_cast<int>(block_size));

@@ -16,3 +16,5 @@ GitHub：用户已取消上传，未执行任何实际 git push；登录流程�
 之后运行：先 source scripts/env.sh；该脚本将编译器、Python 字节码、pip、Matplotlib、CUDA、Torch扩展、Hugging Face缓存及TMPDIR定位到项目内部。新机器可按 README 使用 scripts/bootstrap_local.sh，只下载/解包项目内工具链，不安装系统包。原有 CUDA、Python及PyTorch运行环境仍作为既有依赖复用。
 
 数值结论未改变：353算子测试通过；扩展长上下文Logits冻结阈值未全部通过，实验负面结果保持原样。
+
+后续更新：同日继续优化的v2已修复本次已测Qwen数值阈值失败，详情见 reports/优化记录-v2.txt 与 results/optimization_v2/。本记录上述353项及旧数值结论属于归集时的v1快照。

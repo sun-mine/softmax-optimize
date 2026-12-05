@@ -24,8 +24,8 @@ QWEN3_BACKENDS = ("eager", "adaptive", "fused", "sdpa")
 # eager's materialized scores.float() and subsequent .to(BF16) pair.
 BACKEND_METADATA = {
     "eager": {"attention": "transformers eager", "cast_fused": False},
-    "adaptive": {"attention": "fastsoftmax.softmax(variant=adaptive)", "cast_fused": True},
-    "fused": {"attention": "fastsoftmax.fused_softmax(scale+mask+softmax)", "cast_fused": True},
+    "adaptive": {"attention": "fastsoftmax.softmax(variant=compatible)", "cast_fused": True, "normalization_version": "v2-torch2.6-bf16", "fixed_launch_layout": True},
+    "fused": {"attention": "fastsoftmax.fused_softmax(scale+mask+softmax)", "cast_fused": True, "normalization_version": "v2-torch2.6-bf16", "fixed_launch_layout": True},
     "sdpa": {"attention": "torch scaled_dot_product_attention", "cast_fused": True},
 }
 
@@ -83,7 +83,9 @@ def _should_fallback(module: Any, query: torch.Tensor, key: torch.Tensor, value:
                      attention_mask: torch.Tensor | None) -> bool:
     if module.training or query.device.type != "cuda":
         return True
-    if query.dtype not in (torch.float16, torch.bfloat16, torch.float32):
+    # The model-compatible arithmetic layout is validated for BF16 only.
+    # Preserve Transformers eager for other model dtypes.
+    if query.dtype != torch.bfloat16:
         return True
     if torch.is_grad_enabled() and any(t.requires_grad for t in (query, key, value)):
         return True
@@ -128,7 +130,7 @@ def _make_fast_eager_attention(original: Any, backend: str, block_size: int) -> 
                 scores = scores + causal_mask
             attn_weights = fastsoftmax.softmax(
                 scores,
-                variant="adaptive",
+                variant="compatible",
                 block_size=block_size,
             )
 

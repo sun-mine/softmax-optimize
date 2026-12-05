@@ -6,6 +6,7 @@
 #include <math_constants.h>
 
 #include <cstdint>
+#include <type_traits>
 
 namespace {
 
@@ -431,6 +432,8 @@ __device__ __forceinline__ float fused_value(
   return to_float(masked);
 }
 
+#include "compatible.cuh"
+
 template <typename ScoreT, typename MaskT>
 __global__ void fused_softmax_kernel(
     const ScoreT* __restrict__ scores,
@@ -550,6 +553,8 @@ cudaError_t launch_softmax_typed(
       online_softmax_kernel<T><<<static_cast<unsigned int>(rows), block_size,
           2 * block_size * sizeof(float), stream>>>(typed_input, typed_output, rows, cols);
       return cudaGetLastError();
+    case FASTSOFTMAX_COMPATIBLE:
+      return launch_compatible<T, false>({typed_input, nullptr, cols, 1, 1, 0, 0, 0, 0, 1.f}, typed_output, rows, stream);
     default:
       return cudaErrorInvalidValue;
   }
@@ -571,6 +576,9 @@ cudaError_t launch_fused_typed(
     float scale,
     int block_size,
     cudaStream_t stream) {
+  if constexpr (std::is_same<ScoreT, MaskT>::value) {
+    return launch_compatible<ScoreT, true>({static_cast<const ScoreT*>(scores), static_cast<const ScoreT*>(mask), cols, heads, queries, mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k, scale}, static_cast<ScoreT*>(output), rows, stream);
+  }
   fused_softmax_kernel<ScoreT, MaskT><<<static_cast<unsigned int>(rows), block_size,
       block_size * sizeof(float), stream>>>(
       static_cast<const ScoreT*>(scores),

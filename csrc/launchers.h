@@ -15,6 +15,7 @@ enum FastSoftmaxVariant : int {
   FASTSOFTMAX_WARP = 2,
   FASTSOFTMAX_VECTORIZED = 3,
   FASTSOFTMAX_ONLINE = 4,
+  FASTSOFTMAX_COMPATIBLE = 5,
 };
 
 cudaError_t launch_softmax_cuda(

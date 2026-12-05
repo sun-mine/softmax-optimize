@@ -1,0 +1,323 @@
+{
+  "created_at_utc": "2026-12-05T17:24:38.435412+00:00",
+  "model_path": "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B",
+  "dtype": "bfloat16",
+  "thresholds_predeclared": {
+    "adaptive": {
+      "max_abs": 0.25,
+      "mean_abs": 0.015,
+      "nll_abs": 0.02,
+      "ppl_rel": 0.03
+    },
+    "fused": {
+      "max_abs": 0.25,
+      "mean_abs": 0.015,
+      "nll_abs": 0.02,
+      "ppl_rel": 0.03
+    },
+    "sdpa": {
+      "max_abs": 0.5,
+      "mean_abs": 0.025,
+      "nll_abs": 0.04,
+      "ppl_rel": 0.05
+    }
+  },
+  "corpus": [
+    "规律睡眠有助于维持白天的注意力和情绪稳定。",
+    "如果胸痛持续或伴随呼吸困难，应当及时寻求医疗帮助。",
+    "健康建议需要结合长期心率趋势、活动量和个人病史综合判断。",
+    "每天适量运动，逐步形成可以长期坚持的生活习惯。"
+  ],
+  "corpus_scope": "fixed regression smoke corpus; not a standard perplexity evaluation",
+  "decode_steps": 16,
+  "baseline": {
+    "backend": "eager",
+    "teacher_forcing_nll": 3.8182570934295654,
+    "teacher_forcing_ppl": 45.524793672786124,
+    "teacher_forcing_tokens": 51
+  },
+  "backends": {
+    "adaptive": {
+      "prefill_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "cache_decode_logits_by_step": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "padding_mask_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "teacher_forcing_nll": 3.8182570934295654,
+      "teacher_forcing_ppl": 45.524793672786124,
+      "nll_abs_delta": 0.0,
+      "ppl_relative_delta": 0.0,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      }
+    },
+    "fused": {
+      "prefill_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "cache_decode_logits_by_step": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "padding_mask_logits": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "reference_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      "teacher_forcing_nll": 3.8182570934295654,
+      "teacher_forcing_ppl": 45.524793672786124,
+      "nll_abs_delta": 0.0,
+      "ppl_relative_delta": 0.0,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      }
+    }
+  },
+  "failures": [],
+  "passed": true
+}

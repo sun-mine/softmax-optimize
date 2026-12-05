@@ -4,9 +4,13 @@ CUDA Softmax 优化、离线自适应调度与真实 Qwen3-8B BF16 推理评估�
 
 该权重标识为 **Qwen/Qwen3-8B**（经过后训练），不是 Qwen3-8B-Base。本项目不下载或修改权重。
 
-## 当前验收边界
+## 当前验收边界（2026-12-06 v2）
 
-自研内核通过 353 项正确性测试及 Compute Sanitizer 的 memcheck/racecheck。短文本的模型 Logits/PPL 回归通过，但扩展长上下文与逐步 Cache 验证 **未全部通过冻结误差阈值**；已检查的贪心 Token 一致不能替代 Logits 验收。所有负面结果保留在 `results/model_long_context.json`。当前自研模型后端是显式启用的实验选项，不是已验证的生产替换；性能收益必须连同数值限制一起解读。默认 Transformers 环境和模型权重均未被修改。
+本轮新增 BF16 `compatible` CUDA 路径，对齐当前 PyTorch 2.6.0 中 FP32 Softmax 的数据分组、归约和最终 BF16 舍入，同时融合输入/输出转换；fused 进一步保留 scale 与 mask 的逐步低精度舍入。Qwen 的 `adaptive` 后端现在显式调用 `variant="compatible"`，通用算子的 `adaptive` 仍使用原离线 dispatch 表。compatible 的线程布局固定，不受 `block_size` 参数影响；其精确回归目标仅为本次 PyTorch 2.6.0 BF16 环境。
+
+当前 559 项算子/模型归一化测试通过；短文本模型回归通过。128、512、2048、4096 Token Prefill、128 Token 后的 16 步强制解码及左 Padding 后的 8 步解码均通过原冻结阈值，已检查的 Logits 最大/平均误差为 0。Compute Sanitizer memcheck 为 0 errors，racecheck 为 0 hazards。Profiler 已验证执行新 CUDA 内核，未调用 PyTorch Softmax 回退。这些是指定环境和样本的实测结论，不是任意输入或跨版本的逐位一致保证。
+
+最新证据在 `results/optimization_v2/`，说明在 `reports/优化记录-v2.txt`。其中 `acceptance.json`、`model_long_context_fixed.json`、`model_short.json`、`kernel_tests.xml` 记录验收，`performance_summary.json` 记录本轮性能。原 `results/` 顶层数据和既有 PDF/PPT 保留首轮 v1 结果，包括当时的真实长上下文失败；不能把 v1 的 470 次性能测量当作 v2 的性能。`attempt1_*` 保留本轮第一次尝试的失败，不作最终结论。
 
 为确认构建不依赖本次临时加入的系统开发包，系统中的 `g++-12` 与 `libstdc++-12-dev` 已移除；随后使用项目内 GCC 12 编译器、头文件及链接库副本重新构建，353 项测试在 1.34 秒内全部通过。项目内工具链用于构建；执行时继续复用既有兼容的 Conda/CUDA 运行库，未修改这些运行库。实测 Conda 的 `DT_RPATH` 优先，`/proc/self/maps` 中加载的仍是原 Conda `libstdc++.so.6.0.29`，因此不通过 `LD_PRELOAD` 强行改变现有运行时。`scripts/env.sh` 负责选择项目内构建工具并把缓存与临时目录固定在项目内。
 
@@ -44,14 +48,14 @@ python benchmarks/benchmark_qwen3.py --dispatch-table results/dispatch.json --ba
 
 `--matrix axes`（默认）分别扫描输入长度、batch 和输出长度，共 12 个模型配置。当前数据使用默认 axes；完整笛卡尔积可通过 `--matrix cartesian` 开启，会显著延长运行时间。`--quick` 仅用于流程检查。
 
-## 本次实测结果
+## 首轮实测结果（v1 历史数据）
 
 - 315 个通用形状：Adaptive Graph 设备时间几何平均 1.032×，149 个更快；最高 3.709× 出现在 FP16 8192×1025。普通 API 调用中位加速比 0.524×，说明调度开销仍是限制。
 - 模型 12 个分轴配置、四后端，共 470 次成功正式测量。混合进程中的 Eager/4096 输入发生一次 warmup OOM，原始失败记录保留；它不表示所有 24GB 环境必然失败。
 - 在能与 Eager 配对的 11 个配置中，Adaptive/Fused 的 E2E 几何平均加速比为 1.022×/1.031×，配对中位数仅 1.009×/1.014×；长输入仍落后 SDPA。性能结论同时受上文模型数值验收边界约束。
 - Nsight Compute 六组同形状对照和 Nsight Systems 四后端时间线均已保存。Profiler 数据只用于归因，正式延迟来自关闭 Profiler 的独立测量。
 
-`results/acceptance.json` 区分“实验执行完成”和“数值验收通过”。完整重跑可用 `WITH_NVIDIA_PROFILERS=1 bash scripts/run_all.sh`；该命令完成后仍会因冻结模型阈值未通过而返回非零，不会吞掉失败。报告入口是 `reports/实验报告.html`，PDF 和 PPT 位于同一目录。
+`results/acceptance.json` 区分“实验执行完成”和“数值验收通过”。完整重跑可用 `WITH_NVIDIA_PROFILERS=1 bash scripts/run_all.sh`；该全套流程还包含 SDPA 独立数值对照，不保证全部后端通过；它不会吞掉任何冻结阈值失败。本轮自研 v2 验收请读取 `results/optimization_v2/acceptance.json`。首轮报告入口是 `reports/实验报告.html`，历史 PDF 和 PPT 位于同一目录；本轮追加记录在 `reports/优化记录-v2.txt`。
 
 交付包中的大型 Profiler 原始文件单独压缩在 `reports/profiler_raw.tar.gz`。从项目根目录执行 `tar -xzf reports/profiler_raw.tar.gz` 可恢复 Torch trace、Nsight Compute `.ncu-rep`、Nsight Systems `.nsys-rep` 和 SQLite 原始活动记录，再执行 `python scripts/analyze_profiling.py` 重建统计与图表。小型实测数据保留在本地项目目录；大型原始证据随交付压缩包保存。
 

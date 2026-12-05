@@ -32,6 +32,7 @@ _VARIANT_IDS = {
     "warp": 2,
     "vectorized": 3,
     "online": 4,
+    "compatible": 5,
 }
 _SUPPORTED_DTYPES = {torch.float32, torch.float16, torch.bfloat16}
 _MAX_COLS = 16384
@@ -92,6 +93,8 @@ def softmax(
     heuristic; it never benchmarks during an application call. Unsupported
     inference inputs use the equivalent PyTorch model path. A named CUDA
     variant is strict so benchmark mistakes cannot silently become fallbacks.
+    ``compatible`` targets BF16 on PyTorch 2.6.0, using a fixed arithmetic
+    layout; its launch dimensions are independent of ``block_size``.
     """
 
     if not isinstance(input, torch.Tensor):
@@ -102,6 +105,8 @@ def softmax(
             f"{sorted(_VARIANT_IDS)}"
         )
     _validate_block_size(block_size)
+    if variant == "compatible" and input.dtype != torch.bfloat16:
+        raise ValueError("compatible targets BF16 model normalization on PyTorch 2.6.0")
 
     reason = _unsupported_reason(input)
     if reason is not None:

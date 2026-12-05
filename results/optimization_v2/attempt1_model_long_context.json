@@ -1,0 +1,762 @@
+{
+  "created_at_utc": "2026-12-05T17:21:30.323126+00:00",
+  "model_path": "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B",
+  "dtype": "bfloat16",
+  "last_logits_to_keep": 1,
+  "B1_definition": "adaptive/fused replace eager FP32 softmax and its materialized casts while preserving Qwen3 eager attention structure",
+  "thresholds_frozen_from_test_model_output": {
+    "adaptive": {
+      "max_abs": 0.25,
+      "mean_abs": 0.015,
+      "nll_abs": 0.02,
+      "ppl_rel": 0.03
+    },
+    "fused": {
+      "max_abs": 0.25,
+      "mean_abs": 0.015,
+      "nll_abs": 0.02,
+      "ppl_rel": 0.03
+    }
+  },
+  "prefill_lengths": [
+    128,
+    512,
+    2048,
+    4096
+  ],
+  "prefill": [
+    {
+      "input_length": 128,
+      "backends": {
+        "adaptive": {
+          "status": "ok",
+          "passed": true,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": true,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          }
+        },
+        "fused": {
+          "status": "ok",
+          "passed": true,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": true,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          }
+        }
+      },
+      "eager": {
+        "status": "ok",
+        "nonfinite": 0
+      }
+    },
+    {
+      "input_length": 512,
+      "backends": {
+        "adaptive": {
+          "status": "ok",
+          "passed": true,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": true,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          }
+        },
+        "fused": {
+          "status": "ok",
+          "passed": true,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": true,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          }
+        }
+      },
+      "eager": {
+        "status": "ok",
+        "nonfinite": 0
+      }
+    },
+    {
+      "input_length": 2048,
+      "backends": {
+        "adaptive": {
+          "status": "ok",
+          "passed": false,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": false,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.2890625,
+            "mean_abs": 0.049865592271089554
+          }
+        },
+        "fused": {
+          "status": "ok",
+          "passed": false,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": false,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.2890625,
+            "mean_abs": 0.049865592271089554
+          }
+        }
+      },
+      "eager": {
+        "status": "ok",
+        "nonfinite": 0
+      }
+    },
+    {
+      "input_length": 4096,
+      "backends": {
+        "adaptive": {
+          "status": "ok",
+          "passed": true,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": true,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          }
+        },
+        "fused": {
+          "status": "ok",
+          "passed": true,
+          "custom_calls": 36,
+          "threshold": {
+            "max_abs": 0.25,
+            "mean_abs": 0.015,
+            "nll_abs": 0.02,
+            "ppl_rel": 0.03
+          },
+          "logits": {
+            "passed": true,
+            "shape_match": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          }
+        }
+      },
+      "eager": {
+        "status": "ok",
+        "nonfinite": 0
+      }
+    }
+  ],
+  "cache_128_forced_16": {
+    "adaptive": {
+      "status": "ok",
+      "passed": true,
+      "complete_trace": true,
+      "trace_includes_prefill": true,
+      "decode_steps_after_prefill": 16,
+      "custom_calls": 612,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      },
+      "logits_by_step": [
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "fused": {
+      "status": "ok",
+      "passed": true,
+      "complete_trace": true,
+      "trace_includes_prefill": true,
+      "decode_steps_after_prefill": 16,
+      "custom_calls": 612,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      },
+      "logits_by_step": [
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "B2_left_padding_cache_8": {
+    "adaptive": {
+      "status": "ok",
+      "passed": true,
+      "complete_trace": true,
+      "trace_includes_prefill": true,
+      "decode_steps_after_prefill": 8,
+      "custom_calls": 324,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      },
+      "logits_by_step": [
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "fused": {
+      "status": "ok",
+      "passed": true,
+      "complete_trace": true,
+      "trace_includes_prefill": true,
+      "decode_steps_after_prefill": 8,
+      "custom_calls": 324,
+      "threshold": {
+        "max_abs": 0.25,
+        "mean_abs": 0.015,
+        "nll_abs": 0.02,
+        "ppl_rel": 0.03
+      },
+      "logits_by_step": [
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "passed": true,
+          "shape_match": true,
+          "reference_nonfinite": 0,
+          "candidate_nonfinite": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "greedy_token_matches_by_step": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "passed": false
+}

@@ -1,0 +1,24 @@
+2026-12-06 Softmax / Qwen3 v2 优化记录
+
+本轮已修复此前测试中的模型数值验收失败，没有修改任何验收阈值。
+原因定位：首轮 CUDA 内核采用的线程内分组和 block 归约树与当前 PyTorch 2.6.0 的 FP32 Softmax 不同。v2 对齐了短行 persistent warp 的 XOR 归约，以及长行 1024-thread / 连续4项 / 两级 warp 归约，并区分共享内存路径与通用尾部路径。2048 Token 的第一次尝试因分组仍不匹配失败，该记录以 attempt1_* 保留；修正后通过。
+官方参考：https://github.com/pytorch/pytorch/blob/v2.6.0/aten/src/ATen/native/cuda/SoftMax.cu
+BF16 输入在寄存器中精确转换为 FP32，无需物化大 FP32 输入/输出；fused 同时融合 scale/mask 并保留 BF16 中间舍入。通用 adaptive 调度未修改；Qwen adaptive 明确使用新 compatible，fused 默认使用新路径。
+
+验收：559 tests passed；新增精确回归206项，原有353项。205项数值/stream测试经 memcheck 与 racecheck，均为0错误/0hazard；另有CUDA Graph回放回写验证。
+真实模型：短样本回归通过；128/512/2048/4096 Token Prefill、128 Token +16步强制解码、左Padding +8步解码，所有记录的最终Logits最大和平均绝对误差均为0，已确认实际自研调用次数非0。
+新路径 profiler 单独验证有 compatible CUDA kernel，无 aten::softmax/aten::_softmax 回退。
+兼容边界：RTX4090、PyTorch2.6.0+cu124、CUDA编译器12.2、BF16；升级PyTorch/CUDA或换GPU后需要重跑精确回归。FP16等其他类型没有逐位一致承诺。
+
+本轮性能：batch=1，output=32 Token，4种输入长度，4后端，每配置warmup2次、正式5次。15组成功、共75次正式测量；Eager/4096在当前混合进程内OOM，失败保留，不计算与它的加速比。下表为每配置E2E中位耗时(ms)，仅为小矩阵描述性对照，没有置信区间，不等同于v1/v2直接配对。
+输入长度 | Eager | Adaptive(v2 compatible) | Fused(v2) | SDPA
+128 | 661.247 | 657.103 | 654.584 | 662.449
+512 | 710.506 | 704.473 | 706.544 | 707.058
+2048 | 1069.857 | 996.449 | 972.669 | 915.997
+4096 | OOM | 1637.313 | 1491.908 | 1272.975
+
+2048 Token 的 Fused E2E相对Eager加速约1.100倍（1069.857→972.669ms），但仍慢于SDPA（915.997ms）。4096的Fused为1491.908ms，SDPA为1272.975ms。没有“全面胜过PyTorch”的结论。
+
+证据：results/optimization_v2/{acceptance.json,performance_summary.json,model_long_context_fixed.json,model_short.json,kernel_tests.xml,memcheck.log,racecheck.log,route_verification.json}。
+首轮PDF/PPT、results顶层470次性能数据与旧数值失败保留为v1历史证据；不得与v2混写。
+全部新增文件位于服务器项目 /home/shipl/data/llm/softmax_op。本机共享盘断开，未向挂载点下旧骨架写入；本轮文件尚未同步到本机交付目录。GitHub上传仍取消；无系统包安装、无全局环境变量修改、无模型下载。

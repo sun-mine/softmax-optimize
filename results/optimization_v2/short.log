@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 225.57it/s]
+{
+  "passed": true,
+  "report_path": "results/optimization_v2/model_short.json"
+}
