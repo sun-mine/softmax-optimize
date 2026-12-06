@@ -33,7 +33,10 @@ _VARIANT_IDS = {
     "vectorized": 3,
     "online": 4,
     "compatible": 5,
+    "compatible_smem": 6,
+    "compatible_smem_exp": 7,
 }
+_COMPATIBLE_VARIANTS = {"compatible", "compatible_smem", "compatible_smem_exp"}
 _SUPPORTED_DTYPES = {torch.float32, torch.float16, torch.bfloat16}
 _MAX_COLS = 16384
 
@@ -95,6 +98,8 @@ def softmax(
     variant is strict so benchmark mistakes cannot silently become fallbacks.
     ``compatible`` targets BF16 on PyTorch 2.6.0, using a fixed arithmetic
     layout; its launch dimensions are independent of ``block_size``.
+    ``compatible_smem`` and ``compatible_smem_exp`` are opt-in BF16 cache
+    experiments at N=2048/4096; other lengths use the compatible kernel.
     """
 
     if not isinstance(input, torch.Tensor):
@@ -105,7 +110,7 @@ def softmax(
             f"{sorted(_VARIANT_IDS)}"
         )
     _validate_block_size(block_size)
-    if variant == "compatible" and input.dtype != torch.bfloat16:
+    if variant in _COMPATIBLE_VARIANTS and input.dtype != torch.bfloat16:
         raise ValueError("compatible targets BF16 model normalization on PyTorch 2.6.0")
 
     reason = _unsupported_reason(input)
@@ -161,16 +166,23 @@ def fused_softmax(
     scores: torch.Tensor,
     mask: torch.Tensor | None,
     scale: float,
+    *,
+    variant: str = "compatible",
 ) -> torch.Tensor:
     """Fuse scale, broadcast additive mask, and last-axis softmax.
 
     CUDA kernels round ``scores * scale`` to the score dtype and then round
     the mask addition to that dtype before the FP32 reduction, matching eager
     low-precision tensor operations. Output always has ``scores.dtype``.
+    The optional BF16 cache variants use the same shape guards as softmax.
     """
 
+    if variant not in _COMPATIBLE_VARIANTS:
+        raise ValueError(f"unknown fused compatible variant {variant!r}")
     if not isinstance(scores, torch.Tensor):
         raise TypeError("scores must be a torch.Tensor")
+    if variant != "compatible" and scores.dtype != torch.bfloat16:
+        raise ValueError("cached compatible variants require BF16 scores")
     reason = _unsupported_reason(scores)
     if scores.dim() != 4:
         reason = "scores do not have shape [B, H, Q, K]"
@@ -179,4 +191,4 @@ def fused_softmax(
     if reason is not None:
         return _reference_fused(scores, mask, scale)
     extension = _require_extension()
-    return extension.fused_softmax(scores, mask, float(scale), 256)
+    return extension.fused_softmax(scores, mask, float(scale), 256, _VARIANT_IDS[variant] - 5)

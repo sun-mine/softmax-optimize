@@ -554,7 +554,9 @@ cudaError_t launch_softmax_typed(
           2 * block_size * sizeof(float), stream>>>(typed_input, typed_output, rows, cols);
       return cudaGetLastError();
     case FASTSOFTMAX_COMPATIBLE:
-      return launch_compatible<T, false>({typed_input, nullptr, cols, 1, 1, 0, 0, 0, 0, 1.f}, typed_output, rows, stream);
+    case FASTSOFTMAX_COMPATIBLE_SMEM:
+    case FASTSOFTMAX_COMPATIBLE_SMEM_EXP:
+      return launch_compatible<T, false>({typed_input, nullptr, cols, 1, 1, 0, 0, 0, 0, 1.f}, typed_output, rows, stream, variant-FASTSOFTMAX_COMPATIBLE);
     default:
       return cudaErrorInvalidValue;
   }
@@ -575,9 +577,10 @@ cudaError_t launch_fused_typed(
     int64_t mask_stride_k,
     float scale,
     int block_size,
+    int cache_mode,
     cudaStream_t stream) {
   if constexpr (std::is_same<ScoreT, MaskT>::value) {
-    return launch_compatible<ScoreT, true>({static_cast<const ScoreT*>(scores), static_cast<const ScoreT*>(mask), cols, heads, queries, mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k, scale}, static_cast<ScoreT*>(output), rows, stream);
+    return launch_compatible<ScoreT, true>({static_cast<const ScoreT*>(scores), static_cast<const ScoreT*>(mask), cols, heads, queries, mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k, scale}, static_cast<ScoreT*>(output), rows, stream, cache_mode);
   }
   fused_softmax_kernel<ScoreT, MaskT><<<static_cast<unsigned int>(rows), block_size,
       block_size * sizeof(float), stream>>>(
@@ -612,11 +615,12 @@ cudaError_t dispatch_mask_type(
     int64_t mask_stride_k,
     float scale,
     int block_size,
+    int cache_mode,
     cudaStream_t stream) {
 #define LAUNCH_MASK(MaskT) \
   return launch_fused_typed<ScoreT, MaskT>( \
       scores, mask, output, rows, cols, heads, queries, mask_stride_b, \
-      mask_stride_h, mask_stride_q, mask_stride_k, scale, block_size, stream)
+      mask_stride_h, mask_stride_q, mask_stride_k, scale, block_size, cache_mode, stream)
   switch (mask_type) {
     case FASTSOFTMAX_FLOAT32:
       LAUNCH_MASK(float);
@@ -673,6 +677,7 @@ cudaError_t launch_fused_softmax_cuda(
     int64_t mask_stride_k,
     float scale,
     int block_size,
+    int cache_mode,
     cudaStream_t stream) {
   (void)batches;
   switch (score_type) {
@@ -680,17 +685,17 @@ cudaError_t launch_fused_softmax_cuda(
       return dispatch_mask_type<float>(
           scores, mask, output, mask_type, rows, cols, heads, queries,
           mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k,
-          scale, block_size, stream);
+          scale, block_size, cache_mode, stream);
     case FASTSOFTMAX_FLOAT16:
       return dispatch_mask_type<__half>(
           scores, mask, output, mask_type, rows, cols, heads, queries,
           mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k,
-          scale, block_size, stream);
+          scale, block_size, cache_mode, stream);
     case FASTSOFTMAX_BFLOAT16:
       return dispatch_mask_type<__nv_bfloat16>(
           scores, mask, output, mask_type, rows, cols, heads, queries,
           mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k,
-          scale, block_size, stream);
+          scale, block_size, cache_mode, stream);
     default:
       return cudaErrorInvalidValue;
   }

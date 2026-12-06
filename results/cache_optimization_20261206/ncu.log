@@ -1,0 +1,10 @@
+==PROF== Connected to process 3466099 (/home/shipl/data/conda/envs/llama_factory/bin/python3.10)
+==PROF== Profiling "compatible_block_kernel" - 0: 0%....50%....100% - 9 passes
+==PROF== Profiling "compatible_smem_kernel" - 1: 0%....50%....100% - 9 passes
+==PROF== Profiling "compatible_smem_kernel" - 2: 0%....50%....100% - 9 passes
+==PROF== Profiling "compatible_block_kernel" - 3: 0%....50%....100% - 9 passes
+==PROF== Profiling "compatible_smem_kernel" - 4: 0%....50%....100% - 9 passes
+==PROF== Profiling "compatible_smem_kernel" - 5: 0%....50%....100% - 9 passes
+6 profiled calls: exact BF16 reference matches
+==PROF== Disconnected from process 3466099
+==PROF== Report: /home/shipl/data/llm/softmax_op/results/cache_optimization_20261206/cache_counters.ncu-rep

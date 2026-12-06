@@ -4,6 +4,12 @@ CUDA Softmax 优化、离线自适应调度与真实 Qwen3-8B BF16 推理评估�
 
 该权重标识为 **Qwen/Qwen3-8B**（经过后训练），不是 Qwen3-8B-Base。本项目不下载或修改权重。
 
+## 课程实验过程文档（2026-12-06）
+
+新增 [课程实验过程 PDF](reports/课程实验过程/课程实验过程.pdf)、[可编辑 Markdown](reports/课程实验过程/课程实验过程.md) 和 [自包含 HTML](reports/课程实验过程/课程实验过程.html)。23页文档说明各轮优化、Nsight Systems / Compute 的采集与分析、数值修复、性能边界及复现步骤，含5幅工具导出页面截屏和3幅实测重绘图。截图类型在图注中明确，未冒充Nsight GUI截图。
+
+原始工具报告、CSV、图片来源和校验清单见 `reports/课程实验过程/evidence/`。本次补采的v2 Systems时间线用于结构诊断，正式性能仍引用关闭Profiler的 `results/optimization_v2/`；本次没有改动算子实现或模型权重。
+
 ## 当前验收边界（2026-12-06 v2）
 
 本轮新增 BF16 `compatible` CUDA 路径，对齐当前 PyTorch 2.6.0 中 FP32 Softmax 的数据分组、归约和最终 BF16 舍入，同时融合输入/输出转换；fused 进一步保留 scale 与 mask 的逐步低精度舍入。Qwen 的 `adaptive` 后端现在显式调用 `variant="compatible"`，通用算子的 `adaptive` 仍使用原离线 dispatch 表。compatible 的线程布局固定，不受 `block_size` 参数影响；其精确回归目标仅为本次 PyTorch 2.6.0 BF16 环境。

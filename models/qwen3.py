@@ -17,7 +17,8 @@ from typing import Any, Iterator
 import torch
 
 DEFAULT_MODEL_PATH = "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B"
-QWEN3_BACKENDS = ("eager", "adaptive", "fused", "sdpa")
+QWEN3_BACKENDS = ("eager", "adaptive", "fused", "sdpa",
+                  "adaptive_smem", "adaptive_smem_exp", "fused_smem", "fused_smem_exp")
 
 # ``adaptive`` and ``fused`` consume BF16 scores directly, accumulate the
 # reduction in FP32 inside fastsoftmax, and return BF16.  Thus they also remove
@@ -28,6 +29,16 @@ BACKEND_METADATA = {
     "fused": {"attention": "fastsoftmax.fused_softmax(scale+mask+softmax)", "cast_fused": True, "normalization_version": "v2-torch2.6-bf16", "fixed_launch_layout": True},
     "sdpa": {"attention": "torch scaled_dot_product_attention", "cast_fused": True},
 }
+
+for _name in ("adaptive_smem", "adaptive_smem_exp", "fused_smem", "fused_smem_exp"):
+    _base = "fused" if _name.startswith("fused") else "adaptive"
+    BACKEND_METADATA[_name] = {
+        **BACKEND_METADATA[_base],
+        "attention": f"fastsoftmax {_base} with {_name.split('_', 1)[1]} cache",
+        "normalization_version": "v3-cache-experiment-torch2.6-bf16",
+        "cache_columns": [2048, 4096],
+        "fallback": "v2-compatible for other columns",
+    }
 
 _PATCH_LOCK = threading.RLock()
 
@@ -100,6 +111,12 @@ def _make_fast_eager_attention(original: Any, backend: str, block_size: int) -> 
     import fastsoftmax
     from transformers.models.qwen3.modeling_qwen3 import repeat_kv
 
+    variant = "compatible"
+    if backend.endswith("_smem_exp"):
+        variant = "compatible_smem_exp"
+    elif backend.endswith("_smem"):
+        variant = "compatible_smem"
+
     def fast_eager_attention_forward(
         module: Any,
         query: torch.Tensor,
@@ -120,8 +137,8 @@ def _make_fast_eager_attention(original: Any, backend: str, block_size: int) -> 
         if attention_mask is not None:
             causal_mask = attention_mask[:, :, :, : key_states.shape[-2]]
 
-        if backend == "fused":
-            attn_weights = fastsoftmax.fused_softmax(scores, causal_mask, scaling)
+        if backend.startswith("fused"):
+            attn_weights = fastsoftmax.fused_softmax(scores, causal_mask, scaling, variant=variant)
         else:
             scores = scores * scaling
             if causal_mask is not None:
@@ -130,7 +147,7 @@ def _make_fast_eager_attention(original: Any, backend: str, block_size: int) -> 
                 scores = scores + causal_mask
             attn_weights = fastsoftmax.softmax(
                 scores,
-                variant="compatible",
+                variant=variant,
                 block_size=block_size,
             )
 
@@ -167,7 +184,7 @@ def qwen3_attention_backend(model: Any, backend: str, *, block_size: int = 256) 
             selected_impl = "sdpa" if backend == "sdpa" else "eager"
             for config in configs:
                 config._attn_implementation = selected_impl
-            if backend in ("adaptive", "fused"):
+            if backend not in ("eager", "sdpa"):
                 modeling_qwen3.eager_attention_forward = _make_fast_eager_attention(
                     old_eager, backend, block_size
                 )

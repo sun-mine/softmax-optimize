@@ -56,10 +56,12 @@ torch::Tensor softmax_cuda(
     int64_t block_size) {
   check_common(input);
   TORCH_CHECK(
-      variant >= FASTSOFTMAX_NAIVE && variant <= FASTSOFTMAX_COMPATIBLE,
+      variant >= FASTSOFTMAX_NAIVE && variant <= FASTSOFTMAX_COMPATIBLE_SMEM_EXP,
       "invalid softmax variant id: ",
       variant);
   check_block_size(static_cast<int>(block_size));
+  TORCH_CHECK(variant <= FASTSOFTMAX_COMPATIBLE || input.scalar_type() == at::ScalarType::BFloat16,
+      "cached compatible variants require BF16 input");
 
   auto output = torch::empty_like(input);
   const int64_t cols64 = input.size(-1);
@@ -100,8 +102,12 @@ torch::Tensor fused_softmax_cuda(
     const torch::Tensor& scores,
     const py::object& mask_object,
     double scale,
-    int64_t block_size) {
+    int64_t block_size,
+    int64_t cache_mode) {
   check_common(scores);
+  TORCH_CHECK(cache_mode >= 0 && cache_mode <= 2, "invalid compatible cache mode");
+  TORCH_CHECK(cache_mode == 0 || scores.scalar_type() == at::ScalarType::BFloat16,
+      "cached compatible variants require BF16 scores");
   TORCH_CHECK(scores.dim() == 4, "scores must have shape [B, H, Q, K]");
   check_block_size(static_cast<int>(block_size));
 
@@ -172,6 +178,7 @@ torch::Tensor fused_softmax_cuda(
       mask_strides[3],
       static_cast<float>(scale),
       static_cast<int>(block_size),
+      static_cast<int>(cache_mode),
       stream);
   TORCH_CHECK(
       error == cudaSuccess,
@@ -187,5 +194,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, module) {
   module.def(
       "fused_softmax",
       &fused_softmax_cuda,
-      "Fused scale + additive mask + CUDA softmax");
+      "Fused scale + additive mask + CUDA softmax",
+      py::arg("scores"), py::arg("mask"), py::arg("scale"),
+      py::arg("block_size"), py::arg("cache_mode") = 0);
 }

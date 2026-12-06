@@ -16,6 +16,8 @@ enum FastSoftmaxVariant : int {
   FASTSOFTMAX_VECTORIZED = 3,
   FASTSOFTMAX_ONLINE = 4,
   FASTSOFTMAX_COMPATIBLE = 5,
+  FASTSOFTMAX_COMPATIBLE_SMEM = 6,
+  FASTSOFTMAX_COMPATIBLE_SMEM_EXP = 7,
 };
 
 cudaError_t launch_softmax_cuda(
@@ -45,4 +47,5 @@ cudaError_t launch_fused_softmax_cuda(
     int64_t mask_stride_k,
     float scale,
     int block_size,
+    int cache_mode,
     cudaStream_t stream);

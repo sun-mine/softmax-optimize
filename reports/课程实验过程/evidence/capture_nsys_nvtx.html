@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:32px;background:white;color:#111;font:20px "Noto Sans CJK SC",sans-serif}h1{font-size:25px;margin:0 0 10px}p{font-size:16px;color:#444}pre{font:21px/1.5 "DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0}</style><h1>Nsight Systems  v2 NVTX 导出表的选列显示</h1><p>Nsight CLI 导出文本的浏览器截屏 · 非 Nsight 图形界面 · 原文节选</p><pre>$ nsys stats --report nvtx_gpu_proj_trace --format csv &lt;report&gt;
+
+Name      GPU start (ns)  GPU duration (ns)  CPU duration (ns)  GPU ops
+None             4498878          305210332               None    18702
+eager          310361182          298627086          299258896    18702
+adaptive       609696304          277024439          277733879    18126
+fused          887466443          269538381          270267148    17550
+sdpa          1157679356          262627527          263292505    17206</pre>

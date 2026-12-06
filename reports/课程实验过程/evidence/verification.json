@@ -1,0 +1,15 @@
+{
+  "pdf_pages": 23,
+  "figures": 8,
+  "layout_overflow": false,
+  "visual_pages_reviewed": 23,
+  "implementation_sha256_unchanged": true,
+  "new_code_syntax_passed": true,
+  "new_capture_kernel_counts": [
+    18634,
+    18058,
+    17482,
+    17154
+  ],
+  "image_provenance": "5 real browser captures of Nsight CLI exports (two CSV selections), 3 data-derived plots; no Nsight GUI screenshots claimed"
+}
