@@ -1,0 +1,61 @@
+{
+  "source": "qwen3_v2_profile.sqlite",
+  "source_commit": "2914d7b7a9b621577e4b954ebc70b1d57bbe69c5",
+  "workload": "B=1 input=1024 prefill +7 cached decode calls; one instrumented run per backend; priming range excluded",
+  "backends": [
+    {
+      "backend": "eager",
+      "gpu_span_ms": 298.627086,
+      "gpu_busy_ms": 286.728228,
+      "activity_gap_pct": 3.98452068075299,
+      "cuda_kernel_count": 18634,
+      "gpu_ops_count": 18702,
+      "normalization_kernel_count": 288,
+      "normalization_kernel_ms": 11.353112,
+      "normalization_names": [
+        "void <unnamed>::softmax_warp_forward<float, float, float, (int)10, (bool)0, (bool)0>(T2 *, const T1 *, int, int, int, const bool *, int, bool)",
+        "void at::native::<unnamed>::cunn_SoftMaxForward<(int)4, float, float, float, at::native::<unnamed>::SoftMaxForwardEpilogue>(T4 *, const T2 *, int)",
+        "void at::native::<unnamed>::cunn_SoftMaxForwardSmem<(int)4, float, float, float, at::native::<unnamed>::SoftMaxForwardEpilogue, long>(T4 *, const T2 *, T6)"
+      ]
+    },
+    {
+      "backend": "adaptive",
+      "gpu_span_ms": 277.024439,
+      "gpu_busy_ms": 265.372068,
+      "activity_gap_pct": 4.206261022335289,
+      "cuda_kernel_count": 18058,
+      "gpu_ops_count": 18126,
+      "normalization_kernel_count": 288,
+      "normalization_kernel_ms": 5.739778,
+      "normalization_names": [
+        "void <unnamed>::compatible_block_kernel<__nv_bfloat16, (bool)0>(<unnamed>::CompatibleInput<T1, T2>, T1 *)",
+        "void <unnamed>::compatible_warp_kernel<__nv_bfloat16, (bool)0, (int)32>(<unnamed>::CompatibleInput<T1, T2>, T1 *, long)"
+      ]
+    },
+    {
+      "backend": "fused",
+      "gpu_span_ms": 269.538381,
+      "gpu_busy_ms": 258.145224,
+      "activity_gap_pct": 4.226914533555803,
+      "cuda_kernel_count": 17482,
+      "gpu_ops_count": 17550,
+      "normalization_kernel_count": 288,
+      "normalization_kernel_ms": 9.732399,
+      "normalization_names": [
+        "void <unnamed>::compatible_block_kernel<__nv_bfloat16, (bool)1>(<unnamed>::CompatibleInput<T1, T2>, T1 *)",
+        "void <unnamed>::compatible_warp_kernel<__nv_bfloat16, (bool)1, (int)32>(<unnamed>::CompatibleInput<T1, T2>, T1 *, long)"
+      ]
+    },
+    {
+      "backend": "sdpa",
+      "gpu_span_ms": 262.627527,
+      "gpu_busy_ms": 247.867381,
+      "activity_gap_pct": 5.620182380958106,
+      "cuda_kernel_count": 17154,
+      "gpu_ops_count": 17206,
+      "normalization_kernel_count": 0,
+      "normalization_kernel_ms": 0.0,
+      "normalization_names": []
+    }
+  ]
+}

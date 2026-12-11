@@ -1,0 +1,30 @@
+{
+  "version": "v2-torch2.6-bf16",
+  "date": "2026-12-06",
+  "kernel_tests": 559,
+  "model_short_passed": true,
+  "model_long_passed": true,
+  "tested_prefill_lengths": [
+    128,
+    512,
+    2048,
+    4096
+  ],
+  "tested_prefill_cache_padding_logits_max_abs": 0.0,
+  "thresholds_unchanged": true,
+  "memcheck_errors": 0,
+  "racecheck_hazards": 0,
+  "exact_scope": "BF16 normalization on measured PyTorch 2.6.0+cu124, CUDA compiler 12.2, RTX 4090; not a cross-version or all-input guarantee",
+  "model_adaptive_route": "compatible; general adaptive still uses original dispatch",
+  "fused_route": "compatible scale/mask normalization",
+  "source_sha256": {
+    "csrc/compatible.cuh": "d95b59ca1b7ce09158656ee2358bd37eaa39351f9e6ec5b60192eefa3a5abe6b",
+    "csrc/kernels.cu": "70dad65129da39a5eea6e0736c1b0439e110134433150441c176f9507400edb2",
+    "csrc/bindings.cpp": "7bd9911c3a62d6d7a509d6228801ba130cc8e27fe6f1a140f430bd6396e84cb7",
+    "csrc/launchers.h": "523832084578d20965da96fe83bea222cb334c13cf726bdc3a7fa59b3a00b1ae",
+    "fastsoftmax/__init__.py": "34798332249130bfde1b04726f36008c6cf3411df5d9625359079028edb6297f",
+    "models/qwen3.py": "979bd107fb8efd647d4d015c225250f8a495947efbfa76cd26820d1beed49ebc",
+    "tests/test_model_normalization.py": "057abd846dab1066b8c1d493967cba9441bb64d85d6abc781d3598b73366bd68"
+  },
+  "historical_results": "Top-level results and existing PDF/PPT retain the v1 experiment; results/optimization_v2/ contains the new implementation measurements. attempt1_* preserve the unsuccessful first attempt."
+}

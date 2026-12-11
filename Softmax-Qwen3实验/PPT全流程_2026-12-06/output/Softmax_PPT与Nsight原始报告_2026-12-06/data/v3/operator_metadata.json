@@ -1,0 +1,64 @@
+{
+  "python": "3.10.16",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.52.3",
+  "torch_cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "capability": [
+    8,
+    9
+  ],
+  "total_memory": 25247481856,
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "timing": "CUDA Graph device time; synchronized Python loop API time separately",
+  "seed": 20261206,
+  "rounds": 5,
+  "shapes": [
+    [
+      32,
+      2048
+    ],
+    [
+      512,
+      2048
+    ],
+    [
+      4096,
+      2048
+    ],
+    [
+      65536,
+      2048
+    ],
+    [
+      32,
+      4096
+    ],
+    [
+      512,
+      4096
+    ],
+    [
+      4096,
+      4096
+    ],
+    [
+      131072,
+      4096
+    ],
+    [
+      32,
+      2049
+    ],
+    [
+      32,
+      4097
+    ],
+    [
+      512,
+      512
+    ]
+  ],
+  "baseline": "BF16 input -> FP32 softmax -> BF16 output; fused rounds scale and mask in BF16",
+  "scope": "Paired randomized rounds; CUDA Graph timing separated from synchronized Python API loop; no profiler during timing"
+}

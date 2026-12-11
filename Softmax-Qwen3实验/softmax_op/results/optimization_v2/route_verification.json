@@ -1,0 +1,17 @@
+{
+  "gpu_kernel_names": [
+    "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)",
+    "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+  ],
+  "cpu_operator_names": [
+    "Unrecognized",
+    "aten::empty_like",
+    "aten::empty_strided",
+    "cudaDeviceGetAttribute",
+    "cudaDeviceSynchronize",
+    "cudaLaunchKernel"
+  ],
+  "pytorch_softmax_fallback": false,
+  "module": "/home/shipl/data/llm/softmax_op/fastsoftmax/__init__.py",
+  "extension": "/home/shipl/data/llm/softmax_op/fastsoftmax/_C.so"
+}

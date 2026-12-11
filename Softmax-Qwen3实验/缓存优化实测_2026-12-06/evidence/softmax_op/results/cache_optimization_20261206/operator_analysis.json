@@ -1,0 +1,34 @@
+[
+  {
+    "fused": "False",
+    "variant": "compatible_smem",
+    "shapes": 8,
+    "wins": 6,
+    "geomean_vs_compatible": 1.0160107107828613,
+    "geomean_vs_torch_reference": 2.597904540138479
+  },
+  {
+    "fused": "False",
+    "variant": "compatible_smem_exp",
+    "shapes": 8,
+    "wins": 8,
+    "geomean_vs_compatible": 1.0664804470958418,
+    "geomean_vs_torch_reference": 2.7269539248699215
+  },
+  {
+    "fused": "True",
+    "variant": "compatible_smem",
+    "shapes": 8,
+    "wins": 8,
+    "geomean_vs_compatible": 1.4289042690717662,
+    "geomean_vs_torch_reference": 3.068588465602156
+  },
+  {
+    "fused": "True",
+    "variant": "compatible_smem_exp",
+    "shapes": 8,
+    "wins": 8,
+    "geomean_vs_compatible": 1.4966979671013694,
+    "geomean_vs_torch_reference": 3.2141762172220014
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "eager": [
+    {
+      "start": 311312739,
+      "end": 311378403,
+      "stream": 7,
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+      "corr": 319829
+    },
+    {
+      "start": 311379075,
+      "end": 311520164,
+      "stream": 7,
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "corr": 319839
+    },
+    {
+      "start": 311520740,
+      "end": 311685861,
+      "stream": 7,
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "corr": 319852
+    },
+    {
+      "start": 311686469,
+      "end": 311891302,
+      "stream": 7,
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "corr": 319865
+    },
+    {
+      "start": 311891974,
+      "end": 312192296,
+      "stream": 7,
+      "name": "void <unnamed>::softmax_warp_forward<float, float, float, (int)10, (bool)0, (bool)0>(T2 *, const T1 *, int, int, int, const bool *, int, bool)",
+      "corr": 319878
+    },
+    {
+      "start": 312192872,
+      "end": 312411369,
+      "stream": 7,
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "corr": 319891
+    },
+    {
+      "start": 312411945,
+      "end": 312509546,
+      "stream": 7,
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(T1::Params)",
+      "corr": 319921
+    }
+  ],
+  "adaptive": [
+    {
+      "start": 610644469,
+      "end": 610707989,
+      "stream": 7,
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+      "corr": 567473
+    },
+    {
+      "start": 610708629,
+      "end": 610850902,
+      "stream": 7,
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "corr": 567486
+    },
+    {
+      "start": 610851478,
+      "end": 611016151,
+      "stream": 7,
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "corr": 567496
+    },
+    {
+      "start": 611016727,
+      "end": 611159000,
+      "stream": 7,
+      "name": "void <unnamed>::compatible_warp_kernel<__nv_bfloat16, (bool)0, (int)32>(<unnamed>::CompatibleInput<T1, T2>, T1 *, long)",
+      "corr": 567508
+    },
+    {
+      "start": 611159639,
+      "end": 611262904,
+      "stream": 7,
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(T1::Params)",
+      "corr": 567537
+    }
+  ],
+  "fused": [
+    {
+      "start": 888502800,
+      "end": 888567185,
+      "stream": 7,
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+      "corr": 807809
+    },
+    {
+      "start": 888567825,
+      "end": 888807506,
+      "stream": 7,
+      "name": "void <unnamed>::compatible_warp_kernel<__nv_bfloat16, (bool)1, (int)32>(<unnamed>::CompatibleInput<T1, T2>, T1 *, long)",
+      "corr": 807824
+    },
+    {
+      "start": 888809874,
+      "end": 888914515,
+      "stream": 7,
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(T1::Params)",
+      "corr": 807853
+    }
+  ]
+}

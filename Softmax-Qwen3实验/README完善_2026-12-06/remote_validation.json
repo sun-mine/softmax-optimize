@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "remote_file": "/home/shipl/data/llm/softmax_op/README.md",
+  "backup": "/home/shipl/data/llm/softmax_op/.runtime/readme_update_20261206_185619_017ad0bb/README.before.md",
+  "before_sha256": "9edc172c03b1cbc7863dffbc0650beb7dde200721e054cfa3b11606cf99ab006",
+  "after_sha256": "5596e63d42459c3fe4d9747fc54a8bf43fe1f8eb86f2d0277abd4316c0dc36c5",
+  "checked_relative_and_report_paths": 39,
+  "git_diff_check_exit": 0,
+  "git_status": " M README.md\n",
+  "git_diff_stat": " README.md | 437 +++++++++++++++++++++++++++++++++++++++++++++++++++++---------\n 1 file changed, 374 insertions(+), 63 deletions(-)\n",
+  "git_head": "5556ffbc4a303400a457f135416869ea34b9d219",
+  "bytes": 33314,
+  "applied_at_utc": "2026-12-06T10:56:19.718441+00:00"
+}

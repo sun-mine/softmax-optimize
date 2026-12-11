@@ -1,0 +1,7 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+25.7,131329,1,131329.0,131329.0,131329,131329,0.0,"void <unnamed>::compatible_block_kernel<__nv_bfloat16, (bool)1>(<unnamed>::CompatibleInput<T1, T2>, T1 *)"
+17.0,86721,1,86721.0,86721.0,86721,86721,0.0,"void <unnamed>::compatible_smem_kernel<__nv_bfloat16, (bool)1, (bool)0>(<unnamed>::CompatibleInput<T1, T2>, T1 *)"
+16.0,81473,1,81473.0,81473.0,81473,81473,0.0,"void <unnamed>::compatible_smem_kernel<__nv_bfloat16, (bool)1, (bool)1>(<unnamed>::CompatibleInput<T1, T2>, T1 *)"
+14.2,72257,1,72257.0,72257.0,72257,72257,0.0,"void <unnamed>::compatible_smem_kernel<__nv_bfloat16, (bool)0, (bool)0>(<unnamed>::CompatibleInput<T1, T2>, T1 *)"
+14.1,71745,1,71745.0,71745.0,71745,71745,0.0,"void <unnamed>::compatible_block_kernel<__nv_bfloat16, (bool)0>(<unnamed>::CompatibleInput<T1, T2>, T1 *)"
+13.1,66976,1,66976.0,66976.0,66976,66976,0.0,"void <unnamed>::compatible_smem_kernel<__nv_bfloat16, (bool)0, (bool)1>(<unnamed>::CompatibleInput<T1, T2>, T1 *)"

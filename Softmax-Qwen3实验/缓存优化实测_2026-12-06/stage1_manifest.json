@@ -1,0 +1,26 @@
+{
+  "csrc/compatible.cuh": {
+    "before": "d95b59ca1b7ce09158656ee2358bd37eaa39351f9e6ec5b60192eefa3a5abe6b",
+    "after": "7be0611f5dc1001e6e6d988b92a03b04ba7c1bdf83e49b0b7acfb105079fb281"
+  },
+  "csrc/kernels.cu": {
+    "before": "70dad65129da39a5eea6e0736c1b0439e110134433150441c176f9507400edb2",
+    "after": "ef61f49de45addfab60f9561ec79919448597c8c22b733fc9049a5e1e3b142e0"
+  },
+  "csrc/launchers.h": {
+    "before": "523832084578d20965da96fe83bea222cb334c13cf726bdc3a7fa59b3a00b1ae",
+    "after": "c22cf166194ea3b6d8faa3c788bd2de2a6e0d9703c0b5b76884336ca455fd0a9"
+  },
+  "csrc/bindings.cpp": {
+    "before": "7bd9911c3a62d6d7a509d6228801ba130cc8e27fe6f1a140f430bd6396e84cb7",
+    "after": "c5e7683d2cbc26197fe933bf43e61a2e3605f408172f2e565ef72b3c32e39671"
+  },
+  "fastsoftmax/__init__.py": {
+    "before": "34798332249130bfde1b04726f36008c6cf3411df5d9625359079028edb6297f",
+    "after": "b133f679e5a618eebf2d178e5c5c2df5bc367c015ebe0809550d882e3061ffef"
+  },
+  "models/qwen3.py": {
+    "before": "979bd107fb8efd647d4d015c225250f8a495947efbfa76cd26820d1beed49ebc",
+    "after": "b2062d43e7f89ae4cf48162d3dba2d45fe69b6f7a181da0050dcd61e4c40e1bd"
+  }
+}

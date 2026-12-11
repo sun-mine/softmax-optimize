@@ -1,0 +1,22 @@
+ M README.md
+ M csrc/bindings.cpp
+ M csrc/compatible.cuh
+ M csrc/kernels.cu
+ M csrc/launchers.h
+ M fastsoftmax/__init__.py
+ M models/qwen3.py
+?? benchmarks/benchmark_cache.py
+?? benchmarks/profile_cache.py
+?? "reports/Softmax\344\270\223\351\241\271\344\274\230\345\214\226\346\226\271\346\241\210_2026-12-06.md"
+?? "reports/\345\220\216\347\273\255\344\274\230\345\214\226\346\226\207\347\214\256\350\260\203\347\240\224_2026-12-06.md"
+?? "reports/\347\274\223\345\255\230\344\274\230\345\214\226\345\256\236\346\265\213_2026-12-06/"
+?? "reports/\350\257\276\347\250\213\345\256\236\351\252\214\350\277\207\347\250\213/"
+?? results/cache_optimization_20261206/
+?? scripts/build_cache_report.py
+?? scripts/build_process_evidence.py
+?? scripts/build_process_report.py
+?? scripts/capture_process_nsys.sh
+?? scripts/finalize_process_report.py
+?? scripts/render_process_report.py
+?? tests/test_cache_optimization.py
+?? tests/validate_cache_model.py

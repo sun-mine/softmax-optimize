@@ -1,0 +1,428 @@
+{
+  "format": 1,
+  "ppt_original_pages_preserved": 45,
+  "files": [
+    {
+      "file": "reports/P14-P17_F01-F04_Qwen_v2.nsys-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/qwen3_v2_profile.nsys-rep",
+      "bytes": 10716101,
+      "sha256": "4e8fc455826855de95eb44aaacbe47217e6970a1b2d2db1b22665757fcd4c994",
+      "ppt_pages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tool_version": "2023.2.3.1001-32894139v0"
+    },
+    {
+      "file": "reports/P19_F05_Vectorized_FP32_4096x4096.ncu-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/ncu/vectorized_float32_4096_4096.ncu-rep",
+      "bytes": 1454434,
+      "sha256": "bcc9edc78cbbbcfef533406b5d924392e649605b352c5aa0db41247c0233dd6e",
+      "ppt_pages": [
+        19
+      ],
+      "figure_numbers": [
+        5
+      ],
+      "tool_version": "2023.2.0.0 build 32895467",
+      "collection_sections": "--set full"
+    },
+    {
+      "file": "reports/P19_BASE_PyTorch_FP32_4096x4096.ncu-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/ncu/pytorch_float32_4096_4096.ncu-rep",
+      "bytes": 4220900,
+      "sha256": "2b6c727d32bb3f96760e453b5600cb17ab2f218dcaf4730bbcf1d573d1ad1e31",
+      "ppt_pages": [
+        19
+      ],
+      "figure_numbers": [],
+      "tool_version": "2023.2.0.0 build 32895467",
+      "collection_sections": "--set full"
+    },
+    {
+      "file": "reports/P20_F06_PyTorch_FP16_8192x1025.ncu-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/ncu/pytorch_float16_8192_1025.ncu-rep",
+      "bytes": 4316756,
+      "sha256": "f787bd98a61f72affef8624cbd7b77fe2306a0582c079e870c7639c9a6af1e8b",
+      "ppt_pages": [
+        20
+      ],
+      "figure_numbers": [
+        6
+      ],
+      "tool_version": "2023.2.0.0 build 32895467",
+      "collection_sections": "--set full"
+    },
+    {
+      "file": "reports/P21_F07_Vectorized_FP16_8192x1025.ncu-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/ncu/vectorized_float16_8192_1025.ncu-rep",
+      "bytes": 1483675,
+      "sha256": "58250d6f4117a6b5fd6aacae5e348530cd37b89959c1b1929d43bdf54274719e",
+      "ppt_pages": [
+        21
+      ],
+      "figure_numbers": [
+        7
+      ],
+      "tool_version": "2023.2.0.0 build 32895467",
+      "collection_sections": "--set full"
+    },
+    {
+      "file": "reports/P33_Cache_v3.nsys-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/cache_trace.nsys-rep",
+      "bytes": 280962,
+      "sha256": "b1c359857ffef9aaf58fca7796233f278143237ec697e576d66863633040eb81",
+      "ppt_pages": [
+        33
+      ],
+      "figure_numbers": [],
+      "tool_version": "2023.2.3.1001-32894139v0"
+    },
+    {
+      "file": "reports/P34_F10_Cache_v3.ncu-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/cache_counters.ncu-rep",
+      "bytes": 4217415,
+      "sha256": "8275bd51ccaf1f543b65fe26e9f928606705b0cb2bab6202636d89f2c3e9becf",
+      "ppt_pages": [
+        34
+      ],
+      "figure_numbers": [
+        10
+      ],
+      "tool_version": "2023.2.0.0 build 32895467",
+      "collection_sections": "SpeedOfLight,MemoryWorkloadAnalysis,LaunchStats,Occupancy"
+    },
+    {
+      "file": "reports/P09_SUPP_Block_FP32_4096x4096.ncu-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/ncu/block_float32_4096_4096.ncu-rep",
+      "bytes": 1345182,
+      "sha256": "fbdc56c81209ece2ed00635080637c1e57a6ceda13f27696622c0f1759341d7b",
+      "ppt_pages": [
+        9
+      ],
+      "figure_numbers": [],
+      "tool_version": "2023.2.0.0 build 32895467",
+      "collection_sections": "--set full"
+    },
+    {
+      "file": "reports/P09_SUPP_Online_FP32_4096x4096.ncu-rep",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/ncu/online_float32_4096_4096.ncu-rep",
+      "bytes": 1370491,
+      "sha256": "80bfafe3cbfc5ba4e567698952be061c7f5bad6a3614eb1116d31842990dec75",
+      "ppt_pages": [
+        9
+      ],
+      "figure_numbers": [],
+      "tool_version": "2023.2.0.0 build 32895467",
+      "collection_sections": "--set full"
+    },
+    {
+      "file": "images/P14_F01_capture_nsys_nvtx.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/capture_nsys_nvtx.png",
+      "bytes": 74600,
+      "sha256": "d114e2d793b34ce42371531b99ea3bea87c72db939c98ead64cf52a0910f231a",
+      "ppt_pages": [
+        14
+      ],
+      "figure_numbers": [
+        1
+      ]
+    },
+    {
+      "file": "images/P15_F02_nsys_v2_timeline.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/nsys_v2_timeline.png",
+      "bytes": 55777,
+      "sha256": "d13fe02bc6ae3602251bfeed2b23e6dd2f58dd439b18fba9f82de841395dd518",
+      "ppt_pages": [
+        15
+      ],
+      "figure_numbers": [
+        2
+      ]
+    },
+    {
+      "file": "images/P16_F03_nsys_v2_zoom.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/nsys_v2_zoom.png",
+      "bytes": 116732,
+      "sha256": "1f8559b93ecf51dae128a6e49cd1593574d9c42f2dbcb9a5f052b3aa1e09268d",
+      "ppt_pages": [
+        16
+      ],
+      "figure_numbers": [
+        3
+      ]
+    },
+    {
+      "file": "images/P17_F04_capture_nsys_api.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/capture_nsys_api.png",
+      "bytes": 81728,
+      "sha256": "5084ed43780af081ef3b35bd15513141d5c571e13115ef2d2d8d413926766f3d",
+      "ppt_pages": [
+        17
+      ],
+      "figure_numbers": [
+        4
+      ]
+    },
+    {
+      "file": "images/P19_F05_capture_ncu_fp32.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/capture_ncu_fp32.png",
+      "bytes": 92501,
+      "sha256": "ea30098496a9beafbc5d85275e843aeaf04ab25905803070383be0b7cd4d1a9d",
+      "ppt_pages": [
+        19
+      ],
+      "figure_numbers": [
+        5
+      ]
+    },
+    {
+      "file": "images/P20_F06_capture_ncu_fp16_torch.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/capture_ncu_fp16_torch.png",
+      "bytes": 92074,
+      "sha256": "8259b355e664aa528e96be2519844bfc694fadeb1dd06a4d5a17f11e000aeb7c",
+      "ppt_pages": [
+        20
+      ],
+      "figure_numbers": [
+        6
+      ]
+    },
+    {
+      "file": "images/P21_F07_capture_ncu_fp16_custom.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/capture_ncu_fp16_custom.png",
+      "bytes": 91992,
+      "sha256": "ff5089ee583693036777b518b27d5319263da20f9d5763623544518e77edcefe",
+      "ppt_pages": [
+        21
+      ],
+      "figure_numbers": [
+        7
+      ]
+    },
+    {
+      "file": "images/P26_F08_v2_latency.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/v2_latency.png",
+      "bytes": 137122,
+      "sha256": "92213dc5213de8ce00ecd7ac2216a437dd580a773e553e35e61b49c69209e5d3",
+      "ppt_pages": [
+        26
+      ],
+      "figure_numbers": [
+        8
+      ]
+    },
+    {
+      "file": "images/P32_F09_operator_speedups.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/operator_speedups.png",
+      "bytes": 77222,
+      "sha256": "a0dd2ebb35f185d59a26d15ba0b8745fead7caf04685c79fd0ec91685289908f",
+      "ppt_pages": [
+        32
+      ],
+      "figure_numbers": [
+        9
+      ]
+    },
+    {
+      "file": "images/P34_F10_ncu_duration.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/ncu_duration.png",
+      "bytes": 38194,
+      "sha256": "a4f61dc2150086fcbbb88ba535aaf8b4aad090173fe67129e77f1778d5c1e679",
+      "ppt_pages": [
+        34
+      ],
+      "figure_numbers": [
+        10
+      ]
+    },
+    {
+      "file": "images/P35_F11_model_latency.png",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/PPT全流程_2026-12-06/assets/model_latency.png",
+      "bytes": 61733,
+      "sha256": "2e87cbcd22b2e0e52d872eff5c7f20f870c9f3029ebff44f8a431f520593cbff",
+      "ppt_pages": [
+        35
+      ],
+      "figure_numbers": [
+        11
+      ]
+    },
+    {
+      "file": "data/v1/kernel_results.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/kernel_results.csv",
+      "bytes": 859392,
+      "sha256": "c8d07293e8ccbb5294af7cb1acb12bd3ff85124ef1313bf44e783cb7b9d1f9d9"
+    },
+    {
+      "file": "data/v1/analysis_summary.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/analysis_summary.json",
+      "bytes": 2694,
+      "sha256": "9878ae37efcb6912934012ad13c274bf9e46d2ff9a95ee8e6e6f60ad273378ad"
+    },
+    {
+      "file": "data/v1/environment_full.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/environment_full.json",
+      "bytes": 9047,
+      "sha256": "3f45b6a9cfca4cad10e99564781d3af0e024a83f982cf744cd8498ca4f50336a"
+    },
+    {
+      "file": "data/v1/ncu_summary.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/ncu_summary.csv",
+      "bytes": 1648,
+      "sha256": "18d1e880fb7476068ebba4ed40e8020751254c1bdec380f95a27b43a4bc02fa4"
+    },
+    {
+      "file": "data/v2/model_aggregate.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/optimization_v2/model_aggregate.csv",
+      "bytes": 10619,
+      "sha256": "c570bfe4e4ae7cad0f92fc58d3a88a8988ff4954d8651674a4e3aa7e67ae0d8b"
+    },
+    {
+      "file": "data/v2/model_metadata.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/results/optimization_v2/model_metadata.json",
+      "bytes": 2205,
+      "sha256": "ee67165b99b2530c4c8711c2b02dcd65bdab6d7bc43e809a48379794171597e5"
+    },
+    {
+      "file": "data/v3/operator_summary.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/operator_summary.csv",
+      "bytes": 10509,
+      "sha256": "f1c67397d88cca37769a95a841e55e3fe698e61769da7517c6fc68bfa3e87a6d"
+    },
+    {
+      "file": "data/v3/operator_metadata.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/operator_metadata.json",
+      "bytes": 1018,
+      "sha256": "8aeb70c2be095c98a11853a2cf328295336715e0cbfe1804177e18ae69d3390e"
+    },
+    {
+      "file": "data/v3/operator_analysis.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/operator_analysis.json",
+      "bytes": 802,
+      "sha256": "f06446b65c35bf25716bc35ee3741ff978a75755e0ae3214319ba318d0f95a40"
+    },
+    {
+      "file": "data/v3/model_aggregate.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/model_aggregate.csv",
+      "bytes": 9493,
+      "sha256": "c1c8c905850f912ab959b2244d597f94ba30a7e0fec5df5c2ed45bac02f8be28"
+    },
+    {
+      "file": "data/v3/model_metadata.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/model_metadata.json",
+      "bytes": 3258,
+      "sha256": "bc63ac102dc300d03895507d347ff0b2f27e0d21f0c813ae2e6b3740df42206f"
+    },
+    {
+      "file": "data/v3/ncu_raw.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/ncu_raw.csv",
+      "bytes": 28936,
+      "sha256": "cb4eddb2ad4588023fb9f053963db62bc5bc1ba9651b4e26504a4f3272c46194"
+    },
+    {
+      "file": "data/v3/nsys_stats_cuda_gpu_kern_sum.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/results/cache_optimization_20261206/nsys_stats_cuda_gpu_kern_sum.csv",
+      "bytes": 1043,
+      "sha256": "dde7e334f54ec98d4eb1d6cff0c48ff5df8a5f03957a75931a04a71934bd744f"
+    },
+    {
+      "file": "data/figure_exports/v2_stats_nvtx_gpu_proj_trace.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/v2_stats_nvtx_gpu_proj_trace.csv",
+      "bytes": 596,
+      "sha256": "95ee2bdc0180ed2a1caa26a629656545a068edd36c08a484385668514ae3a155"
+    },
+    {
+      "file": "data/figure_exports/v2_stats_cuda_api_sum.csv",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/v2_stats_cuda_api_sum.csv",
+      "bytes": 804,
+      "sha256": "5247fffb99e780c80a61376f85911965f332fbbed078c54060de996746b01cb5"
+    },
+    {
+      "file": "data/figure_exports/nsys_v2_analysis.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/nsys_v2_analysis.json",
+      "bytes": 2553,
+      "sha256": "7c4c8974322bdae1813cec134db8e0fe27ee97c17f08ac662dc190601d50b2e5"
+    },
+    {
+      "file": "data/figure_exports/nsys_v2_zoom_events.json",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/nsys_v2_zoom_events.json",
+      "bytes": 4251,
+      "sha256": "0ce7615164306f0afd8488666abae68236cdbe916e049817ca1d5bf8e1f39af8"
+    },
+    {
+      "file": "data/figure_exports/ncu_pytorch_fp16_details.txt",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/ncu_pytorch_fp16_details.txt",
+      "bytes": 12658,
+      "sha256": "02640eea14599eb4f7ce3f326c33bf5560a9e1e623de8b66021987e0a9697a53"
+    },
+    {
+      "file": "data/figure_exports/ncu_vectorized_fp16_details.txt",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/ncu_vectorized_fp16_details.txt",
+      "bytes": 12459,
+      "sha256": "fb8a7f65177dd1b55ed0a42de852a3f9673176c6b7d8c23b224e3f935da0356c"
+    },
+    {
+      "file": "data/figure_exports/ncu_vectorized_fp32_details.txt",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/课程实验过程/evidence/ncu_vectorized_fp32_details.txt",
+      "bytes": 12580,
+      "sha256": "0e6f356ad9837d2ebac9588d4dc160b6efd59973b1ec1d9c8029d1236066ef22"
+    },
+    {
+      "file": "source_reference/v1_benchmark_softmax.py",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/benchmarks/benchmark_softmax.py",
+      "bytes": 4220,
+      "sha256": "f4c23b0c37b0634e542f872a0803741bddbc2e0c75b5bf89be3cba83819f5213"
+    },
+    {
+      "file": "source_reference/v1_common.py",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/benchmarks/common.py",
+      "bytes": 2318,
+      "sha256": "51503cf3830f1b21ba2fc76a64a82777a3d67470eb0684db09653eab8c146406"
+    },
+    {
+      "file": "source_reference/v2_qwen3.py",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/softmax_op/models/qwen3.py",
+      "bytes": 9179,
+      "sha256": "979bd107fb8efd647d4d015c225250f8a495947efbfa76cd26820d1beed49ebc"
+    },
+    {
+      "file": "source_reference/v3_benchmark_cache.py",
+      "original": "/Users/mac/mounts/smb-work/交接文档/Softmax-Qwen3实验/缓存优化实测_2026-12-06/evidence/softmax_op/benchmarks/benchmark_cache.py",
+      "bytes": 7785,
+      "sha256": "97651d227435131a08ce9316e2a6af041088a56540b8da3d2e17b1021e5944b4"
+    },
+    {
+      "file": "README.md",
+      "original": null,
+      "bytes": 12615,
+      "sha256": "08ec403132cae6c715c083501007641f1ef9dc373ee30c219a32ce3d929e4234",
+      "role": "generated_delivery"
+    },
+    {
+      "file": "PPT页码与报告对应表.csv",
+      "original": null,
+      "bytes": 1449,
+      "sha256": "e883e1d4779cd9573473bd92a3fd48d3dc65080ed6aa2cd8cac9265727aacc65",
+      "role": "generated_delivery"
+    },
+    {
+      "file": "Softmax与Qwen3优化全过程_含PyTorch基线与Nsight索引.pptx",
+      "original": null,
+      "bytes": 1059716,
+      "sha256": "606e83f7d0726f2931aa47a88f8b1a3786aed77a6b7b645798374eb9da48e308",
+      "role": "generated_delivery"
+    }
+  ],
+  "ppt_total_pages": 50,
+  "report_count": 9,
+  "image_count": 11
+}

@@ -1,0 +1,288 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "N": 2048,
+      "fused": false,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2048,
+      "fused": false,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, false, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2048,
+      "fused": false,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, false, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2048,
+      "fused": true,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2048,
+      "fused": true,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, true, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2048,
+      "fused": true,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, true, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4096,
+      "fused": false,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4096,
+      "fused": false,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, false, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4096,
+      "fused": false,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, false, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4096,
+      "fused": true,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4096,
+      "fused": true,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, true, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4096,
+      "fused": true,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_smem_kernel<__nv_bfloat16, true, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_smem_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2049,
+      "fused": false,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2049,
+      "fused": false,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2049,
+      "fused": false,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2049,
+      "fused": true,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2049,
+      "fused": true,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 2049,
+      "fused": true,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4097,
+      "fused": false,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4097,
+      "fused": false,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4097,
+      "fused": false,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, false>((anonymous namespace)::CompatibleInput<__nv_bfloat16, false>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4097,
+      "fused": true,
+      "variant": "compatible",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4097,
+      "fused": true,
+      "variant": "compatible_smem",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    },
+    {
+      "N": 4097,
+      "fused": true,
+      "variant": "compatible_smem_exp",
+      "kernel_names": [
+        "void (anonymous namespace)::compatible_block_kernel<__nv_bfloat16, true>((anonymous namespace)::CompatibleInput<__nv_bfloat16, true>, __nv_bfloat16*)"
+      ],
+      "expected_kernel": "compatible_block_kernel",
+      "route_passed": true,
+      "exact": true
+    }
+  ],
+  "identity": {
+    "extension_sha256": "38b5158ce4c6077279a97e5a7c49dd1d2a04032d687628c0b1e35b3cc5652b05",
+    "source_sha256": {
+      "csrc/compatible.cuh": "7be0611f5dc1001e6e6d988b92a03b04ba7c1bdf83e49b0b7acfb105079fb281",
+      "csrc/kernels.cu": "ef61f49de45addfab60f9561ec79919448597c8c22b733fc9049a5e1e3b142e0",
+      "csrc/launchers.h": "c22cf166194ea3b6d8faa3c788bd2de2a6e0d9703c0b5b76884336ca455fd0a9",
+      "csrc/bindings.cpp": "c5e7683d2cbc26197fe933bf43e61a2e3605f408172f2e565ef72b3c32e39671",
+      "fastsoftmax/__init__.py": "b133f679e5a618eebf2d178e5c5c2df5bc367c015ebe0809550d882e3061ffef",
+      "models/qwen3.py": "b2062d43e7f89ae4cf48162d3dba2d45fe69b6f7a181da0050dcd61e4c40e1bd"
+    },
+    "torch": "2.6.0+cu124",
+    "torch_cuda": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "capability": [
+      8,
+      9
+    ]
+  },
+  "created_at_utc": "2026-12-06T07:31:12.487387+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "dccc6c6b7d55574b8461d5d89a92f6c7189cd5f2a76a0cb8e2e862da43dc5e52",
+  "manifest_verified_files": 83,
+  "report_relative_links_verified": 10,
+  "three_figures_visually_checked": true,
+  "model_accuracy_final_passed": true,
+  "authoritative_source_and_evidence": "evidence/softmax_op",
+  "report": "evidence/softmax_op/reports/缓存优化实测_2026-12-06/实验报告.md"
+}

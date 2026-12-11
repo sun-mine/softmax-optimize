@@ -1,0 +1,19 @@
+
+NOTICE: Existing SQLite export found: results/qwen3_profile.sqlite
+        It is assumed file was previously exported from: results/qwen3_profile.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [results/qwen3_profile.sqlite] with [/usr/local/cuda-12.2/nsight-systems-2023.2.3/host-linux-x64/reports/nvtx_gpu_proj_trace.py]... 
+
+ ** NVTX GPU Projection Trace (nvtx_gpu_proj_trace):
+
++----------+----------------------+-------------------------+-----------------+--------------------+---------+---------+---------+-----------+------+----------+---------+----------+------------+
+|   Name   | Projected Start (ns) | Projected Duration (ns) | Orig Start (ns) | Orig Duration (ns) |  Style  |   PID   |   TID   | NumGPUOps | Lvl  | NumChild | RangeId | ParentId | RangeStack |
++----------+----------------------+-------------------------+-----------------+--------------------+---------+---------+---------+-----------+------+----------+---------+----------+------------+
+| None     |              4424291 |               428138113 |            None |               None | None    | 3435453 | 3435453 |     18702 | None |        0 |    None | None     | None       |
+| eager    |            433190057 |               305577309 |       432592311 |          306190016 | PushPop | 3435453 | 3435453 |     18702 |    0 |        0 |       1 | None     | :1         |
+| adaptive |            739414667 |               277562823 |       738790607 |          278200140 | PushPop | 3435453 | 3435453 |     18126 |    0 |        0 |       2 | None     | :2         |
+| fused    |           1017618519 |               268383873 |      1016998390 |          269020567 | PushPop | 3435453 | 3435453 |     17550 |    0 |        0 |       3 | None     | :3         |
+| sdpa     |           1286596221 |               263872799 |      1286025994 |          264458841 | PushPop | 3435453 | 3435453 |     17206 |    0 |        0 |       4 | None     | :4         |
++----------+----------------------+-------------------------+-----------------+--------------------+---------+---------+---------+-----------+------+----------+---------+----------+------------+
+

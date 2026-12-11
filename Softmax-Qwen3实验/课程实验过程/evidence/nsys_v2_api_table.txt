@@ -1,0 +1,24 @@
+
+NOTICE: Existing SQLite export found: reports/课程实验过程/evidence/qwen3_v2_profile.sqlite
+        It is assumed file was previously exported from: reports/课程实验过程/evidence/qwen3_v2_profile.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [reports/课程实验过程/evidence/qwen3_v2_profile.sqlite] with [/usr/local/cuda-12.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
++----------+-----------------+-----------+-----------+------------+----------+----------+-------------+-----------------------------------------------+
+| Time (%) | Total Time (ns) | Num Calls | Avg (ns)  |  Med (ns)  | Min (ns) | Max (ns) | StdDev (ns) |                     Name                      |
++----------+-----------------+-----------+-----------+------------+----------+----------+-------------+-----------------------------------------------+
+|     81.9 |       636890991 |     89818 |    7090.9 |     1828.0 |     1565 |  1300689 |     48493.3 | cudaLaunchKernel                              |
+|      9.9 |        77034142 |         8 | 9629267.8 |  4292068.0 |     4335 | 51603159 |  17025799.3 | cudaStreamSynchronize                         |
+|      5.9 |        46248404 |         5 | 9249680.8 | 10292495.0 |  4444377 | 10756543 |   2693766.7 | cudaDeviceSynchronize                         |
+|      1.4 |        10626266 |       220 |   48301.2 |     2829.5 |     2153 |   607837 |    156265.9 | cudaMemsetAsync                               |
+|      0.7 |         5572865 |       144 |   38700.5 |     1878.5 |     1645 |   201013 |     72344.0 | cuLaunchKernel                                |
+|      0.1 |          662020 |       104 |    6365.6 |     3065.5 |     2068 |    40787 |      6357.4 | cudaMemcpyAsync                               |
+|      0.1 |          498132 |      1044 |     477.1 |      327.5 |      223 |    51205 |      1613.2 | cudaOccupancyMaxActiveBlocksPerMultiprocessor |
+|      0.0 |          141775 |       288 |     492.3 |      431.0 |      353 |     9652 |       564.3 | cudaStreamIsCapturing_v10000                  |
+|      0.0 |           78253 |       144 |     543.4 |      352.5 |      276 |     5607 |       615.1 | cuKernelGetFunction                           |
+|      0.0 |            2967 |         1 |    2967.0 |     2967.0 |     2967 |     2967 |         0.0 | cuProfilerStart                               |
++----------+-----------------+-----------+-----------+------------+----------+----------+-------------+-----------------------------------------------+
+

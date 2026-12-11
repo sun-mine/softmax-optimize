@@ -1,0 +1,2 @@
+Implementation reference: 2914d7b7a9b621577e4b954ebc70b1d57bbe69c5
+Documentation is a subsequent project-local addition. No GitHub upload.

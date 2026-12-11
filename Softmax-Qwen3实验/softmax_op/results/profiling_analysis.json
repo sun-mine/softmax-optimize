@@ -1,0 +1,149 @@
+{
+  "ncu": [
+    {
+      "case": "block_float32_4096_4096",
+      "duration_us": 118.88,
+      "dram_GBps": 821.666756,
+      "dram_peak_pct": 84.89105,
+      "sm_peak_pct": 31.263076,
+      "achieved_occupancy_pct": 92.168182,
+      "registers_per_thread": 22.0,
+      "shared_bytes_per_block": 2048.0,
+      "l1_hit_pct": 10.346778,
+      "l2_hit_pct": 72.108521,
+      "top_stall_reason": "long_scoreboard",
+      "top_stall_ratio": 26.085866,
+      "top_stall_metric": "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio",
+      "source": "results/ncu/block_float32_4096_4096.csv"
+    },
+    {
+      "case": "online_float32_4096_4096",
+      "duration_us": 123.04,
+      "dram_GBps": 787.573472,
+      "dram_peak_pct": 82.128615,
+      "sm_peak_pct": 35.712496,
+      "achieved_occupancy_pct": 92.587367,
+      "registers_per_thread": 22.0,
+      "shared_bytes_per_block": 3072.0,
+      "l1_hit_pct": 1.058004,
+      "l2_hit_pct": 66.40669,
+      "top_stall_reason": "long_scoreboard",
+      "top_stall_ratio": 21.003599,
+      "top_stall_metric": "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio",
+      "source": "results/ncu/online_float32_4096_4096.csv"
+    },
+    {
+      "case": "pytorch_float16_8192_1025",
+      "duration_us": 148.832,
+      "dram_GBps": 112.984734,
+      "dram_peak_pct": 11.503604,
+      "sm_peak_pct": 42.641627,
+      "achieved_occupancy_pct": 63.010652,
+      "registers_per_thread": 39.0,
+      "shared_bytes_per_block": 1152.0,
+      "l1_hit_pct": 66.530526,
+      "l2_hit_pct": 54.57729,
+      "top_stall_reason": "barrier",
+      "top_stall_ratio": 3.331774,
+      "top_stall_metric": "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio",
+      "source": "results/ncu/pytorch_float16_8192_1025.csv"
+    },
+    {
+      "case": "pytorch_float32_4096_4096",
+      "duration_us": 103.84,
+      "dram_GBps": 860.887519,
+      "dram_peak_pct": 90.740245,
+      "sm_peak_pct": 28.291426,
+      "achieved_occupancy_pct": 63.626764,
+      "registers_per_thread": 28.0,
+      "shared_bytes_per_block": 17536.0,
+      "l1_hit_pct": 0.0,
+      "l2_hit_pct": 50.063997,
+      "top_stall_reason": "long_scoreboard",
+      "top_stall_ratio": 7.611575,
+      "top_stall_metric": "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio",
+      "source": "results/ncu/pytorch_float32_4096_4096.csv"
+    },
+    {
+      "case": "vectorized_float16_8192_1025",
+      "duration_us": 43.168,
+      "dram_GBps": 389.1149,
+      "dram_peak_pct": 40.466807,
+      "sm_peak_pct": 65.874294,
+      "achieved_occupancy_pct": 91.21069,
+      "registers_per_thread": 27.0,
+      "shared_bytes_per_block": 2048.0,
+      "l1_hit_pct": 63.451892,
+      "l2_hit_pct": 54.680864,
+      "top_stall_reason": "barrier",
+      "top_stall_ratio": 4.020798,
+      "top_stall_metric": "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio",
+      "source": "results/ncu/vectorized_float16_8192_1025.csv"
+    },
+    {
+      "case": "vectorized_float32_4096_4096",
+      "duration_us": 104.704,
+      "dram_GBps": 896.223716,
+      "dram_peak_pct": 93.106229,
+      "sm_peak_pct": 26.426212,
+      "achieved_occupancy_pct": 91.757075,
+      "registers_per_thread": 31.0,
+      "shared_bytes_per_block": 2048.0,
+      "l1_hit_pct": 7.562066,
+      "l2_hit_pct": 72.896341,
+      "top_stall_reason": "long_scoreboard",
+      "top_stall_ratio": 28.957692,
+      "top_stall_metric": "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio",
+      "source": "results/ncu/vectorized_float32_4096_4096.csv"
+    }
+  ],
+  "nsys": {
+    "workload": "B=1, input=1024, prefill plus 7 cache decode calls per backend; one profiled run after an unlabelled captured eager priming pass, not benchmark latency",
+    "backends": [
+      {
+        "backend": "eager",
+        "nvtx_cpu_ms": 306.190016,
+        "gpu_span_ms": 305.577309,
+        "gpu_busy_ms": 293.15247,
+        "activity_gap_pct": 4.066021472818193,
+        "cuda_kernel_count": 18634,
+        "gpu_ops_count": 18702
+      },
+      {
+        "backend": "adaptive",
+        "nvtx_cpu_ms": 278.20014,
+        "gpu_span_ms": 277.562823,
+        "gpu_busy_ms": 265.721177,
+        "activity_gap_pct": 4.266293976985525,
+        "cuda_kernel_count": 18058,
+        "gpu_ops_count": 18126
+      },
+      {
+        "backend": "fused",
+        "nvtx_cpu_ms": 269.020567,
+        "gpu_span_ms": 268.383873,
+        "gpu_busy_ms": 256.98017,
+        "activity_gap_pct": 4.249026915264764,
+        "cuda_kernel_count": 17482,
+        "gpu_ops_count": 17550
+      },
+      {
+        "backend": "sdpa",
+        "nvtx_cpu_ms": 264.458841,
+        "gpu_span_ms": 263.872799,
+        "gpu_busy_ms": 247.299147,
+        "activity_gap_pct": 6.280924772393837,
+        "cuda_kernel_count": 17154,
+        "gpu_ops_count": 17206
+      }
+    ]
+  },
+  "notes": [
+    "NCU metrics use default replay/cache-control/clock-control. Profiled duration can differ from the unprofiled hot-cache benchmark.",
+    "DRAM bandwidth is measured hardware traffic. It differs from logical 2*M*N*sizeof(dtype)/time effective bandwidth.",
+    "top_stall_ratio retains the raw smsp average-warps-stalled per issue-active metric; it is not a percentage.",
+    "NVTX GPU busy time is the union of traced kernels, memcpy and memset; activity gaps describe this process, not all processes or global hardware idle.",
+    "Roofline and detailed instruction counters are retained in each full .ncu-rep. exp special-function work is not modeled as an invented ordinary FP32 FLOP count.",
+    "Fused normalization includes scale, mask, softmax and cast; SDPA includes normalization within Flash Attention."
+  ]
+}

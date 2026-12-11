@@ -1,0 +1,19 @@
+
+NOTICE: Existing SQLite export found: reports/课程实验过程/evidence/qwen3_v2_profile.sqlite
+        It is assumed file was previously exported from: reports/课程实验过程/evidence/qwen3_v2_profile.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [reports/课程实验过程/evidence/qwen3_v2_profile.sqlite] with [/usr/local/cuda-12.2/nsight-systems-2023.2.3/host-linux-x64/reports/nvtx_gpu_proj_trace.py]... 
+
+ ** NVTX GPU Projection Trace (nvtx_gpu_proj_trace):
+
++----------+----------------------+-------------------------+-----------------+--------------------+---------+---------+---------+-----------+------+----------+---------+----------+------------+
+|   Name   | Projected Start (ns) | Projected Duration (ns) | Orig Start (ns) | Orig Duration (ns) |  Style  |   PID   |   TID   | NumGPUOps | Lvl  | NumChild | RangeId | ParentId | RangeStack |
++----------+----------------------+-------------------------+-----------------+--------------------+---------+---------+---------+-----------+------+----------+---------+----------+------------+
+| None     |              4498878 |               305210332 |            None |               None | None    | 3455317 | 3455317 |     18702 | None |        0 |    None | None     | None       |
+| eager    |            310361182 |               298627086 |       309743946 |          299258896 | PushPop | 3455317 | 3455317 |     18702 |    0 |        0 |       1 | None     | :1         |
+| adaptive |            609696304 |               277024439 |       609009800 |          277733879 | PushPop | 3455317 | 3455317 |     18126 |    0 |        0 |       2 | None     | :2         |
+| fused    |            887466443 |               269538381 |       886753921 |          270267148 | PushPop | 3455317 | 3455317 |     17550 |    0 |        0 |       3 | None     | :3         |
+| sdpa     |           1157679356 |               262627527 |      1157028917 |          263292505 | PushPop | 3455317 | 3455317 |     17206 |    0 |        0 |       4 | None     | :4         |
++----------+----------------------+-------------------------+-----------------+--------------------+---------+---------+---------+-----------+------+----------+---------+----------+------------+
+

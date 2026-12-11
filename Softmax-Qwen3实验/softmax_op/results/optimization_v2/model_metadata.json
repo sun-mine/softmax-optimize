@@ -1,0 +1,95 @@
+{
+  "created_at_utc": "2026-12-05T17:24:43.925706+00:00",
+  "model_path": "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B",
+  "dtype": "bfloat16",
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "backends": [
+    "eager",
+    "adaptive",
+    "fused",
+    "sdpa"
+  ],
+  "backend_metadata": {
+    "eager": {
+      "attention": "transformers eager",
+      "cast_fused": false
+    },
+    "adaptive": {
+      "attention": "fastsoftmax.softmax(variant=adaptive)",
+      "cast_fused": true
+    },
+    "fused": {
+      "attention": "fastsoftmax.fused_softmax(scale+mask+softmax)",
+      "cast_fused": true
+    },
+    "sdpa": {
+      "attention": "torch scaled_dot_product_attention",
+      "cast_fused": true
+    }
+  },
+  "B1_cast_fusion_note": "adaptive replaces eager FP32 softmax plus the materialized BF16->FP32->BF16 casts; fastsoftmax accumulates in FP32 internally and returns BF16",
+  "block_size": 256,
+  "warmup": 2,
+  "repeats": 5,
+  "matrix": "axes",
+  "cases": [
+    {
+      "batch_size": 1,
+      "input_length": 128,
+      "output_length": 32
+    },
+    {
+      "batch_size": 1,
+      "input_length": 512,
+      "output_length": 32
+    },
+    {
+      "batch_size": 1,
+      "input_length": 2048,
+      "output_length": 32
+    },
+    {
+      "batch_size": 1,
+      "input_length": 4096,
+      "output_length": 32
+    }
+  ],
+  "fixed_length_generation": true,
+  "eos_ignored": true,
+  "last_logits_only": true,
+  "kv_cache_rebuilt_each_run": true,
+  "timing": "synchronized wall clock and CUDA events reported separately",
+  "environment": {
+    "python": "3.10.16",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.52.3",
+    "triton": "3.2.0",
+    "cuda_runtime": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_total_memory": 25247481856,
+    "compute_capability": [
+      8,
+      9
+    ]
+  },
+  "command": [
+    "benchmarks/benchmark_qwen3.py",
+    "--dispatch-table",
+    "results/dispatch.json",
+    "--backends",
+    "eager,adaptive,fused,sdpa",
+    "--input-lengths",
+    "128,512,2048,4096",
+    "--batch-sizes",
+    "1",
+    "--output-lengths",
+    "32",
+    "--warmup",
+    "2",
+    "--repeats",
+    "5",
+    "--output-prefix",
+    "results/optimization_v2/model"
+  ]
+}

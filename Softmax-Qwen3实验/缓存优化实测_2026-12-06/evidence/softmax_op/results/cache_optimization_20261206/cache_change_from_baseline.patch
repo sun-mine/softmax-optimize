@@ -1,0 +1,333 @@
+--- before/csrc/compatible.cuh
++++ after/csrc/compatible.cuh
+@@ -83,8 +83,47 @@
+   float s=compatible_reduce<false>(compatible_thread_reduce<false>(in,row,m),shared);
+   for(int c=threadIdx.x;c<in.cols;c+=blockDim.x) out[row*in.cols+c]=from_float<T>(expf(in.get(row,c)-m)/s);
+ }
++// Experimental long-row caches. Keep the reference four-element grouping,
++// reduction tree and strided output mapping; only data reuse changes.
++// The launcher restricts this kernel to 2048/4096 columns.
++template <typename T, bool Fused, bool CacheExp>
++__global__ void compatible_smem_kernel(CompatibleInput<T,Fused> in,T* out) {
++  extern __shared__ float smem[];
++  float* cache = smem;
++  float* reduction = smem + in.cols;
++  const int64_t row = blockIdx.x;
++  float local_max = -CUDART_INF_F;
++  for (int v=threadIdx.x; v*4<in.cols; v+=blockDim.x) {
++#pragma unroll
++    for (int j=0; j<4; ++j) {
++      const int c=v*4+j;
++      const float a=in.get(row,c);
++      cache[c]=a;
++      local_max=max_with_nan(local_max,a);
++    }
++  }
++  const float m=compatible_reduce<true>(local_max,reduction);
++  float local_sum=0.f;
++  // Empty threads keep sum=0, including all-inf rows, and still synchronize.
++  for (int v=threadIdx.x; v*4<in.cols; v+=blockDim.x) {
++#pragma unroll
++    for (int j=0; j<4; ++j) {
++      const int c=v*4+j;
++      const float e=expf(cache[c]-m);
++      local_sum+=e;
++      if constexpr (CacheExp) cache[c]=e;
++    }
++  }
++  // The reduction's final block barrier also publishes all cached exponents.
++  const float s=compatible_reduce<false>(local_sum,reduction);
++  for (int c=threadIdx.x; c<in.cols; c+=blockDim.x) {
++    const float e=CacheExp ? cache[c] : expf(cache[c]-m);
++    out[row*in.cols+c]=from_float<T>(e/s);
++  }
++}
++
+ template <typename T,bool Fused>
+-cudaError_t launch_compatible(CompatibleInput<T,Fused> in,T* out,int64_t rows,cudaStream_t stream) {
++cudaError_t launch_compatible(CompatibleInput<T,Fused> in,T* out,int64_t rows,cudaStream_t stream,int cache_mode=0) {
+   if(in.cols<=1024) {
+     unsigned blocks=(rows+3)/4;
+     if(in.cols<=32) compatible_warp_kernel<T,Fused,1><<<blocks,128,0,stream>>>(in,out,rows);
+@@ -100,7 +139,15 @@
+     e=cudaDeviceGetAttribute(&shared_bytes,cudaDevAttrMaxSharedMemoryPerBlock,device);
+     if(e!=cudaSuccess) return e;
+     in.vector_layout=(in.cols%4==0 && in.cols*int(sizeof(float))+128<shared_bytes);
+-    compatible_block_kernel<T,Fused><<<unsigned(rows),1024,0,stream>>>(in,out);
++    if (cache_mode && in.vector_layout && (in.cols==2048 || in.cols==4096)) {
++      const size_t bytes=(in.cols+32)*sizeof(float);
++      if (cache_mode==1)
++        compatible_smem_kernel<T,Fused,false><<<unsigned(rows),1024,bytes,stream>>>(in,out);
++      else
++        compatible_smem_kernel<T,Fused,true><<<unsigned(rows),1024,bytes,stream>>>(in,out);
++    } else {
++      compatible_block_kernel<T,Fused><<<unsigned(rows),1024,0,stream>>>(in,out);
++    }
+   }
+   return cudaGetLastError();
+ }
+--- before/csrc/kernels.cu
++++ after/csrc/kernels.cu
+@@ -554,7 +554,9 @@
+           2 * block_size * sizeof(float), stream>>>(typed_input, typed_output, rows, cols);
+       return cudaGetLastError();
+     case FASTSOFTMAX_COMPATIBLE:
+-      return launch_compatible<T, false>({typed_input, nullptr, cols, 1, 1, 0, 0, 0, 0, 1.f}, typed_output, rows, stream);
++    case FASTSOFTMAX_COMPATIBLE_SMEM:
++    case FASTSOFTMAX_COMPATIBLE_SMEM_EXP:
++      return launch_compatible<T, false>({typed_input, nullptr, cols, 1, 1, 0, 0, 0, 0, 1.f}, typed_output, rows, stream, variant-FASTSOFTMAX_COMPATIBLE);
+     default:
+       return cudaErrorInvalidValue;
+   }
+@@ -575,9 +577,10 @@
+     int64_t mask_stride_k,
+     float scale,
+     int block_size,
++    int cache_mode,
+     cudaStream_t stream) {
+   if constexpr (std::is_same<ScoreT, MaskT>::value) {
+-    return launch_compatible<ScoreT, true>({static_cast<const ScoreT*>(scores), static_cast<const ScoreT*>(mask), cols, heads, queries, mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k, scale}, static_cast<ScoreT*>(output), rows, stream);
++    return launch_compatible<ScoreT, true>({static_cast<const ScoreT*>(scores), static_cast<const ScoreT*>(mask), cols, heads, queries, mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k, scale}, static_cast<ScoreT*>(output), rows, stream, cache_mode);
+   }
+   fused_softmax_kernel<ScoreT, MaskT><<<static_cast<unsigned int>(rows), block_size,
+       block_size * sizeof(float), stream>>>(
+@@ -612,11 +615,12 @@
+     int64_t mask_stride_k,
+     float scale,
+     int block_size,
++    int cache_mode,
+     cudaStream_t stream) {
+ #define LAUNCH_MASK(MaskT) \
+   return launch_fused_typed<ScoreT, MaskT>( \
+       scores, mask, output, rows, cols, heads, queries, mask_stride_b, \
+-      mask_stride_h, mask_stride_q, mask_stride_k, scale, block_size, stream)
++      mask_stride_h, mask_stride_q, mask_stride_k, scale, block_size, cache_mode, stream)
+   switch (mask_type) {
+     case FASTSOFTMAX_FLOAT32:
+       LAUNCH_MASK(float);
+@@ -673,6 +677,7 @@
+     int64_t mask_stride_k,
+     float scale,
+     int block_size,
++    int cache_mode,
+     cudaStream_t stream) {
+   (void)batches;
+   switch (score_type) {
+@@ -680,17 +685,17 @@
+       return dispatch_mask_type<float>(
+           scores, mask, output, mask_type, rows, cols, heads, queries,
+           mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k,
+-          scale, block_size, stream);
++          scale, block_size, cache_mode, stream);
+     case FASTSOFTMAX_FLOAT16:
+       return dispatch_mask_type<__half>(
+           scores, mask, output, mask_type, rows, cols, heads, queries,
+           mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k,
+-          scale, block_size, stream);
++          scale, block_size, cache_mode, stream);
+     case FASTSOFTMAX_BFLOAT16:
+       return dispatch_mask_type<__nv_bfloat16>(
+           scores, mask, output, mask_type, rows, cols, heads, queries,
+           mask_stride_b, mask_stride_h, mask_stride_q, mask_stride_k,
+-          scale, block_size, stream);
++          scale, block_size, cache_mode, stream);
+     default:
+       return cudaErrorInvalidValue;
+   }
+--- before/csrc/launchers.h
++++ after/csrc/launchers.h
+@@ -16,6 +16,8 @@
+   FASTSOFTMAX_VECTORIZED = 3,
+   FASTSOFTMAX_ONLINE = 4,
+   FASTSOFTMAX_COMPATIBLE = 5,
++  FASTSOFTMAX_COMPATIBLE_SMEM = 6,
++  FASTSOFTMAX_COMPATIBLE_SMEM_EXP = 7,
+ };
+ 
+ cudaError_t launch_softmax_cuda(
+@@ -45,4 +47,5 @@
+     int64_t mask_stride_k,
+     float scale,
+     int block_size,
++    int cache_mode,
+     cudaStream_t stream);
+--- before/csrc/bindings.cpp
++++ after/csrc/bindings.cpp
+@@ -56,10 +56,12 @@
+     int64_t block_size) {
+   check_common(input);
+   TORCH_CHECK(
+-      variant >= FASTSOFTMAX_NAIVE && variant <= FASTSOFTMAX_COMPATIBLE,
++      variant >= FASTSOFTMAX_NAIVE && variant <= FASTSOFTMAX_COMPATIBLE_SMEM_EXP,
+       "invalid softmax variant id: ",
+       variant);
+   check_block_size(static_cast<int>(block_size));
++  TORCH_CHECK(variant <= FASTSOFTMAX_COMPATIBLE || input.scalar_type() == at::ScalarType::BFloat16,
++      "cached compatible variants require BF16 input");
+ 
+   auto output = torch::empty_like(input);
+   const int64_t cols64 = input.size(-1);
+@@ -100,8 +102,12 @@
+     const torch::Tensor& scores,
+     const py::object& mask_object,
+     double scale,
+-    int64_t block_size) {
++    int64_t block_size,
++    int64_t cache_mode) {
+   check_common(scores);
++  TORCH_CHECK(cache_mode >= 0 && cache_mode <= 2, "invalid compatible cache mode");
++  TORCH_CHECK(cache_mode == 0 || scores.scalar_type() == at::ScalarType::BFloat16,
++      "cached compatible variants require BF16 scores");
+   TORCH_CHECK(scores.dim() == 4, "scores must have shape [B, H, Q, K]");
+   check_block_size(static_cast<int>(block_size));
+ 
+@@ -172,6 +178,7 @@
+       mask_strides[3],
+       static_cast<float>(scale),
+       static_cast<int>(block_size),
++      static_cast<int>(cache_mode),
+       stream);
+   TORCH_CHECK(
+       error == cudaSuccess,
+@@ -187,5 +194,7 @@
+   module.def(
+       "fused_softmax",
+       &fused_softmax_cuda,
+-      "Fused scale + additive mask + CUDA softmax");
+-}
++      "Fused scale + additive mask + CUDA softmax",
++      py::arg("scores"), py::arg("mask"), py::arg("scale"),
++      py::arg("block_size"), py::arg("cache_mode") = 0);
++}
+--- before/fastsoftmax/__init__.py
++++ after/fastsoftmax/__init__.py
+@@ -33,7 +33,10 @@
+     "vectorized": 3,
+     "online": 4,
+     "compatible": 5,
++    "compatible_smem": 6,
++    "compatible_smem_exp": 7,
+ }
++_COMPATIBLE_VARIANTS = {"compatible", "compatible_smem", "compatible_smem_exp"}
+ _SUPPORTED_DTYPES = {torch.float32, torch.float16, torch.bfloat16}
+ _MAX_COLS = 16384
+ 
+@@ -95,6 +98,8 @@
+     variant is strict so benchmark mistakes cannot silently become fallbacks.
+     ``compatible`` targets BF16 on PyTorch 2.6.0, using a fixed arithmetic
+     layout; its launch dimensions are independent of ``block_size``.
++    ``compatible_smem`` and ``compatible_smem_exp`` are opt-in BF16 cache
++    experiments at N=2048/4096; other lengths use the compatible kernel.
+     """
+ 
+     if not isinstance(input, torch.Tensor):
+@@ -105,7 +110,7 @@
+             f"{sorted(_VARIANT_IDS)}"
+         )
+     _validate_block_size(block_size)
+-    if variant == "compatible" and input.dtype != torch.bfloat16:
++    if variant in _COMPATIBLE_VARIANTS and input.dtype != torch.bfloat16:
+         raise ValueError("compatible targets BF16 model normalization on PyTorch 2.6.0")
+ 
+     reason = _unsupported_reason(input)
+@@ -161,16 +166,23 @@
+     scores: torch.Tensor,
+     mask: torch.Tensor | None,
+     scale: float,
++    *,
++    variant: str = "compatible",
+ ) -> torch.Tensor:
+     """Fuse scale, broadcast additive mask, and last-axis softmax.
+ 
+     CUDA kernels round ``scores * scale`` to the score dtype and then round
+     the mask addition to that dtype before the FP32 reduction, matching eager
+     low-precision tensor operations. Output always has ``scores.dtype``.
++    The optional BF16 cache variants use the same shape guards as softmax.
+     """
+ 
++    if variant not in _COMPATIBLE_VARIANTS:
++        raise ValueError(f"unknown fused compatible variant {variant!r}")
+     if not isinstance(scores, torch.Tensor):
+         raise TypeError("scores must be a torch.Tensor")
++    if variant != "compatible" and scores.dtype != torch.bfloat16:
++        raise ValueError("cached compatible variants require BF16 scores")
+     reason = _unsupported_reason(scores)
+     if scores.dim() != 4:
+         reason = "scores do not have shape [B, H, Q, K]"
+@@ -179,4 +191,4 @@
+     if reason is not None:
+         return _reference_fused(scores, mask, scale)
+     extension = _require_extension()
+-    return extension.fused_softmax(scores, mask, float(scale), 256)
++    return extension.fused_softmax(scores, mask, float(scale), 256, _VARIANT_IDS[variant] - 5)
+--- before/models/qwen3.py
++++ after/models/qwen3.py
+@@ -17,7 +17,8 @@
+ import torch
+ 
+ DEFAULT_MODEL_PATH = "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B"
+-QWEN3_BACKENDS = ("eager", "adaptive", "fused", "sdpa")
++QWEN3_BACKENDS = ("eager", "adaptive", "fused", "sdpa",
++                  "adaptive_smem", "adaptive_smem_exp", "fused_smem", "fused_smem_exp")
+ 
+ # ``adaptive`` and ``fused`` consume BF16 scores directly, accumulate the
+ # reduction in FP32 inside fastsoftmax, and return BF16.  Thus they also remove
+@@ -28,6 +29,16 @@
+     "fused": {"attention": "fastsoftmax.fused_softmax(scale+mask+softmax)", "cast_fused": True, "normalization_version": "v2-torch2.6-bf16", "fixed_launch_layout": True},
+     "sdpa": {"attention": "torch scaled_dot_product_attention", "cast_fused": True},
+ }
++
++for _name in ("adaptive_smem", "adaptive_smem_exp", "fused_smem", "fused_smem_exp"):
++    _base = "fused" if _name.startswith("fused") else "adaptive"
++    BACKEND_METADATA[_name] = {
++        **BACKEND_METADATA[_base],
++        "attention": f"fastsoftmax {_base} with {_name.split('_', 1)[1]} cache",
++        "normalization_version": "v3-cache-experiment-torch2.6-bf16",
++        "cache_columns": [2048, 4096],
++        "fallback": "v2-compatible for other columns",
++    }
+ 
+ _PATCH_LOCK = threading.RLock()
+ 
+@@ -99,6 +110,12 @@
+ def _make_fast_eager_attention(original: Any, backend: str, block_size: int) -> Any:
+     import fastsoftmax
+     from transformers.models.qwen3.modeling_qwen3 import repeat_kv
++
++    variant = "compatible"
++    if backend.endswith("_smem_exp"):
++        variant = "compatible_smem_exp"
++    elif backend.endswith("_smem"):
++        variant = "compatible_smem"
+ 
+     def fast_eager_attention_forward(
+         module: Any,
+@@ -120,8 +137,8 @@
+         if attention_mask is not None:
+             causal_mask = attention_mask[:, :, :, : key_states.shape[-2]]
+ 
+-        if backend == "fused":
+-            attn_weights = fastsoftmax.fused_softmax(scores, causal_mask, scaling)
++        if backend.startswith("fused"):
++            attn_weights = fastsoftmax.fused_softmax(scores, causal_mask, scaling, variant=variant)
+         else:
+             scores = scores * scaling
+             if causal_mask is not None:
+@@ -130,7 +147,7 @@
+                 scores = scores + causal_mask
+             attn_weights = fastsoftmax.softmax(
+                 scores,
+-                variant="compatible",
++                variant=variant,
+                 block_size=block_size,
+             )
+ 
+@@ -167,7 +184,7 @@
+             selected_impl = "sdpa" if backend == "sdpa" else "eager"
+             for config in configs:
+                 config._attn_implementation = selected_impl
+-            if backend in ("adaptive", "fused"):
++            if backend not in ("eager", "sdpa"):
+                 modeling_qwen3.eager_attention_forward = _make_fast_eager_attention(
+                     old_eager, backend, block_size
+                 )

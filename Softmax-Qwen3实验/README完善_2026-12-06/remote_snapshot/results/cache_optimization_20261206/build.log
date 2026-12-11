@@ -1,0 +1,386 @@
+running build_ext
+/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/utils/cpp_extension.py:448: UserWarning: The detected CUDA version (12.2) has a minor version mismatch with the version that was used to compile PyTorch (12.4). Most likely this shouldn't be a problem.
+  warnings.warn(CUDA_MISMATCH_WARN.format(cuda_str_version, torch.version.cuda))
+/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/utils/cpp_extension.py:458: UserWarning: There are no /home/shipl/data/llm/softmax_op/.toolchain/usr/bin/g++-12 version bounds defined for CUDA version 12.2
+  warnings.warn(f'There are no {compiler_name} version bounds defined for CUDA version {cuda_str_version}')
+building 'fastsoftmax._C' extension
+Emitting ninja build file /home/shipl/data/llm/softmax_op/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Using envvar MAX_JOBS (4) as the number of workers...
+[1/2] /usr/local/cuda/bin/nvcc --generate-dependencies-with-compile --dependency-output /home/shipl/data/llm/softmax_op/build/temp.linux-x86_64-cpython-310/csrc/kernels.o.d -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include/TH -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include/THC -I/usr/local/cuda/include -I/home/shipl/data/llm/softmax_op/.venv/include -I/home/shipl/data/conda/envs/llama_factory/include/python3.10 -c -c /home/shipl/data/llm/softmax_op/csrc/kernels.cu -o /home/shipl/data/llm/softmax_op/build/temp.linux-x86_64-cpython-310/csrc/kernels.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 --expt-relaxed-constexpr -lineinfo -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=_C -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_89,code=sm_89 -ccbin /home/shipl/data/llm/softmax_op/.toolchain/usr/bin/gcc-12
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI13__nv_bfloat16S1_EEvPKT_PKT0_PS2_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI13__nv_bfloat16S1_EEvPKT_PKT0_PS2_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI13__nv_bfloat16Lb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI13__nv_bfloat16Lb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, 128 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb1ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb1ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb1ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb1ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 71 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb1ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI13__nv_bfloat166__halfEEvPKT_PKT0_PS3_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI13__nv_bfloat166__halfEEvPKT_PKT0_PS3_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI13__nv_bfloat16fEEvPKT_PKT0_PS2_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI13__nv_bfloat16fEEvPKT_PKT0_PS2_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI6__half13__nv_bfloat16EEvPKT_PKT0_PS3_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI6__half13__nv_bfloat16EEvPKT_PKT0_PS3_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI6__halfS1_EEvPKT_PKT0_PS2_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI6__halfS1_EEvPKT_PKT0_PS2_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI6__halfLb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI6__halfLb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, 128 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb1ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb1ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb1ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb1ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 71 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb1ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI6__halffEEvPKT_PKT0_PS2_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelI6__halffEEvPKT_PKT0_PS2_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelIf13__nv_bfloat16EEvPKT_PKT0_PS2_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelIf13__nv_bfloat16EEvPKT_PKT0_PS2_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelIf6__halfEEvPKT_PKT0_PS2_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelIf6__halfEEvPKT_PKT0_PS2_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelIffEEvPKT_PKT0_PS1_liiillllf' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20fused_softmax_kernelIffEEvPKT_PKT0_PS1_liiillllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, 436 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelIfLb1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelIfLb1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 128 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb1ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb1ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb1ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS2_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb1ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 71 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb1ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI13__nv_bfloat16Lb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI13__nv_bfloat16Lb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, 128 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb0ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb0ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb0ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI13__nv_bfloat16Lb0ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI13__nv_bfloat16Lb0ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f21online_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f21online_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f25vectorized_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f25vectorized_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li32EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li32EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li16EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li16EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li8EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li8EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li4EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li4EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li2EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li2EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li1EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI13__nv_bfloat16Li1EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20block_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20block_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20naive_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20naive_softmax_kernelI13__nv_bfloat16EEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI6__halfLb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelI6__halfLb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, 128 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb0ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb0ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb0ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelI6__halfLb0ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelI6__halfLb0ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS3_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f21online_softmax_kernelI6__halfEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f21online_softmax_kernelI6__halfEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f25vectorized_softmax_kernelI6__halfEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f25vectorized_softmax_kernelI6__halfEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi32EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi32EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi16EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi16EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi8EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi8EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi4EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi4EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi2EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi2EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi1EEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelI6__halfLi1EEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20block_softmax_kernelI6__halfEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20block_softmax_kernelI6__halfEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20naive_softmax_kernelI6__halfEEvPKT_PS2_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20naive_softmax_kernelI6__halfEEvPKT_PS2_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelIfLb0EEEvNS_15CompatibleInputIT_XT0_EEEPS2_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f23compatible_block_kernelIfLb0EEEvNS_15CompatibleInputIT_XT0_EEEPS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 33 registers, 128 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb0ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb0ELb1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb0ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS2_' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_smem_kernelIfLb0ELb0EEEvNS_15CompatibleInputIT_XT0_EEEPS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi32EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi16EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi8EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi4EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi2EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f22compatible_warp_kernelIfLb0ELi1EEEvNS_15CompatibleInputIT_XT0_EEEPS2_l
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f21online_softmax_kernelIfEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f21online_softmax_kernelIfEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f25vectorized_softmax_kernelIfEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f25vectorized_softmax_kernelIfEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi32EEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi32EEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi16EEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi16EEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi8EEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi8EEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi4EEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi4EEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi2EEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi2EEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi1EEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f19warp_softmax_kernelIfLi1EEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20block_softmax_kernelIfEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20block_softmax_kernelIfEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20naive_softmax_kernelIfEEvPKT_PS1_li' for 'sm_89'
+ptxas info    : Function properties for _ZN43_GLOBAL__N__a63ce8d5_10_kernels_cu_c685909f20naive_softmax_kernelIfEEvPKT_PS1_li
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, 380 bytes cmem[0]
+[2/2] /home/shipl/data/llm/softmax_op/.toolchain/usr/bin/g++-12 -MMD -MF /home/shipl/data/llm/softmax_op/build/temp.linux-x86_64-cpython-310/csrc/bindings.o.d -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/shipl/data/conda/envs/llama_factory/include -fPIC -O2 -isystem /home/shipl/data/conda/envs/llama_factory/include -fPIC -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include/TH -I/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/include/THC -I/usr/local/cuda/include -I/home/shipl/data/llm/softmax_op/.venv/include -I/home/shipl/data/conda/envs/llama_factory/include/python3.10 -c -c /home/shipl/data/llm/softmax_op/csrc/bindings.cpp -o /home/shipl/data/llm/softmax_op/build/temp.linux-x86_64-cpython-310/csrc/bindings.o -O3 -std=c++17 -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=_C -D_GLIBCXX_USE_CXX11_ABI=0
+/home/shipl/data/llm/softmax_op/.toolchain/usr/bin/g++-12 -shared -Wl,-rpath,/home/shipl/data/conda/envs/llama_factory/lib -Wl,-rpath-link,/home/shipl/data/conda/envs/llama_factory/lib -L/home/shipl/data/conda/envs/llama_factory/lib -Wl,-rpath,/home/shipl/data/conda/envs/llama_factory/lib -Wl,-rpath-link,/home/shipl/data/conda/envs/llama_factory/lib -L/home/shipl/data/conda/envs/llama_factory/lib /home/shipl/data/llm/softmax_op/build/temp.linux-x86_64-cpython-310/csrc/bindings.o /home/shipl/data/llm/softmax_op/build/temp.linux-x86_64-cpython-310/csrc/kernels.o -L/home/shipl/data/conda/envs/llama_factory/lib/python3.10/site-packages/torch/lib -L/usr/local/cuda/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-310/fastsoftmax/_C.so
+copying build/lib.linux-x86_64-cpython-310/fastsoftmax/_C.so -> fastsoftmax

@@ -1,0 +1,9 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 206.77it/s]
+{
+  "details_jsonl": "results/optimization_v2/model_details.jsonl",
+  "details_csv": "results/optimization_v2/model_details.csv",
+  "aggregate_csv": "results/optimization_v2/model_aggregate.csv",
+  "metadata_json": "results/optimization_v2/model_metadata.json",
+  "rows": 76,
+  "aggregates": 16
+}

@@ -1,0 +1,6 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 212.10it/s]
+{
+  "passed": true,
+  "output": "results/cache_optimization_20261206/cache_model_validation.json",
+  "failure_count": 0
+}

@@ -1,0 +1,24 @@
+
+NOTICE: Existing SQLite export found: results/qwen3_profile.sqlite
+        It is assumed file was previously exported from: results/qwen3_profile.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [results/qwen3_profile.sqlite] with [/usr/local/cuda-12.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
++----------+-----------------+-----------+-----------+-----------+----------+----------+-------------+-----------------------------------------------+
+| Time (%) | Total Time (ns) | Num Calls | Avg (ns)  | Med (ns)  | Min (ns) | Max (ns) | StdDev (ns) |                     Name                      |
++----------+-----------------+-----------+-----------+-----------+----------+----------+-------------+-----------------------------------------------+
+|     84.4 |       674363207 |     89818 |    7508.1 |    1774.0 |     1466 |  1300699 |     49652.1 | cudaLaunchKernel                              |
+|      8.9 |        70805716 |         8 | 8850714.5 | 3514399.5 |     4147 | 51300366 |  17204791.9 | cudaStreamSynchronize                         |
+|      4.4 |        35011397 |         5 | 7002279.4 | 5476815.0 |  3881724 | 10756049 |   3368064.0 | cudaDeviceSynchronize                         |
+|      1.3 |        10014748 |       220 |   45521.6 |    2839.0 |     1839 |   607584 |    151520.3 | cudaMemsetAsync                               |
+|      0.9 |         7063081 |       144 |   49049.2 |    1832.5 |     1643 |   223581 |     83895.2 | cuLaunchKernel                                |
+|      0.1 |          675862 |       104 |    6498.7 |    3033.0 |     1991 |    40985 |      6583.7 | cudaMemcpyAsync                               |
+|      0.1 |          408391 |      1044 |     391.2 |     335.5 |      219 |     3502 |       246.9 | cudaOccupancyMaxActiveBlocksPerMultiprocessor |
+|      0.0 |          137033 |       288 |     475.8 |     440.5 |      337 |     2746 |       169.3 | cudaStreamIsCapturing_v10000                  |
+|      0.0 |           69091 |       144 |     479.8 |     380.0 |      272 |     5235 |       483.5 | cuKernelGetFunction                           |
+|      0.0 |            7372 |         1 |    7372.0 |    7372.0 |     7372 |     7372 |         0.0 | cuProfilerStart                               |
++----------+-----------------+-----------+-----------+-----------+----------+----------+-------------+-----------------------------------------------+
+

@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:32px;background:white;color:#111;font:20px "Noto Sans CJK SC",sans-serif}h1{font-size:25px;margin:0 0 10px}p{font-size:16px;color:#444}pre{font:22px/1.5 "DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0}</style><h1>Nsight Systems  v2 CUDA API Summary  选列显示</h1><p>Nsight CLI 导出文本的浏览器截屏 · 非 Nsight 图形界面 · 原文节选</p><pre>$ nsys stats --report cuda_api_sum --format csv &lt;report&gt;
+
+Time %   Total time ns    Calls    Median ns   API
+  81.9       636890991    89818       1828.0   cudaLaunchKernel
+   9.9        77034142        8    4292068.0   cudaStreamSynchronize
+   5.9        46248404        5   10292495.0   cudaDeviceSynchronize
+   1.4        10626266      220       2829.5   cudaMemsetAsync
+   0.7         5572865      144       1878.5   cuLaunchKernel
+   0.1          662020      104       3065.5   cudaMemcpyAsync</pre>

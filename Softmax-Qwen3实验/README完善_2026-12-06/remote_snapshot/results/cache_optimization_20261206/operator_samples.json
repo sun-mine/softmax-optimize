@@ -1,0 +1,6602 @@
+[
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 5.2127499133348465,
+    "api_us": 12.742339943846067,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 2.347950078547001,
+    "api_us": 5.306691552201907,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 2.421250008046627,
+    "api_us": 5.247723311185837,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 2.4781500920653343,
+    "api_us": 5.173372725645701,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 5.2106499671936035,
+    "api_us": 12.78466855486234,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 2.4824000895023346,
+    "api_us": 5.298495913545291,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 2.430349960923195,
+    "api_us": 5.363936846454938,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 2.3463500663638115,
+    "api_us": 5.3014761457840605,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 5.210400000214577,
+    "api_us": 12.703069175283114,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 2.346850000321865,
+    "api_us": 5.324479813377063,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 2.42490004748106,
+    "api_us": 5.204463377594948,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 2.4800000712275505,
+    "api_us": 5.683427055676778,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 5.210449919104576,
+    "api_us": 12.84123087922732,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 2.349199913442135,
+    "api_us": 5.38029707968235,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 2.430650033056736,
+    "api_us": 5.270959809422493,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 2.481750026345253,
+    "api_us": 5.2550652374823885,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 2.422649972140789,
+    "api_us": 5.324697121977806,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 2.481199987232685,
+    "api_us": 5.3299590945243835,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 5.213199928402901,
+    "api_us": 12.665040170152983,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 2.3493999615311623,
+    "api_us": 5.222453425327937,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 3.779499977827072,
+    "api_us": 6.507663056254387,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 2.8147999197244644,
+    "api_us": 6.550364196300507,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 2.752549946308136,
+    "api_us": 6.59750464061896,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 7.90959969162941,
+    "api_us": 21.9135545194149,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 2.812100015580654,
+    "api_us": 7.035878176490466,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 2.7507999911904335,
+    "api_us": 6.610434502363205,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 3.7764500826597214,
+    "api_us": 6.642797961831093,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 7.912100106477737,
+    "api_us": 21.504672865072887,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 2.7521999552845955,
+    "api_us": 6.570263455311458,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 7.914350181818008,
+    "api_us": 21.424439425269764,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 3.7765998393297195,
+    "api_us": 6.541470065712929,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 2.8169000521302223,
+    "api_us": 6.598187610507011,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 3.779499977827072,
+    "api_us": 6.608897820115089,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 2.7502499520778656,
+    "api_us": 6.501500805219014,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 7.911200076341629,
+    "api_us": 21.303103615840275,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 2.8132999315857887,
+    "api_us": 6.584823131561279,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 2.752099931240082,
+    "api_us": 6.484659388661385,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 7.901749759912491,
+    "api_us": 21.849293261766434,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 2.8139999136328697,
+    "api_us": 6.641106059153874,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 3.7811998277902603,
+    "api_us": 6.467336788773537,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 6.999599933624268,
+    "api_us": 7.850769907236099,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 13.048450648784637,
+    "api_us": 15.46756053964297,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 7.560750097036362,
+    "api_us": 8.47905563811461,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 7.379499822854996,
+    "api_us": 8.378162359197935,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 7.006800174713135,
+    "api_us": 7.917840654651324,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 7.570900022983551,
+    "api_us": 8.450603733460108,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 13.031600415706635,
+    "api_us": 15.411991626024246,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 7.3844000697135925,
+    "api_us": 8.317300428946814,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 6.999450176954269,
+    "api_us": 7.875667264064153,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 7.562699913978577,
+    "api_us": 8.438139533003172,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 13.037750124931335,
+    "api_us": 15.369771669308344,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 7.379449903964996,
+    "api_us": 8.26902687549591,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 7.377699762582779,
+    "api_us": 8.232456942399343,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 13.03270012140274,
+    "api_us": 15.268956000606218,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 7.002200186252594,
+    "api_us": 7.877529909213384,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 7.5593002140522,
+    "api_us": 8.504139259457588,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 6.997799873352051,
+    "api_us": 7.8440022965272265,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 7.3795996606349945,
+    "api_us": 8.25996200243632,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 7.564249634742737,
+    "api_us": 8.554725597302118,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 13.035349547863007,
+    "api_us": 15.745979423324266,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 12.772800028324127,
+    "api_us": 13.874533275763193,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 8.518149703741074,
+    "api_us": 9.471923112869263,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 8.892250061035156,
+    "api_us": 9.851778546969095,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 18.31289976835251,
+    "api_us": 22.244142989317577,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 8.89120027422905,
+    "api_us": 9.900905812780062,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 12.7749502658844,
+    "api_us": 13.804637516538302,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 8.515899628400803,
+    "api_us": 9.547034278512001,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 18.33149939775467,
+    "api_us": 22.48627133667469,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 8.890549838542938,
+    "api_us": 9.848534440000853,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 8.517350256443024,
+    "api_us": 9.461368123690287,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 18.321050703525543,
+    "api_us": 22.326378772656124,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 12.775899469852448,
+    "api_us": 13.821075359980265,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 8.518949896097183,
+    "api_us": 9.47296308974425,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 8.88879969716072,
+    "api_us": 9.843241423368454,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 18.315449357032776,
+    "api_us": 22.392533719539642,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 12.776100635528564,
+    "api_us": 13.793865218758583,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 8.51840004324913,
+    "api_us": 9.536137804389,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 18.32125037908554,
+    "api_us": 22.26907139023145,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 12.774400413036346,
+    "api_us": 13.7563639630874,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 8.89974981546402,
+    "api_us": 9.846702838937441,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 106.36559724807739,
+    "api_us": 110.67637242376804,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 53.95100116729736,
+    "api_us": 54.02433065076669,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 52.77780294418335,
+    "api_us": 52.840340261658035,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 49.58660006523132,
+    "api_us": 49.70467028518518,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 52.759599685668945,
+    "api_us": 52.94047296047211,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 106.29860162734985,
+    "api_us": 110.93897434572379,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 53.93400192260742,
+    "api_us": 54.016864548126854,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 49.58820044994354,
+    "api_us": 49.64730081458887,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 106.3755989074707,
+    "api_us": 110.89332401752472,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 53.9463996887207,
+    "api_us": 54.00137354930242,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 49.592798948287964,
+    "api_us": 49.69076253473759,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 52.7675986289978,
+    "api_us": 52.91250223914782,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 52.769798040390015,
+    "api_us": 52.88623894254366,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 106.25619888305664,
+    "api_us": 111.75287266572316,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 49.56220090389252,
+    "api_us": 49.65369589626789,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 53.93519997596741,
+    "api_us": 54.25660250087579,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 106.34880065917969,
+    "api_us": 110.90522942443688,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 49.569401144981384,
+    "api_us": 49.73372754951318,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 52.74900197982788,
+    "api_us": 53.57212697466215,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 53.94200086593628,
+    "api_us": 54.07993060847124,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 58.83439779281616,
+    "api_us": 59.186636159817375,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 138.1160020828247,
+    "api_us": 141.280268629392,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 94.26900148391724,
+    "api_us": 93.28740028043588,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 61.991602182388306,
+    "api_us": 62.33104504644871,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 92.96799898147583,
+    "api_us": 93.25370192527771,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 58.856600522994995,
+    "api_us": 59.10070613026619,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 138.20459842681885,
+    "api_us": 142.30477002759775,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 61.961597204208374,
+    "api_us": 62.2273733218511,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 61.971402168273926,
+    "api_us": 62.322538966933884,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 58.84559750556946,
+    "api_us": 59.070298448204994,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 93.01499724388123,
+    "api_us": 93.28836264709632,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 138.21280002593994,
+    "api_us": 140.04873422284922,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 58.882200717926025,
+    "api_us": 59.14440068105856,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 62.01859712600708,
+    "api_us": 62.59709286193053,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 93.02780032157898,
+    "api_us": 93.42113820215066,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 138.2248044013977,
+    "api_us": 142.09294070800146,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 138.28699588775635,
+    "api_us": 140.24106785655022,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 58.8949978351593,
+    "api_us": 59.174218525489174,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 93.01120042800903,
+    "api_us": 93.27298030257225,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 62.015002965927124,
+    "api_us": 62.34683096408844,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 977.9904365539551,
+    "api_us": 963.6880674709877,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 881.7919731140137,
+    "api_us": 877.1296901007494,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 928.604793548584,
+    "api_us": 921.8295415242513,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 2987.0399475097656,
+    "api_us": 2915.5524292339883,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 931.2095642089844,
+    "api_us": 935.7654334356388,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 876.3327598571777,
+    "api_us": 872.5176875789961,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 959.449577331543,
+    "api_us": 956.7675646394491,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 2980.6495666503906,
+    "api_us": 2916.708697254459,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 930.9663772583008,
+    "api_us": 935.5092576394478,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 876.8671989440918,
+    "api_us": 872.3309729248285,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 2981.1328887939453,
+    "api_us": 2916.8252988408008,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 972.59521484375,
+    "api_us": 994.0034709870815,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 921.782398223877,
+    "api_us": 917.6225711901983,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 959.6096038818359,
+    "api_us": 957.0461542656025,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 875.8624076843262,
+    "api_us": 872.3681482175986,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 2979.360008239746,
+    "api_us": 2914.6737419068813,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 3075.8495330810547,
+    "api_us": 2918.36344016095,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 930.457592010498,
+    "api_us": 935.7339547326168,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 876.0160446166992,
+    "api_us": 872.319657355547,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 960.4384422302246,
+    "api_us": 957.1137372404337,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 4109.779357910156,
+    "api_us": 4078.6282625049353,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 1085.4623794555664,
+    "api_us": 1153.8644321262836,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 1034.0288162231445,
+    "api_us": 1029.7974882026513,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 1565.9551620483398,
+    "api_us": 1564.1262599577506,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 1566.6943550109863,
+    "api_us": 1564.3971040844917,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 1033.3663940429688,
+    "api_us": 1029.874539623658,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 1080.3135871887207,
+    "api_us": 1077.1730293830235,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 4142.6849365234375,
+    "api_us": 4079.1364231457314,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 4268.329620361328,
+    "api_us": 4080.730164423585,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 1087.5136375427246,
+    "api_us": 1119.5534995446603,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 1032.7808380126953,
+    "api_us": 1031.1358297864597,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 1565.8944129943848,
+    "api_us": 1564.5420644432306,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 1567.3727989196777,
+    "api_us": 1564.097808053096,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 4142.764663696289,
+    "api_us": 4077.6648558676243,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 1086.0032081604004,
+    "api_us": 1119.7764426469803,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 1033.9967727661133,
+    "api_us": 1030.1276265333097,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 1566.380786895752,
+    "api_us": 1564.7963310281436,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 1079.8784255981445,
+    "api_us": 1077.5375956048567,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 4143.100738525391,
+    "api_us": 4078.424908220768,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 65536,
+    "N": 2048,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 1038.0352020263672,
+    "api_us": 1089.1141680379708,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 2.9139500111341476,
+    "api_us": 4.844336460034053,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 2.7711499482393265,
+    "api_us": 4.818538824717204,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 2.9022499918937683,
+    "api_us": 4.877833028634389,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 5.848800018429756,
+    "api_us": 14.857637385527292,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 2.9678499326109886,
+    "api_us": 5.166822423537572,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 5.843200162053108,
+    "api_us": 14.484192555149397,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 2.8365500271320343,
+    "api_us": 5.075164760152499,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 2.9666999354958534,
+    "api_us": 5.096429958939552,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 2.831299975514412,
+    "api_us": 4.855838293830554,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 2.9644500464200974,
+    "api_us": 5.102700864275296,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 2.9686499387025833,
+    "api_us": 5.153333768248558,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 5.874750018119812,
+    "api_us": 13.946027805407843,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 2.964399941265583,
+    "api_us": 5.086464807391167,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 2.834700047969818,
+    "api_us": 5.041373272736867,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 2.9709000140428543,
+    "api_us": 5.130531887213389,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 5.854450166225433,
+    "api_us": 14.649967973430952,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 2.8279000893235207,
+    "api_us": 5.154404789209366,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 2.9644500464200974,
+    "api_us": 5.053728818893433,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 5.855749920010567,
+    "api_us": 14.657992869615555,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 2.9712000861763954,
+    "api_us": 5.0900038331747055,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 3.594449907541275,
+    "api_us": 33.4260364373525,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 8.845999836921692,
+    "api_us": 121.71223449210326,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 3.37660014629364,
+    "api_us": 16.937032341957092,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 4.8383500427007675,
+    "api_us": 7.155444473028183,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 3.488900139927864,
+    "api_us": 6.7001984765132265,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 8.71874988079071,
+    "api_us": 24.90033706029256,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 4.829800128936768,
+    "api_us": 6.57586691280206,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 3.3261001110076904,
+    "api_us": 7.038967063029607,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 3.3291999250650406,
+    "api_us": 6.719088802735011,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 4.831499978899956,
+    "api_us": 6.603201230367024,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 8.712249994277954,
+    "api_us": 24.874166895945866,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 3.4901998937129974,
+    "api_us": 6.692390888929367,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 3.3279500901699066,
+    "api_us": 6.61437710126241,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 4.835449904203415,
+    "api_us": 7.130422939856847,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 8.712650090456009,
+    "api_us": 25.046244263648987,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 3.494049981236458,
+    "api_us": 6.622665872176488,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 3.324799984693527,
+    "api_us": 6.555439904332161,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 8.70945006608963,
+    "api_us": 25.828834623098373,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 4.83194999396801,
+    "api_us": 6.608789165814717,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 3.5032998770475388,
+    "api_us": 6.64439673225085,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 9.809199720621109,
+    "api_us": 9.921022380391756,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 10.361599922180176,
+    "api_us": 10.443432256579399,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 10.33879965543747,
+    "api_us": 10.671870162089666,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 19.97860074043274,
+    "api_us": 22.847500319282215,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 10.35500019788742,
+    "api_us": 10.40563608209292,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 10.347799956798553,
+    "api_us": 10.506032655636469,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 9.809199720621109,
+    "api_us": 9.88394021987915,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 19.965000450611115,
+    "api_us": 22.474039966861408,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 10.359399765729904,
+    "api_us": 10.49465499818325,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 10.34960001707077,
+    "api_us": 10.526025046904882,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 19.97459977865219,
+    "api_us": 22.60366454720497,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 9.809000045061111,
+    "api_us": 10.002668326099714,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 10.361599922180176,
+    "api_us": 10.393761719266573,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 9.815400093793869,
+    "api_us": 9.902535627285639,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 10.356000065803528,
+    "api_us": 10.500894859433174,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 19.976000487804413,
+    "api_us": 22.7184034883976,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 9.798800200223923,
+    "api_us": 9.889310846726099,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 10.34180000424385,
+    "api_us": 10.502695416410765,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 19.988399744033813,
+    "api_us": 22.52720296382904,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 10.373400151729584,
+    "api_us": 10.461453348398209,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 18.13959926366806,
+    "api_us": 18.100440502166748,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 27.724599838256836,
+    "api_us": 32.3365597675244,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 11.872400343418121,
+    "api_us": 11.971360072493553,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 12.561599910259247,
+    "api_us": 12.634306525190672,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 27.696800231933594,
+    "api_us": 32.54480349520842,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 17.978399991989136,
+    "api_us": 18.158865471680958,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 12.56439983844757,
+    "api_us": 12.636836618185043,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 11.897599697113037,
+    "api_us": 11.964794248342514,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 27.697399258613586,
+    "api_us": 32.539681221048035,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 11.885800212621689,
+    "api_us": 12.017631282409033,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 12.562400102615356,
+    "api_us": 12.64866441488266,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 17.991000413894653,
+    "api_us": 18.09086340169112,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 12.578800320625305,
+    "api_us": 12.738537043333054,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 27.706199884414673,
+    "api_us": 32.32740176220735,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 17.994199693202972,
+    "api_us": 18.10360699892044,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 11.87639981508255,
+    "api_us": 12.01024278998375,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 12.543599307537079,
+    "api_us": 12.633794297774633,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 17.96959936618805,
+    "api_us": 18.110933403174084,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 27.722999453544617,
+    "api_us": 32.240431755781174,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 11.900000274181366,
+    "api_us": 11.972570791840553,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 70.48760056495667,
+    "api_us": 69.98333459099133,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 327.7683973312378,
+    "api_us": 330.48526383936405,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 65.90880155563354,
+    "api_us": 65.39267487823963,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 70.12400031089783,
+    "api_us": 69.59185314675172,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 70.31800150871277,
+    "api_us": 69.90199908614159,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 327.61340141296387,
+    "api_us": 330.475764349103,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 71.56280279159546,
+    "api_us": 69.55270655453205,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 65.8594012260437,
+    "api_us": 65.75469548503558,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 327.8033971786499,
+    "api_us": 331.7194680372874,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 65.84740281105042,
+    "api_us": 65.37626807888348,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 70.30959725379944,
+    "api_us": 69.98719957967599,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 70.13940215110779,
+    "api_us": 69.70094206432502,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 327.701210975647,
+    "api_us": 331.2502211580674,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 70.13760209083557,
+    "api_us": 69.59997117519379,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 70.3037977218628,
+    "api_us": 69.91719516615073,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 65.90039730072021,
+    "api_us": 65.44413045048714,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 65.91299772262573,
+    "api_us": 65.40616353352864,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 327.66079902648926,
+    "api_us": 331.28013213475543,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 70.30699849128723,
+    "api_us": 70.12840360403061,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 70.14960050582886,
+    "api_us": 69.62159338096778,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 85.63640117645264,
+    "api_us": 86.90872540076573,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 80.35420179367065,
+    "api_us": 81.8761686484019,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 417.7187919616699,
+    "api_us": 420.60529813170433,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 128.29519510269165,
+    "api_us": 129.98313953479132,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 84.61260199546814,
+    "api_us": 86.1623790115118,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 126.88419818878174,
+    "api_us": 128.38759769996008,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 417.01178550720215,
+    "api_us": 420.4144546141227,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 79.87179756164551,
+    "api_us": 81.33489949007829,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 127.93159484863281,
+    "api_us": 129.39820686976114,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 80.13319969177246,
+    "api_us": 81.34407301743825,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 417.7135944366455,
+    "api_us": 420.59173186620075,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 84.55380201339722,
+    "api_us": 85.82777033249538,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 417.1356201171875,
+    "api_us": 420.6775377194087,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 79.48700189590454,
+    "api_us": 80.70647406081359,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 127.45100259780884,
+    "api_us": 129.42889394859472,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 85.42960286140442,
+    "api_us": 87.12769486010075,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 127.74399518966675,
+    "api_us": 129.21572973330817,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 79.9892008304596,
+    "api_us": 81.62286443014939,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 417.9093837738037,
+    "api_us": 420.60820075372857,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 4096,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 85.14599800109863,
+    "api_us": 86.59659263988335,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 11946.742248535156,
+    "api_us": 11665.400071069598,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 2515.0976181030273,
+    "api_us": 2512.9726311812797,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 2645.1839447021484,
+    "api_us": 2535.4349985718727,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 2564.3552780151367,
+    "api_us": 2471.5394247323275,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 2566.089630126953,
+    "api_us": 2479.543164372444,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 2521.0304260253906,
+    "api_us": 2416.3134240855775,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 12209.622192382812,
+    "api_us": 11668.259324505925,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 2628.4255981445312,
+    "api_us": 2632.6650287956,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 12209.651184082031,
+    "api_us": 11667.013401165605,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 2518.1472778320312,
+    "api_us": 2523.5760025680065,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 2649.1647720336914,
+    "api_us": 2541.5062283476195,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 2541.5807723999023,
+    "api_us": 2439.780393615365,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 2627.619171142578,
+    "api_us": 2529.270341619849,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 12210.944366455078,
+    "api_us": 11669.714966168007,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 2559.4560623168945,
+    "api_us": 2557.392045855522,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 2526.367950439453,
+    "api_us": 2410.576601202289,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 2558.198356628418,
+    "api_us": 2464.6729696542025,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 2632.691192626953,
+    "api_us": 2535.3375977526107,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 2524.118423461914,
+    "api_us": 2418.147400021553,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 12208.441925048828,
+    "api_us": 11681.332640970746,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 2860.630416870117,
+    "api_us": 2898.198071246346,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 2744.1408157348633,
+    "api_us": 2704.586833715439,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 17010.662841796875,
+    "api_us": 16332.351431871453,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 4022.777557373047,
+    "api_us": 4147.316965584953,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 2768.182373046875,
+    "api_us": 2780.9940123309693,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 2877.4335861206055,
+    "api_us": 2938.9606633534036,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 4232.918548583984,
+    "api_us": 4338.700557127595,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 17009.45281982422,
+    "api_us": 16342.703454817334,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 4027.7854919433594,
+    "api_us": 4150.923170770208,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 2781.9263458251953,
+    "api_us": 2791.370808457335,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 17008.86993408203,
+    "api_us": 16325.534274801612,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 2815.4176712036133,
+    "api_us": 2874.1196574022374,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 17006.9091796875,
+    "api_us": 16328.749960909287,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 4020.3807830810547,
+    "api_us": 4138.156057645877,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 2778.5919189453125,
+    "api_us": 2792.4961720903716,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 2924.2528915405273,
+    "api_us": 2951.249356071154,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 2937.766456604004,
+    "api_us": 2973.708106825749,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 4316.924667358398,
+    "api_us": 4329.67107432584,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 17007.058715820312,
+    "api_us": 16327.97953983148,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 131072,
+    "N": 4096,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 2740.777587890625,
+    "api_us": 2805.490279570222,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 5.5975500494241714,
+    "api_us": 14.606723561882973,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 3.009049966931343,
+    "api_us": 5.541664237777392,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 2.9971500858664513,
+    "api_us": 5.344410116473834,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 2.9964499175548553,
+    "api_us": 5.457767595847447,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 5.595799908041954,
+    "api_us": 13.604604949553808,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 2.951350063085556,
+    "api_us": 5.569898833831151,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 2.9467500746250153,
+    "api_us": 5.733935783306758,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 2.994300052523613,
+    "api_us": 6.519801293810208,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 2.9394999146461487,
+    "api_us": 6.10590601960818,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 2.9444999992847443,
+    "api_us": 5.789039035638173,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 2.942750044167042,
+    "api_us": 5.309206123153369,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 5.498350039124489,
+    "api_us": 13.409135863184929,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 2.944199927151203,
+    "api_us": 5.3472040841976805,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 2.94599998742342,
+    "api_us": 5.346070975065231,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 2.94209998100996,
+    "api_us": 5.3901225328445435,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 5.49979992210865,
+    "api_us": 13.386504724621773,
+    "order": [
+      "compatible",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 2.9416000470519066,
+    "api_us": 5.337021624048551,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 3.2347500324249268,
+    "api_us": 5.328034361203511,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 3.222149983048439,
+    "api_us": 5.2865905066331225,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 6.018000096082687,
+    "api_us": 13.375220199426016,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 5.661299824714661,
+    "api_us": 6.734967852632205,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 5.6648001074790955,
+    "api_us": 6.646802648901939,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 5.662250146269798,
+    "api_us": 7.619367291529973,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 8.736900240182877,
+    "api_us": 23.86532723903656,
+    "order": [
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 8.731050044298172,
+    "api_us": 22.730696946382523,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 5.665900185704231,
+    "api_us": 7.5227270523707075,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 5.66600002348423,
+    "api_us": 6.7912352581818896,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 5.665000155568123,
+    "api_us": 6.726663559675217,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 5.66054992377758,
+    "api_us": 6.814301013946533,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 5.666650086641312,
+    "api_us": 6.762628133098285,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 5.665950104594231,
+    "api_us": 6.675828869144122,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 8.7288998067379,
+    "api_us": 22.666311512390774,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 5.665550008416176,
+    "api_us": 6.701797246932983,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 5.664899945259094,
+    "api_us": 7.50306062400341,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 8.725699782371521,
+    "api_us": 25.015898669759434,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 5.667399987578392,
+    "api_us": 6.725732237100601,
+    "order": [
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 8.729899674654007,
+    "api_us": 22.849735493461292,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 5.664499849081039,
+    "api_us": 6.893898049990336,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 5.665950104594231,
+    "api_us": 6.791933750112851,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 2049,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 5.6597501039505005,
+    "api_us": 6.780633702874184,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 3.9258498698472977,
+    "api_us": 5.372629190484683,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 3.9253998547792435,
+    "api_us": 5.468974510828654,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 6.794849783182144,
+    "api_us": 15.43322578072548,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 3.9303500205278397,
+    "api_us": 5.399901419878006,
+    "order": [
+      "compatible_smem_exp",
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 3.92800010740757,
+    "api_us": 5.359264711538951,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 3.9310500025749207,
+    "api_us": 5.422066897153854,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 6.802300363779068,
+    "api_us": 15.508042027552923,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 3.9296500384807587,
+    "api_us": 5.328468978404999,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 6.792400032281876,
+    "api_us": 15.624208996693293,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 3.9289001375436783,
+    "api_us": 5.368593459328015,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 3.9278000593185425,
+    "api_us": 5.342594037453334,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 3.9282500743865967,
+    "api_us": 5.325131739179294,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 3.9260998368263245,
+    "api_us": 5.331030115485191,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 6.794950366020203,
+    "api_us": 15.401467680931091,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 3.927600011229515,
+    "api_us": 5.450270449121793,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 3.9272498339414597,
+    "api_us": 5.305372178554535,
+    "order": [
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 6.796550005674362,
+    "api_us": 16.206207995613415,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 3.9301499724388123,
+    "api_us": 5.371527125438054,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 3.93265001475811,
+    "api_us": 5.349175383647283,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 3.92800010740757,
+    "api_us": 5.445629358291626,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 7.8684002161026,
+    "api_us": 8.749263361096382,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 9.675449877977371,
+    "api_us": 25.433736542860668,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 7.865399867296219,
+    "api_us": 8.757924661040306,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 7.867699861526489,
+    "api_us": 8.82977619767189,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 7.867249846458435,
+    "api_us": 8.761929348111153,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 9.672299772500992,
+    "api_us": 25.369102756182354,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 7.864449918270111,
+    "api_us": 8.75576709707578,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 7.865150272846222,
+    "api_us": 8.778134360909462,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 9.673850238323212,
+    "api_us": 24.94112898906072,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 7.865750044584274,
+    "api_us": 8.794323851664862,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 7.867799699306488,
+    "api_us": 8.749434103568396,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 7.862649857997894,
+    "api_us": 8.756093059976896,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 9.6731498837471,
+    "api_us": 25.239338477452595,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 7.863199710845947,
+    "api_us": 8.759523431460062,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 7.8662000596523285,
+    "api_us": 8.757443477710089,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 7.864399999380112,
+    "api_us": 8.793858190377554,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible_smem",
+      "compatible"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 7.868099957704544,
+    "api_us": 8.816613505283991,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 9.669400006532669,
+    "api_us": 25.10116125146548,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 7.866399735212326,
+    "api_us": 8.730528255303701,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 32,
+    "N": 4097,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 7.867450267076492,
+    "api_us": 8.787773549556732,
+    "order": [
+      "compatible_smem",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 2.727299928665161,
+    "api_us": 6.926696126659711,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 5.942250043153763,
+    "api_us": 16.979345430930454,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 2.7276000007987022,
+    "api_us": 6.883203362425168,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 2.7254000306129456,
+    "api_us": 6.787292659282684,
+    "order": [
+      "compatible_smem_exp",
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 5.933700129389763,
+    "api_us": 16.84177356461684,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 2.726450003683567,
+    "api_us": 6.879493594169617,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 2.725899964570999,
+    "api_us": 6.914169838031133,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 2.7475999668240547,
+    "api_us": 6.854704891641934,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 5.91064989566803,
+    "api_us": 16.482826322317123,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 2.718750014901161,
+    "api_us": 6.939501812060674,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 2.7163000777363777,
+    "api_us": 7.51926563680172,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 2.72039994597435,
+    "api_us": 7.074698805809021,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 2.7186499908566475,
+    "api_us": 6.890995427966118,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 2.718600071966648,
+    "api_us": 6.902900834878285,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 5.908650159835815,
+    "api_us": 16.55907059709231,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 2.722249925136566,
+    "api_us": 6.912400325139363,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 5.913149937987328,
+    "api_us": 16.561973219116528,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 2.7248000726103783,
+    "api_us": 7.164912919203441,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 2.730249986052513,
+    "api_us": 6.686430424451828,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": false,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 2.718299999833107,
+    "api_us": 6.824141989151637,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem_exp",
+      "compatible",
+      "compatible_smem"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 0,
+    "graph_gpu_us": 9.176749736070633,
+    "api_us": 26.47860286136468,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 0,
+    "graph_gpu_us": 6.939350068569183,
+    "api_us": 9.482741976777712,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 0,
+    "graph_gpu_us": 6.940949708223343,
+    "api_us": 9.471892068783442,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 0,
+    "graph_gpu_us": 6.93264976143837,
+    "api_us": 9.403470903635025,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 1,
+    "graph_gpu_us": 9.178649634122849,
+    "api_us": 26.412121951580048,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 1,
+    "graph_gpu_us": 6.936600059270859,
+    "api_us": 9.509564066926638,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 1,
+    "graph_gpu_us": 6.939650326967239,
+    "api_us": 9.352698301275572,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 1,
+    "graph_gpu_us": 6.941699981689453,
+    "api_us": 9.501430516441664,
+    "order": [
+      "torch_fp32_reference",
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 2,
+    "graph_gpu_us": 6.939250230789185,
+    "api_us": 9.456897775332132,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 2,
+    "graph_gpu_us": 6.940200179815292,
+    "api_us": 9.395290787021318,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 2,
+    "graph_gpu_us": 9.177400171756744,
+    "api_us": 26.29309892654419,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 2,
+    "graph_gpu_us": 6.949950009584427,
+    "api_us": 10.050724570949873,
+    "order": [
+      "compatible_smem",
+      "compatible",
+      "torch_fp32_reference",
+      "compatible_smem_exp"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 3,
+    "graph_gpu_us": 9.176299721002579,
+    "api_us": 26.4718197286129,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 3,
+    "graph_gpu_us": 6.93650022149086,
+    "api_us": 9.38324568172296,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 3,
+    "graph_gpu_us": 6.93570002913475,
+    "api_us": 9.62225409845511,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 3,
+    "graph_gpu_us": 6.942000240087509,
+    "api_us": 9.485209981600443,
+    "order": [
+      "torch_fp32_reference",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "compatible"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible",
+    "trial": 4,
+    "graph_gpu_us": 6.937599927186966,
+    "api_us": 9.410673131545385,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem",
+    "trial": 4,
+    "graph_gpu_us": 6.938999891281128,
+    "api_us": 9.559203560153643,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "compatible_smem_exp",
+    "trial": 4,
+    "graph_gpu_us": 6.940449774265289,
+    "api_us": 9.611637021104494,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  },
+  {
+    "M": 512,
+    "N": 512,
+    "fused": true,
+    "variant": "torch_fp32_reference",
+    "trial": 4,
+    "graph_gpu_us": 9.181100130081177,
+    "api_us": 26.132352650165558,
+    "order": [
+      "compatible",
+      "compatible_smem",
+      "compatible_smem_exp",
+      "torch_fp32_reference"
+    ]
+  }
+]

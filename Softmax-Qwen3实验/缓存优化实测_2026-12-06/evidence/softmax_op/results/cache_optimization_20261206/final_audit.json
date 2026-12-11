@@ -1,0 +1,24 @@
+{
+  "core_hashes_match_manifest": true,
+  "python_ast_files": [
+    "fastsoftmax/__init__.py",
+    "models/qwen3.py",
+    "tests/test_cache_optimization.py",
+    "tests/validate_cache_model.py",
+    "benchmarks/benchmark_cache.py",
+    "benchmarks/profile_cache.py",
+    "scripts/build_cache_report.py"
+  ],
+  "git_diff_check_passed": true,
+  "external_audit_since_baseline_mtime": 1796539910.726892,
+  "external_audit_scope": [
+    "/tmp and /var/tmp profiler/pip/CUDA-name entries",
+    "user pip/NVIDIA cache and NVIDIA config"
+  ],
+  "external_recent_candidates": [],
+  "external_audit_is_scoped_not_whole_filesystem": true,
+  "git_push_performed": false,
+  "system_env_files_modified": false,
+  "new_dependency_installs": false,
+  "model_downloads": false
+}

@@ -1,0 +1,3167 @@
+{
+  "created_at_utc": "2026-12-06T07:31:13.363602+00:00",
+  "model_path": "/home/shipl/data/llm/Qwen-suggestion/Qwen3-8B",
+  "backends": [
+    "adaptive_smem",
+    "adaptive_smem_exp",
+    "fused_smem",
+    "fused_smem_exp"
+  ],
+  "dtype": "bfloat16",
+  "model_load_count_target": 1,
+  "model_load_count": 1,
+  "completed": true,
+  "fixed_thresholds": {
+    "logits_max_abs": 0.0,
+    "logits_mean_abs": 0.0,
+    "teacher_nll_abs": 0.0,
+    "teacher_ppl_abs": 0.0,
+    "greedy_token_mismatches": 0
+  },
+  "reference_contract": "eager Qwen3 FP32 softmax followed by BF16",
+  "data_scope": "locally constructed repeated Chinese health text; regression smoke only; not external data, general QA accuracy, or standard perplexity",
+  "teacher_forcing_shift": "last 64 logits; logits[0:63] predict input_ids[-63:] for 63 tokens",
+  "route_probe_external": true,
+  "route_probe_scope": "physical CUDA kernel evidence is read from the independently profiled route-probe report bound to current binary/source/environment; model forwards record both requested and actual extension variant/key length",
+  "route_probe_path": "results/cache_optimization_20261206/route_probe.json",
+  "prefill": [
+    {
+      "case": "prefill",
+      "input_length": 128,
+      "logits_to_keep": 1,
+      "backends": {
+        "adaptive_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              128
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 128,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 128,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        },
+        "adaptive_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              128
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 128,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 128,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        },
+        "fused_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              128
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 128,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 128,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        },
+        "fused_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              128
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 128,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 128,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "eager": {
+        "status": "ok",
+        "finite": true,
+        "nonfinite": 0,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      }
+    },
+    {
+      "case": "prefill",
+      "input_length": 512,
+      "logits_to_keep": 1,
+      "backends": {
+        "adaptive_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              512
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 512,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 512,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        },
+        "adaptive_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              512
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 512,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 512,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        },
+        "fused_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              512
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 512,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 512,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        },
+        "fused_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              1,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              1,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              512
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 512,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 512,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "eager": {
+        "status": "ok",
+        "finite": true,
+        "nonfinite": 0,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      }
+    },
+    {
+      "case": "prefill",
+      "input_length": 2048,
+      "logits_to_keep": 64,
+      "backends": {
+        "adaptive_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 0.00016694435907993466,
+            "ppl": 1.000166958295065,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        },
+        "adaptive_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 0.00016694435907993466,
+            "ppl": 1.000166958295065,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        },
+        "fused_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 0.00016694435907993466,
+            "ppl": 1.000166958295065,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        },
+        "fused_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 0.00016694435907993466,
+            "ppl": 1.000166958295065,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        }
+      },
+      "passed": true,
+      "eager": {
+        "status": "ok",
+        "finite": true,
+        "nonfinite": 0,
+        "logits_shape": [
+          1,
+          64,
+          151936
+        ],
+        "teacher_forcing": {
+          "finite": true,
+          "token_count": 63,
+          "nll": 0.00016694435907993466,
+          "ppl": 1.000166958295065,
+          "top1_correct": 63,
+          "top1_accuracy": 1.0
+        }
+      }
+    },
+    {
+      "case": "prefill",
+      "input_length": 4096,
+      "logits_to_keep": 64,
+      "backends": {
+        "adaptive_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4096
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 4.6015484258532524e-05,
+            "ppl": 1.0000460165429872,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        },
+        "adaptive_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4096
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 4.6015484258532524e-05,
+            "ppl": 1.0000460165429872,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        },
+        "fused_smem": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4096
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 4.6015484258532524e-05,
+            "ppl": 1.0000460165429872,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        },
+        "fused_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "output": {
+            "passed": true,
+            "shape_match": true,
+            "reference_shape": [
+              1,
+              64,
+              151936
+            ],
+            "candidate_shape": [
+              1,
+              64,
+              151936
+            ],
+            "finite": true,
+            "reference_nonfinite": 0,
+            "candidate_nonfinite": 0,
+            "exact_equal": true,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "greedy_token_match": true,
+            "greedy_token_mismatches": 0
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 72,
+            "python_requests": 36,
+            "extension_calls": 36,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 36,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4096
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "physical_profile": null,
+          "teacher_forcing": {
+            "passed": true,
+            "token_count": 63,
+            "nll": 4.6015484258532524e-05,
+            "ppl": 1.0000460165429872,
+            "nll_abs_vs_eager": 0.0,
+            "ppl_abs_vs_eager": 0.0,
+            "top1_correct": 63,
+            "top1_accuracy": 1.0,
+            "top1_matches_eager": 63,
+            "top1_mismatches_eager": 0
+          },
+          "passed": true
+        }
+      },
+      "passed": true,
+      "eager": {
+        "status": "ok",
+        "finite": true,
+        "nonfinite": 0,
+        "logits_shape": [
+          1,
+          64,
+          151936
+        ],
+        "teacher_forcing": {
+          "finite": true,
+          "token_count": 63,
+          "nll": 4.6015484258532524e-05,
+          "ppl": 1.0000460165429872,
+          "top1_correct": 63,
+          "top1_accuracy": 1.0
+        }
+      }
+    }
+  ],
+  "forced_decode": [
+    {
+      "case": "forced_decode_boundary",
+      "start_length": 2047,
+      "forward_calls": 4,
+      "expected_key_lengths": [
+        2047,
+        2048,
+        2049,
+        2050
+      ],
+      "backends": {
+        "adaptive_smem": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2047,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 2050,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2047,
+              2048,
+              2049,
+              2050
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 2050,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 2050,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 2048,
+          "post_target_fallback_length": 2049,
+          "target_and_post_target_requested": true,
+          "passed": true
+        },
+        "adaptive_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2047,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 2050,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2047,
+              2048,
+              2049,
+              2050
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2050,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2050,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 2048,
+          "post_target_fallback_length": 2049,
+          "target_and_post_target_requested": true,
+          "passed": true
+        },
+        "fused_smem": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2047,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 2050,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2047,
+              2048,
+              2049,
+              2050
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2050,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2050,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 2048,
+          "post_target_fallback_length": 2049,
+          "target_and_post_target_requested": true,
+          "passed": true
+        },
+        "fused_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2047,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 2050,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2047,
+              2048,
+              2049,
+              2050
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2050,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2047,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2050,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 2048,
+          "post_target_fallback_length": 2049,
+          "target_and_post_target_requested": true,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "eager": {
+        "status": "ok",
+        "finite": true,
+        "key_lengths": [
+          2047,
+          2048,
+          2049,
+          2050
+        ]
+      }
+    },
+    {
+      "case": "forced_decode_boundary",
+      "start_length": 4095,
+      "forward_calls": 4,
+      "expected_key_lengths": [
+        4095,
+        4096,
+        4097,
+        4098
+      ],
+      "backends": {
+        "adaptive_smem": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 4095,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 4096,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 4097,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 4098,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4095,
+              4096,
+              4097,
+              4098
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 4098,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 4098,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 4096,
+          "post_target_fallback_length": 4097,
+          "target_and_post_target_requested": true,
+          "passed": true
+        },
+        "adaptive_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 4095,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 4096,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 4097,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 4098,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4095,
+              4096,
+              4097,
+              4098
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4098,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4098,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 4096,
+          "post_target_fallback_length": 4097,
+          "target_and_post_target_requested": true,
+          "passed": true
+        },
+        "fused_smem": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 4095,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 4096,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 4097,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 4098,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4095,
+              4096,
+              4097,
+              4098
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4098,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 4098,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 4096,
+          "post_target_fallback_length": 4097,
+          "target_and_post_target_requested": true,
+          "passed": true
+        },
+        "fused_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 4095,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 4096,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 2,
+                "key_length": 4097,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  1,
+                  151936
+                ],
+                "candidate_shape": [
+                  1,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 3,
+                "key_length": 4098,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 288,
+            "python_requests": 144,
+            "extension_calls": 144,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 144,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              4095,
+              4096,
+              4097,
+              4098
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4098,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4095,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4096,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4097,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 4098,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_length": 4096,
+          "post_target_fallback_length": 4097,
+          "target_and_post_target_requested": true,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "eager": {
+        "status": "ok",
+        "finite": true,
+        "key_lengths": [
+          4095,
+          4096,
+          4097,
+          4098
+        ]
+      }
+    }
+  ],
+  "left_padding": [
+    {
+      "case": "left_padding_two_rows_cache",
+      "batch_size": 2,
+      "short_valid_length": 1024,
+      "max_length": 2048,
+      "forward_calls": 2,
+      "expected_key_lengths": [
+        2048,
+        2049
+      ],
+      "backends": {
+        "adaptive_smem": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 144,
+            "python_requests": 72,
+            "extension_calls": 72,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 72,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048,
+              2049
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_calls_at_2048": 36,
+          "target_hit": true,
+          "passed": true
+        },
+        "adaptive_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 144,
+            "python_requests": 72,
+            "extension_calls": 72,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 72,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048,
+              2049
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_calls_at_2048": 36,
+          "target_hit": true,
+          "passed": true
+        },
+        "fused_smem": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem",
+            "total_calls": 144,
+            "python_requests": 72,
+            "extension_calls": 72,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 72,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048,
+              2049
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem",
+                "key_length": 2049,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_calls_at_2048": 36,
+          "target_hit": true,
+          "passed": true
+        },
+        "fused_smem_exp": {
+          "status": "ok",
+          "finite": true,
+          "comparison": {
+            "complete_trace": true,
+            "steps": [
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 0,
+                "key_length": 2048,
+                "greedy_token_match_from_trace": true
+              },
+              {
+                "passed": true,
+                "shape_match": true,
+                "reference_shape": [
+                  2,
+                  151936
+                ],
+                "candidate_shape": [
+                  2,
+                  151936
+                ],
+                "finite": true,
+                "reference_nonfinite": 0,
+                "candidate_nonfinite": 0,
+                "exact_equal": true,
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_token_match": true,
+                "greedy_token_mismatches": 0,
+                "step": 1,
+                "key_length": 2049,
+                "greedy_token_match_from_trace": true
+              }
+            ],
+            "finite": true,
+            "passed": true
+          },
+          "route": {
+            "expected_variant": "compatible_smem_exp",
+            "total_calls": 144,
+            "python_requests": 72,
+            "extension_calls": 72,
+            "no_python_reference_fallback": true,
+            "expected_variant_calls": 72,
+            "unexpected_variant_calls": 0,
+            "required_key_lengths": [
+              2048,
+              2049
+            ],
+            "missing_required_key_lengths": [],
+            "counts": [
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "extension.fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2048,
+                "calls": 36
+              },
+              {
+                "operator": "fused_softmax",
+                "variant": "compatible_smem_exp",
+                "key_length": 2049,
+                "calls": 36
+              }
+            ],
+            "passed": true
+          },
+          "target_cache_calls_at_2048": 36,
+          "target_hit": true,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "eager": {
+        "status": "ok",
+        "finite": true,
+        "key_lengths": [
+          2048,
+          2049
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "output": "results/cache_optimization_20261206/cache_model_validation.json",
+  "updated_at_utc": "2026-12-06T07:31:38.956199+00:00",
+  "environment": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.52.3",
+    "cuda_runtime": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_total_memory": 25247481856,
+    "compute_capability": [
+      8,
+      9
+    ]
+  },
+  "external_route_probe": {
+    "path": "results/cache_optimization_20261206/route_probe.json",
+    "source_report_passed": true,
+    "identity_matches": true,
+    "current_identity": {
+      "extension_sha256": "38b5158ce4c6077279a97e5a7c49dd1d2a04032d687628c0b1e35b3cc5652b05",
+      "source_sha256": {
+        "csrc/compatible.cuh": "7be0611f5dc1001e6e6d988b92a03b04ba7c1bdf83e49b0b7acfb105079fb281",
+        "csrc/kernels.cu": "ef61f49de45addfab60f9561ec79919448597c8c22b733fc9049a5e1e3b142e0",
+        "csrc/launchers.h": "c22cf166194ea3b6d8faa3c788bd2de2a6e0d9703c0b5b76884336ca455fd0a9",
+        "csrc/bindings.cpp": "c5e7683d2cbc26197fe933bf43e61a2e3605f408172f2e565ef72b3c32e39671",
+        "fastsoftmax/__init__.py": "b133f679e5a618eebf2d178e5c5c2df5bc367c015ebe0809550d882e3061ffef",
+        "models/qwen3.py": "b2062d43e7f89ae4cf48162d3dba2d45fe69b6f7a181da0050dcd61e4c40e1bd"
+      },
+      "torch": "2.6.0+cu124",
+      "torch_cuda": "12.4",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "capability": [
+        8,
+        9
+      ]
+    },
+    "source_created_at_utc": "2026-12-06T07:31:12.487387+00:00",
+    "source_case_count": 24,
+    "requirements": [
+      {
+        "backend": "adaptive_smem",
+        "fused": false,
+        "variant": "compatible_smem",
+        "N": 2048,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "adaptive_smem",
+        "fused": false,
+        "variant": "compatible_smem",
+        "N": 4096,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "adaptive_smem",
+        "fused": false,
+        "variant": "compatible_smem",
+        "N": 2049,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "adaptive_smem",
+        "fused": false,
+        "variant": "compatible_smem",
+        "N": 4097,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "adaptive_smem_exp",
+        "fused": false,
+        "variant": "compatible_smem_exp",
+        "N": 2048,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "adaptive_smem_exp",
+        "fused": false,
+        "variant": "compatible_smem_exp",
+        "N": 4096,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "adaptive_smem_exp",
+        "fused": false,
+        "variant": "compatible_smem_exp",
+        "N": 2049,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "adaptive_smem_exp",
+        "fused": false,
+        "variant": "compatible_smem_exp",
+        "N": 4097,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem",
+        "fused": true,
+        "variant": "compatible_smem",
+        "N": 2048,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem",
+        "fused": true,
+        "variant": "compatible_smem",
+        "N": 4096,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem",
+        "fused": true,
+        "variant": "compatible_smem",
+        "N": 2049,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem",
+        "fused": true,
+        "variant": "compatible_smem",
+        "N": 4097,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem_exp",
+        "fused": true,
+        "variant": "compatible_smem_exp",
+        "N": 2048,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem_exp",
+        "fused": true,
+        "variant": "compatible_smem_exp",
+        "N": 4096,
+        "expected_kernel": "compatible_smem_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem_exp",
+        "fused": true,
+        "variant": "compatible_smem_exp",
+        "N": 2049,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      },
+      {
+        "backend": "fused_smem_exp",
+        "fused": true,
+        "variant": "compatible_smem_exp",
+        "N": 4097,
+        "expected_kernel": "compatible_block_kernel",
+        "matching_cases": 1,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "case_counts_complete": true
+}

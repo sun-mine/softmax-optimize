@@ -1,0 +1,24 @@
+课程实验过程文档 2026-12-06
+
+优先阅读 课程实验过程.pdf，共23页；Markdown可编辑；HTML内嵌所有图片，可独立打开。
+assets存放5幅Nsight CLI导出页面截屏和3幅实测数据重绘图。图注明确来源，未冒充Nsight图形界面截图。
+evidence包含本次补采v2 Nsight Systems原始报告、SQLite和统计导出，以及历史NCU报告的文本导出。
+6份历史NCU原始报告位于项目results/ncu；独立交付包也包括这些文件。
+
+完整交付包：项目reports/课程实验过程与证据.tar.gz。
+包内保留softmax_op项目相对路径。解压后进入softmax_op目录核对文件：
+cd softmax_op
+sha256sum -c reports/课程实验过程/evidence/SHA256SUMS.txt
+实现快照2914d7b；本次为后续文档及诊断证据补充，没有改动算子实现或模型权重，没有上传GitHub。
+旧实验报告/PPT与旧总交付包保留不覆盖；本次文档以独立包提供。
+
+生成顺序：
+source scripts/env.sh
+python scripts/build_process_evidence.py
+python scripts/build_process_report.py
+python scripts/render_process_report.py
+python scripts/finalize_process_report.py
+
+可选新采集：
+bash scripts/capture_process_nsys.sh reports/new_trace_directory
+必须使用新的项目内空目录；这一步会运行GPU推理，不能与正式基准并行。
