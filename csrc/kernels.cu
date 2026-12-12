@@ -331,6 +331,66 @@ __global__ void vectorized_softmax_kernel(
   }
 }
 
+constexpr int kVectorizedHalfRowLength = 1025;
+
+// One warp owns a row of 512 aligned half2 pairs and one scalar edge.
+// Keep the input and then its exponents in registers across the reductions.
+__global__ __launch_bounds__(256) void vectorized_half_warp_softmax_kernel(
+    const __half* __restrict__ input,
+    __half* __restrict__ output,
+    int64_t rows) {
+  constexpr int pairs_per_lane = (kVectorizedHalfRowLength - 1) / (2 * 32);
+  const int lane = threadIdx.x & 31;
+  const int warps_per_block = blockDim.x / 32;
+  const int64_t row = static_cast<int64_t>(blockIdx.x) * warps_per_block +
+      threadIdx.x / 32;
+  if (row >= rows) {
+    return;
+  }
+
+  const __half* row_input = input + row * kVectorizedHalfRowLength;
+  __half* row_output = output + row * kVectorizedHalfRowLength;
+  // The binding checks that input and output base alignments match.
+  const int prefix = (reinterpret_cast<uintptr_t>(row_input) & 2) != 0;
+  const int edge_col = prefix ? 0 : kVectorizedHalfRowLength - 1;
+  const auto* pairs_in = reinterpret_cast<const __half2*>(row_input + prefix);
+  auto* pairs_out = reinterpret_cast<__half2*>(row_output + prefix);
+
+  __half2 pairs[pairs_per_lane];
+  __half2 pair_max = __float2half2_rn(-CUDART_INF_F);
+#pragma unroll
+  for (int item = 0; item < pairs_per_lane; ++item) {
+    pairs[item] = pairs_in[item * 32 + lane];
+    pair_max = __hmax2_nan(pair_max, pairs[item]);
+  }
+  const float2 pair_maximum = __half22float2(pair_max);
+  const float edge = lane == 0 ? to_float(row_input[edge_col]) : -CUDART_INF_F;
+  const float lane_max = max_with_nan(max_with_nan(pair_maximum.x, pair_maximum.y), edge);
+  const float maximum = __shfl_sync(0xffffffffu, warp_reduce_max(lane_max), 0);
+
+  const float edge_exp = expf(edge - maximum);
+  float2 exps[pairs_per_lane];
+  float sum_low = edge_exp;
+  float sum_high = 0.0f;
+#pragma unroll
+  for (int item = 0; item < pairs_per_lane; ++item) {
+    const float2 values = __half22float2(pairs[item]);
+    exps[item] = make_float2(expf(values.x - maximum), expf(values.y - maximum));
+    sum_low += exps[item].x;
+    sum_high += exps[item].y;
+  }
+  const float sum = warp_reduce_sum(sum_low + sum_high);
+  const float inverse_sum = __shfl_sync(0xffffffffu, __frcp_rn(sum), 0);
+#pragma unroll
+  for (int item = 0; item < pairs_per_lane; ++item) {
+    pairs_out[item * 32 + lane] = __floats2half2_rn(
+        exps[item].x * inverse_sum, exps[item].y * inverse_sum);
+  }
+  if (lane == 0) {
+    row_output[edge_col] = from_float<__half>(edge_exp * inverse_sum);
+  }
+}
+
 struct OnlineState {
   float maximum;
   float sum;
@@ -546,6 +606,15 @@ cudaError_t launch_softmax_typed(
       return launch_warp(
           typed_input, typed_output, rows, cols, block_size, stream);
     case FASTSOFTMAX_VECTORIZED:
+      if constexpr (std::is_same_v<T, __half>) {
+        if (cols == kVectorizedHalfRowLength && block_size <= 256) {
+          const int warps = block_size / 32;
+          const auto blocks = static_cast<unsigned int>((rows + warps - 1) / warps);
+          vectorized_half_warp_softmax_kernel<<<blocks, block_size, 0, stream>>>(
+              typed_input, typed_output, rows);
+          return cudaGetLastError();
+        }
+      }
       vectorized_softmax_kernel<T><<<static_cast<unsigned int>(rows), block_size,
           block_size * sizeof(float), stream>>>(typed_input, typed_output, rows, cols);
       return cudaGetLastError();

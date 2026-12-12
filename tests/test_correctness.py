@@ -75,6 +75,18 @@ def test_vectorized_offset(dtype,n):
     assert x.is_contiguous() and x.storage_offset()==1
     check(fs.softmax(x,variant='vectorized'),x.float().softmax(-1).to(dtype),dtype)
 
+def test_vectorized_half_odd_row_special_values():
+    dtype = torch.float16
+    inputs = torch.randn((9, 1025), device="cuda", dtype=dtype)
+    inputs[0, -1] = float("nan")
+    inputs[1, 0] = float("inf")
+    inputs[2, 33] = float("nan")
+    inputs[3, 511] = float("-inf")
+    inputs[4].fill_(float("-inf"))
+    inputs[5].fill_(torch.finfo(dtype).min)
+    inputs[6, -1] = torch.finfo(dtype).max
+    check(fs.softmax(inputs, variant="vectorized"), inputs.float().softmax(-1).to(dtype), dtype)
+
 def test_fallback_dtype_contract():
     x=torch.tensor([[100000000.,100000001.,100000002.]],dtype=torch.float64)
     torch.testing.assert_close(fs.softmax(x),x.softmax(-1),atol=1e-14,rtol=1e-14)
